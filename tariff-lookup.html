@@ -42,6 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
+   "dateModified": "2026-11-27",
    "installUrl": "https://apify.com/bosco_labs/tariff-lookup"
   },
   {
@@ -140,7 +141,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Bosco Labs</a>
-<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/#tools">All tools</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
+<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/more.html">More data</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#compliance-law">Compliance &amp; law</a></p>
 <article>
@@ -148,8 +149,8 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <div class="prose">
 <p class="lead"><strong>Send a US HTS code and get the official description hierarchy, the general (MFN) duty rate, preferential rates, linked Chapter 99 references and units, with a source link.</strong> No code yet? Send a plain product description and get up to 5 candidate codes from the official USITC search. Built for <strong>AI agents</strong>, customs brokers and e-commerce teams who need a sourced duty rate, not a guess. <strong>UK Trade Tariff too:</strong> send a UK 10-digit commodity code (or a description) with <code>&quot;market&quot;: &quot;UK&quot;</code> for the UK duty, preferential rates, VAT and trade remedies, read live from HMRC.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.005 per lookup or search</div><div class="fact"><b>Domain</b>Compliance &amp; law</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.005 per code lookup (<code>code-lookup</code>) and $0.005 per description search however many candidates it returns (<code>code-search</code>). Same price for US and UK. Bad input, unknown or non-declarable codes, searches without results and source outages fail in seconds and cost nothing. The data is free from USITC (hts.usitc.gov) and HMRC (trade-tariff.service.gov.uk); you pay for the one-call summary across both tariffs and the hosted API.</p>
-<div class="actions"><a class="btn" href="https://apify.com/bosco_labs/tariff-lookup">Run it on Apify Store &rarr;</a> <a class="btn ghost" href="/api.html#key">Try the API: $5.00 free credit</a></div>
+<p><strong>Pricing (pay per event):</strong> $0.005 per code lookup (<code>code-lookup</code>) and $0.005 per description search however many candidates it returns (<code>code-search</code>). Same price for US and UK. Bad input, unknown or non-declarable codes and searches without results end the run in seconds with the reason; source outages fail it. Both cost nothing. The data is free from USITC (hts.usitc.gov) and HMRC (trade-tariff.service.gov.uk); you pay for the one-call summary across both tariffs and the hosted API.</p>
+<div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/tariff-lookup">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
 <div class="table"><table><thead><tr><th>Channel</th><th>How</th><th>Pay</th></tr></thead><tbody>
@@ -254,6 +255,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <pre><code>{ &quot;query&quot;: &quot;bicycle&quot;, &quot;market&quot;: &quot;US&quot;, &quot;originCountry&quot;: &quot;VN&quot; }</code></pre>
 <p>one 2-5 KB JSON item per code, stable <code>snake_case</code> fields, rates exactly as published (strings like &quot;11%&quot;, &quot;Free&quot;, &quot;£26.00 / 100 litre (hl)&quot;), <code>null</code> for unknown, a source link, the API call, the licence notice and the disclaimer per row. A US lookup takes about 1 s; a search 1-3 s. Each request has a 20-second limit with two retries.</p>
 <p>Or call the Apify API: <code>POST https://api.apify.com/v2/acts/bosco_labs~tariff-lookup/run-sync-get-dataset-items</code> with the input as JSON body. <strong>Cost:</strong> $0.005 per lookup or search.</p>
+<p>An empty result (<code>[]</code>) comes with the reason in the run&rsquo;s <code>statusMessage</code>: a refused input (e.g. an unknown name or a bad date) ends the run SUCCEEDED with no result rows (at most one free item naming the problem) and nothing charged, a source that is down ends it FAILED. The sync endpoint returns only the items of a run that succeeded (a FAILED run makes it answer with an HTTP error naming the run ID, not <code>[]</code>); to read the reason, start the run with <code>POST https://api.apify.com/v2/acts/bosco_labs~tariff-lookup/runs?waitForFinish=60</code>, read <code>status</code> and <code>statusMessage</code> from <code>GET https://api.apify.com/v2/actor-runs/&lt;runId&gt;</code>, then the rows from its <code>defaultDatasetId</code> (<a href="https://docs.apify.com/academy/api/run-actor-and-retrieve-data-via-api">Apify docs</a>).</p>
 <h2 id="http-api">HTTP API</h2>
 <p>Also on the Bosco Labs HTTP API (beta): same input and same rows as the Actor, <strong>$0.005 per code lookup or code search (US or UK)</strong> from prepaid credits (max 1 code or 5 candidates per call). <a href="/api.html#key">Get a key</a> with a $5.00 free trial; see <a href="/api.html">prices and limits</a>.</p>
 <pre><code>curl https://api.boscolabs.dev/v1/tariff-lookup \
@@ -264,7 +266,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 
 <h2>Input fields</h2>
 <div class="table"><table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-<tr><td><code>code</code></td><td>string</td><td>A US HTS code (8 or 10 digits, e.g. &quot;8712.00.15&quot; or &quot;8712001510&quot;) or a UK commodity code (10 digits, e.g. &quot;8712003010&quot;). Dots and spaces are ignored. 4 or 6 digits (or a UK code that is not declarable) fail for free with a list of the codes under it. Empty = use <code>query</code> instead. Charged as one code-lookup.</td></tr>
+<tr><td><code>code</code></td><td>string</td><td>A US HTS code (8 or 10 digits, e.g. &quot;8712.00.15&quot; or &quot;8712001510&quot;) or a UK commodity code (10 digits, e.g. &quot;8712003010&quot;). Dots and spaces are ignored. 4 or 6 digits (or a UK code that is not declarable) return a list of the codes under it, for free. Empty = use <code>query</code> instead. Charged as one code-lookup.</td></tr>
 <tr><td><code>query</code></td><td>string</td><td>Plain product description, 2-200 characters, e.g. &quot;bicycle&quot; or &quot;cotton t-shirt&quot;. Returns up to 5 candidate codes from the official tariff search (USITC or UK Trade Tariff), each with its rates. Candidates are not a classification: confirm them. Empty = use <code>code</code>. Charged as one code-search however many candidates come back.</td></tr>
 <tr><td><code>market</code></td><td>string</td><td>Which tariff to read: &quot;US&quot; (Harmonized Tariff Schedule, USITC) or &quot;UK&quot; (UK Global Tariff, HMRC; &quot;GB&quot; is the same). Empty = &quot;US&quot;.</td></tr>
 <tr><td><code>originCountry</code></td><td>string</td><td>ISO 3166 alpha-2 code of the country the goods come from, e.g. &quot;CN&quot; or &quot;DE&quot;. UK: preferential rates, additional duties and VAT are filtered to measures that apply to that country. US: preferential programs are filtered to ones named by that country code (plus USMCA for CA/MX), and column 2 and China Section 301 notes are added. Empty = all rates, unfiltered.</td></tr>
@@ -279,11 +281,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p><strong>Where does the data come from, and may I reuse it?</strong> USITC&#x27;s HTS REST API (a U.S. Government work, public domain in the US) and HMRC&#x27;s UK Trade Tariff API (Open Government Licence v3.0: keep the <code>attribution</code> text when you republish UK data). USITC&#x27;s disclaimer says the site is &quot;only intended to be general summary information to the public. It is not intended to provide legal advice&quot;. HMRC&#x27;s terms say &quot;If you use the Trade Tariff APIs, you must follow published guidance and usage limits&quot;, which we do: managed OAuth credentials on HMRC&#x27;s production host, the 24-hour cache, retries with backoff and a 20-second limit. Neither forbids automated access within those limits.</p>
 <p><strong>The candidates are about one word of my description.</strong> The official US search matches any word, so &quot;hexamoor bicycle&quot; returns the bicycle lines. When words of your description appear in no line, each candidate carries a warning naming them, so you can tell a search for your product from a search for part of it. Describe the product the way the tariff does (the noun, then material or use), or pass a code.</p>
 <p><strong>Which codes work?</strong> US: 8- and 10-digit HTS lines (description searches skip Chapters 98 and 99, which are special provisions). UK: declarable 10-digit commodity codes; anything shorter lists the declarable codes under it for free.</p>
-<div class="actions"><a class="btn" href="https://apify.com/bosco_labs/tariff-lookup">Run it on Apify Store &rarr;</a> <a class="btn ghost" href="/api.html#key">Try the API: $5.00 free credit</a></div>
+<div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/tariff-lookup">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>
 </main>
-<footer><div class="wrap"><p><a href="/">All tools</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
+<footer><div class="wrap"><p><a href="/">Home</a> · <a href="/more.html">More data</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
 <p>Data from official public sources, with a source link on every row. Not investment, legal or medical advice.</p></div></footer>
 <script>
 (function(){try{var q=new URLSearchParams(location.search),s=q.get("src")||q.get("utm_source"),r=document.referrer?new URL(document.referrer).hostname:"";

@@ -42,6 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
+   "dateModified": "2026-11-27",
    "installUrl": "https://apify.com/bosco_labs/sec-filings-feed"
   },
   {
@@ -140,7 +141,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Bosco Labs</a>
-<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/#tools">All tools</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
+<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/more.html">More data</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#finance-sec">Finance &amp; SEC</a></p>
 <article>
@@ -149,7 +150,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p class="lead">Get <strong>SEC EDGAR filings as clean JSON</strong>: 8-K current reports, 10-K annual reports, 10-Q, S-1, 13D, 13G, Form 4, DEF 14A, 20-F and every other form, for one company, a watchlist or the whole market, from filings accepted minutes ago back to 1994. Each row has the company, CIK, ticker, form, filing date and exact acceptance time, the <strong>8-K item codes</strong> (2.02 earnings, 5.02 officer changes, 1.01 material agreements, ...) and direct links to the filing and its main document. For investors, news and alert services, compliance teams and AI agents.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.001 per filing</div><div class="fact"><b>Domain</b>Finance &amp; SEC</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402, Local MCP server</a></div></div>
 <p><strong>Pricing (pay per event):</strong> $0.001 per filing ($1 per 1,000). No start fee. You only pay for filings delivered, a scheduled feed never charges the same filing twice, and the Actor stops at your max charge limit.</p>
-<div class="actions"><a class="btn" href="https://apify.com/bosco_labs/sec-filings-feed">Run it on Apify Store &rarr;</a> <a class="btn ghost" href="/api.html#key">Try the API: $5.00 free credit</a></div>
+<div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/sec-filings-feed">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
 <div class="table"><table><thead><tr><th>Channel</th><th>How</th><th>Pay</th></tr></thead><tbody>
@@ -214,6 +215,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <pre><code>{&quot;tickers&quot;: [&quot;NVDA&quot;], &quot;earningsReleasesOnly&quot;: true, &quot;maxResults&quot;: 4}</code></pre>
 <p>stable, typed JSON, one row per filing. Every row has <code>schema_version</code> and a <code>source_url</code> pointing to the SEC data it came from, plus <code>filing_index_url</code> and <code>primary_document_url</code> for the filing itself, so the agent can cite its source. For tickers or CIKs without dates, a run returns each company&#x27;s newest filings (no date needed for &quot;the latest 10-K&quot;); a whole-market run without dates reads the last 7 days. If nothing matches, the run&#x27;s status message says so and why.</p>
 <p>Or call the Apify API: <code>POST https://api.apify.com/v2/acts/bosco_labs~sec-filings-feed/run-sync-get-dataset-items</code> with the input as JSON body. <strong>Cost:</strong> $0.001 per filing.</p>
+<p>An empty result (<code>[]</code>) comes with the reason in the run&rsquo;s <code>statusMessage</code>: a refused input (e.g. an unknown name or a bad date) ends the run SUCCEEDED with no result rows (at most one free item naming the problem) and nothing charged, a source that is down ends it FAILED. The sync endpoint returns only the items of a run that succeeded (a FAILED run makes it answer with an HTTP error naming the run ID, not <code>[]</code>); to read the reason, start the run with <code>POST https://api.apify.com/v2/acts/bosco_labs~sec-filings-feed/runs?waitForFinish=60</code>, read <code>status</code> and <code>statusMessage</code> from <code>GET https://api.apify.com/v2/actor-runs/&lt;runId&gt;</code>, then the rows from its <code>defaultDatasetId</code> (<a href="https://docs.apify.com/academy/api/run-actor-and-retrieve-data-via-api">Apify docs</a>).</p>
 <h2 id="http-api">HTTP API</h2>
 <p>Also on the Bosco Labs HTTP API (beta): same input and same rows as the Actor, <strong>$0.001 per filing</strong> from prepaid credits (max 200 filings (maxResults) per call). <a href="/api.html#key">Get a key</a> with a $5.00 free trial; see <a href="/api.html">prices and limits</a>.</p>
 <pre><code>curl https://api.boscolabs.dev/v1/sec-filings-feed \
@@ -242,11 +244,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p><strong>Company names?</strong> For company searches, the current name in the SEC&#x27;s records (Apple Inc. for 1994 filings too); for whole-market searches, the name on the filing.</p>
 <p><strong>Do I get the documents&#x27; text?</strong> No, links only (<code>primary_document_url</code>, <code>filing_index_url</code>). That keeps rows small and cheap; fetch the documents you need.</p>
 <p><strong>Legal basis?</strong> SEC filings are US government public records. See LEGAL.md.</p>
-<div class="actions"><a class="btn" href="https://apify.com/bosco_labs/sec-filings-feed">Run it on Apify Store &rarr;</a> <a class="btn ghost" href="/api.html#key">Try the API: $5.00 free credit</a></div>
+<div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/sec-filings-feed">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>
 </main>
-<footer><div class="wrap"><p><a href="/">All tools</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
+<footer><div class="wrap"><p><a href="/">Home</a> · <a href="/more.html">More data</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
 <p>Data from official public sources, with a source link on every row. Not investment, legal or medical advice.</p></div></footer>
 <script>
 (function(){try{var q=new URLSearchParams(location.search),s=q.get("src")||q.get("utm_source"),r=document.referrer?new URL(document.referrer).hostname:"";

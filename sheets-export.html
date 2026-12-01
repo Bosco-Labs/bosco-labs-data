@@ -42,6 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
+   "dateModified": "2026-11-29",
    "installUrl": "https://apify.com/bosco_labs/sheets-export"
   },
   {
@@ -140,7 +141,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Bosco Labs</a>
-<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/#tools">All tools</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
+<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/more.html">More data</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#data-tools">Data tools</a></p>
 <article>
@@ -170,15 +171,16 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <div><h3>Output</h3><pre><code>{&quot;spreadsheetUrl&quot;: &quot;https://docs.google.com/spreadsheets/d/1AbC...&quot;, &quot;sheetName&quot;: &quot;Leads&quot;, &quot;rowsWritten&quot;: 1250, &quot;columns&quot;: [&quot;name&quot;, &quot;address.city&quot;, &quot;phone&quot;, &quot;website&quot;]}</code></pre></div></div>
 <div class="prose">
 <h2>What you get</h2>
-<p>The run writes no dataset rows. Its key-value store gets an OUTPUT record with spreadsheetUrl, sheetName, rowsWritten and columns. Nested objects become parent.child columns, arrays are written as JSON text, and values are never written as formulas.</p>
+<p>An export writes no dataset rows (a free preview puts its rows there). Its key-value store gets an OUTPUT record with spreadsheetUrl, sheetName, rowsWritten and columns. Nested objects become parent.child columns, arrays are written as JSON text, and values are never written as formulas.</p>
 <h2>Coverage</h2><p>Any Apify dataset, written with your own Google service account (the sheet shared with it as Editor). Google allows 10 million cells per spreadsheet; rows are sent in batches of up to 5,000 rows or 2 MB.</p>
 <h2>Use with AI agents (MCP)</h2>
 <p>Add this URL to your MCP client (Claude, Cursor, VS Code, ...) to load the Actor as a tool through the Apify hosted MCP server. It signs you in with OAuth or accepts <code>Authorization: Bearer &lt;APIFY_TOKEN&gt;</code>.</p>
 <pre><code>https://mcp.apify.com?tools=bosco_labs/sheets-export</code></pre>
 <p>For &ldquo;Put the results of my last Google Maps run into the &#x27;Leads&#x27; tab of my spreadsheet, only name, phone and website.&rdquo; the agent passes:</p>
 <pre><code>{&quot;datasetId&quot;: &quot;&lt;dataset ID&gt;&quot;, &quot;spreadsheetId&quot;: &quot;&lt;spreadsheet ID&gt;&quot;, &quot;sheetName&quot;: &quot;Leads&quot;, &quot;mode&quot;: &quot;append&quot;, &quot;serviceAccountJson&quot;: &quot;&lt;service account JSON key&gt;&quot;, &quot;fields&quot;: [&quot;title&quot;, &quot;phone&quot;, &quot;website&quot;]}</code></pre>
-<p>the run writes no dataset rows; its <code>OUTPUT</code> record in the key-value store holds <code>spreadsheetUrl</code>, <code>sheetName</code>, <code>rowsWritten</code> and <code>columns</code>, so the agent can link the sheet. <code>serviceAccountJson</code> is required, so the key passes through the agent&#x27;s tool call: use a service account that is shared only on the sheets the agent may write to.</p>
+<p>an export writes no dataset rows (a free preview does); its <code>OUTPUT</code> record in the key-value store holds <code>spreadsheetUrl</code>, <code>sheetName</code>, <code>rowsWritten</code> and <code>columns</code>, so the agent can link the sheet. <code>serviceAccountJson</code> is required, so the key passes through the agent&#x27;s tool call: use a service account that is shared only on the sheets the agent may write to.</p>
 <p>Or call the Apify API: <code>POST https://api.apify.com/v2/acts/bosco_labs~sheets-export/run-sync-get-dataset-items</code> with the input as JSON body. <strong>Cost:</strong> $0.00015 per row exported.</p>
+<p>An empty result (<code>[]</code>) comes with the reason in the run&rsquo;s <code>statusMessage</code>: a refused input (e.g. an unknown name or a bad date) ends the run SUCCEEDED with no result rows (at most one free item naming the problem) and nothing charged, a source that is down ends it FAILED. The sync endpoint returns only the items of a run that succeeded (a FAILED run makes it answer with an HTTP error naming the run ID, not <code>[]</code>); to read the reason, start the run with <code>POST https://api.apify.com/v2/acts/bosco_labs~sheets-export/runs?waitForFinish=60</code>, read <code>status</code> and <code>statusMessage</code> from <code>GET https://api.apify.com/v2/actor-runs/&lt;runId&gt;</code>, then the rows from its <code>defaultDatasetId</code> (<a href="https://docs.apify.com/academy/api/run-actor-and-retrieve-data-via-api">Apify docs</a>).</p>
 
 <h2>Input fields</h2>
 <div class="table"><table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
@@ -201,7 +203,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </div>
 </article>
 </main>
-<footer><div class="wrap"><p><a href="/">All tools</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
+<footer><div class="wrap"><p><a href="/">Home</a> · <a href="/more.html">More data</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
 <p>Data from official public sources, with a source link on every row. Not investment, legal or medical advice.</p></div></footer>
 <script>
 (function(){try{var q=new URLSearchParams(location.search),s=q.get("src")||q.get("utm_source"),r=document.referrer?new URL(document.referrer).hostname:"";

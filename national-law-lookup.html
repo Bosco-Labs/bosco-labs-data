@@ -42,6 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
+   "dateModified": "2026-11-27",
    "installUrl": "https://apify.com/bosco_labs/national-law-lookup"
   },
   {
@@ -140,7 +141,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Bosco Labs</a>
-<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/#tools">All tools</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
+<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/more.html">More data</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#compliance-law">Compliance &amp; law</a></p>
 <article>
@@ -148,8 +149,8 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <div class="prose">
 <p class="lead"><strong>One call answers &quot;what does section 172 of the Companies Act 2006 say?&quot; or &quot;wat zegt artikel 7:658 BW?&quot;</strong>: the section or article as plain text from the official consolidated version in force today (or on any date), whether it is in force, and what changed it. Built for <strong>AI agents</strong> doing legal and compliance work, and for people who want a sourced answer without XML.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.01 per article or act returned</div><div class="fact"><b>Domain</b>Compliance &amp; law</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.01 per article or act returned (<code>act-lookup</code>). A citation that can&#x27;t be read, or an article that doesn&#x27;t exist, fails in seconds and costs nothing.</p>
-<div class="actions"><a class="btn" href="https://apify.com/bosco_labs/national-law-lookup">Run it on Apify Store &rarr;</a> <a class="btn ghost" href="/api.html#key">Try the API: $5.00 free credit</a></div>
+<p><strong>Pricing (pay per event):</strong> $0.01 per article or act returned (<code>act-lookup</code>). A citation that can&#x27;t be read, or an article that doesn&#x27;t exist, ends the run in seconds with the reason and costs nothing.</p>
+<div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/national-law-lookup">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
 <div class="table"><table><thead><tr><th>Channel</th><th>How</th><th>Pay</th></tr></thead><tbody>
@@ -248,6 +249,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <pre><code>{ &quot;query&quot;: &quot;artikel 13 Wet Vpb 1969&quot;, &quot;asOf&quot;: &quot;2025-01-01&quot; }</code></pre>
 <p>small JSON rows (typically 3-15 KB), stable <code>snake_case</code> fields, ISO dates, <code>null</code> for unknown, a link to the exact version. <code>warnings</code> says in plain words when the text is not in force on <code>asOf</code>, a newer version is coming, or changes are not yet applied. A Dutch lookup takes under a second after start-up; a UK lookup about 1 second, plus 5 seconds per extra request (a short title that isn&#x27;t in our list, or each extra section), because legislation.gov.uk asks clients to wait 5 seconds between requests.</p>
 <p>Or call the Apify API: <code>POST https://api.apify.com/v2/acts/bosco_labs~national-law-lookup/run-sync-get-dataset-items</code> with the input as JSON body. <strong>Cost:</strong> $0.01 per article or act returned.</p>
+<p>An empty result (<code>[]</code>) comes with the reason in the run&rsquo;s <code>statusMessage</code>: a refused input (e.g. an unknown name or a bad date) ends the run SUCCEEDED with no result rows (at most one free item naming the problem) and nothing charged, a source that is down ends it FAILED. The sync endpoint returns only the items of a run that succeeded (a FAILED run makes it answer with an HTTP error naming the run ID, not <code>[]</code>); to read the reason, start the run with <code>POST https://api.apify.com/v2/acts/bosco_labs~national-law-lookup/runs?waitForFinish=60</code>, read <code>status</code> and <code>statusMessage</code> from <code>GET https://api.apify.com/v2/actor-runs/&lt;runId&gt;</code>, then the rows from its <code>defaultDatasetId</code> (<a href="https://docs.apify.com/academy/api/run-actor-and-retrieve-data-via-api">Apify docs</a>).</p>
 <h2 id="http-api">HTTP API</h2>
 <p>Also on the Bosco Labs HTTP API (beta): same input and same rows as the Actor, <strong>$0.005 per article or act returned</strong> from prepaid credits (max 5 articles per call). <a href="/api.html#key">Get a key</a> with a $5.00 free trial; see <a href="/api.html">prices and limits</a>.</p>
 <pre><code>curl https://api.boscolabs.dev/v1/national-law-lookup \
@@ -258,7 +260,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p class="notice">UK: contains public sector information licensed under the Open Government Licence v3.0 (© Crown and database right, legislation.gov.uk).</p>
 <h2>Input fields</h2>
 <div class="table"><table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-<tr><td><code>query</code></td><td>string (required)</td><td>The act, optionally with the article. UK: a short title with a section (&quot;Companies Act 2006 s 172&quot;, &quot;section 172 of the Companies Act 2006&quot;), a short name (&quot;CA 2006&quot;, &quot;DPA 2018&quot;, &quot;UK GDPR&quot;, &quot;PECR&quot;; 35 common acts), a legislation.gov.uk path or URL (&quot;ukpga/2006/46/section/172&quot;), a chapter (&quot;2006 c. 46&quot;) or an SI (&quot;S.I. 2003/2426 reg 6&quot;). NL: &quot;BW 7:658&quot;, &quot;artikel 13 Wet Vpb 1969&quot;, &quot;Awb 8:1&quot;, &quot;art. 310 Sr&quot;, an abbreviation (BW1-10, Sr, Sv, Rv, Awb, UAVG, Wft, Wwft, Woo ...), a citeertitel, a BWB id (&quot;BWBR0002672&quot;), a jci reference or a wetten.overheid.nl URL. Required. An unreadable citation fails in seconds, with examples, at no charge.</td></tr>
+<tr><td><code>query</code></td><td>string (required)</td><td>The act, optionally with the article. UK: a short title with a section (&quot;Companies Act 2006 s 172&quot;, &quot;section 172 of the Companies Act 2006&quot;), a short name (&quot;CA 2006&quot;, &quot;DPA 2018&quot;, &quot;UK GDPR&quot;, &quot;PECR&quot;; 35 common acts), a legislation.gov.uk path or URL (&quot;ukpga/2006/46/section/172&quot;), a chapter (&quot;2006 c. 46&quot;) or an SI (&quot;S.I. 2003/2426 reg 6&quot;). NL: &quot;BW 7:658&quot;, &quot;artikel 13 Wet Vpb 1969&quot;, &quot;Awb 8:1&quot;, &quot;art. 310 Sr&quot;, an abbreviation (BW1-10, Sr, Sv, Rv, Awb, UAVG, Wft, Wwft, Woo ...), a citeertitel, a BWB id (&quot;BWBR0002672&quot;), a jci reference or a wetten.overheid.nl URL. Required. An unreadable citation ends the run in seconds, with examples, at no charge.</td></tr>
 <tr><td><code>jurisdiction</code></td><td>string</td><td>&quot;UK&quot; or &quot;NL&quot;. Default empty = detected from the citation (paths, BWB ids, known names, Dutch or English words); set it when a bare name is ambiguous.</td></tr>
 <tr><td><code>article</code></td><td>string</td><td>Section, regulation or article number, optionally with a subsection or lid: &quot;172&quot;, &quot;172(1)&quot;, &quot;7:658&quot;, &quot;13 lid 2&quot;, &quot;8:1&quot;; several separated by commas (up to 5, e.g. &quot;171, 172&quot;). One row per article. Overrides an article in the query. Empty = the article in the query, or else one row for the whole act with its table of contents.</td></tr>
 <tr><td><code>asOf</code></td><td>string</td><td>YYYY-MM-DD, e.g. &quot;2025-01-01&quot;: return the text as in force on that date (UK point-in-time version; NL consolidated version, newest correction). Empty = today.</td></tr>
@@ -275,11 +277,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p><strong>Points like 172(1)(a)?</strong> The subsection is returned whole; points are lines inside it.</p>
 <p><strong>Personal data?</strong> None is requested or returned beyond what the published legislation contains.</p>
 <p>Content: UK, contains public sector information licensed under the Open Government Licence v3.0 (© Crown and database right, legislation.gov.uk). NL, Basiswettenbestand (KOOP); Dutch legislation is not protected by copyright (Auteurswet art. 11). XML is converted to plain text and long texts are cut where <code>maxTextChars</code> says; nothing else is changed.</p>
-<div class="actions"><a class="btn" href="https://apify.com/bosco_labs/national-law-lookup">Run it on Apify Store &rarr;</a> <a class="btn ghost" href="/api.html#key">Try the API: $5.00 free credit</a></div>
+<div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/national-law-lookup">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>
 </main>
-<footer><div class="wrap"><p><a href="/">All tools</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
+<footer><div class="wrap"><p><a href="/">Home</a> · <a href="/more.html">More data</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
 <p>Data from official public sources, with a source link on every row. Not investment, legal or medical advice.</p></div></footer>
 <script>
 (function(){try{var q=new URLSearchParams(location.search),s=q.get("src")||q.get("utm_source"),r=document.referrer?new URL(document.referrer).hostname:"";

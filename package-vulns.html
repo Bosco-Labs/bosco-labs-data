@@ -25,7 +25,7 @@
   {
    "@type": "SoftwareApplication",
    "name": "Package Vulnerability Check API: npm, PyPI, CVE, safe upgrade",
-   "description": "Is an npm, PyPI, Maven, Go, crates.io, NuGet, RubyGems or Packagist package version vulnerable? Known CVE/GHSA vulnerabilities with severity, CVSS, fixed versions, CISA KEV exploited status and the lowest safe upgrade; or one CVE id in. From the OSV.dev vulnerability database and CISA, sourced.",
+   "description": "Is an npm, PyPI, Maven, Go, crates.io, NuGet, RubyGems or Packagist package version vulnerable? Known CVE/GHSA vulnerabilities with severity, CVSS, fixed versions, CISA KEV exploited status, EPSS score and the lowest safe upgrade; or one CVE id in. From OSV.dev, CISA KEV and FIRST EPSS, sourced.",
    "url": "https://boscolabs.dev/package-vulns.html",
    "image": "https://boscolabs.dev/icons/package-vulns.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,6 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
+   "dateModified": "2026-11-27",
    "installUrl": "https://apify.com/bosco_labs/package-vulns"
   },
   {
@@ -140,16 +141,16 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Bosco Labs</a>
-<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/#tools">All tools</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
+<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/more.html">More data</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#software-security">Software security</a></p>
 <article>
 <div class="head"><img src="/icons/package-vulns.svg" alt="" width="84" height="84"><div><h1>Package Vulnerability Check API: npm, PyPI, CVE, safe upgrade</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead"><strong>Is this package version vulnerable, is any of it exploited in the wild, and which version is safe to upgrade to?</strong> One call answers it for npm, PyPI, Maven, Go, crates.io, NuGet, RubyGems and Packagist packages, or for one CVE/GHSA id, from OSV.dev and the CISA KEV catalog (a CVE lookup also shows NVD&#x27;s record). Built for <strong>coding agents</strong> and for developers who want a sourced answer instead of a scanner setup.</p>
+<p class="lead"><strong>Is this package version vulnerable, is any of it exploited in the wild, and which version is safe to upgrade to?</strong> One call answers it for npm, PyPI, Maven, Go, crates.io, NuGet, RubyGems and Packagist packages, or for one CVE/GHSA id, from OSV.dev, the CISA KEV catalog and FIRST&#x27;s EPSS score per vulnerability (a CVE lookup also shows NVD&#x27;s record). Built for <strong>coding agents</strong> and for developers who want a sourced answer instead of a scanner setup.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.005 per answer</div><div class="fact"><b>Domain</b>Software security</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.005 per answer (<code>package-check</code>, $5 per 1,000). A clean &quot;no known vulnerabilities&quot; is a real answer and is charged once the package is confirmed to exist; bad input, a misspelled or unreleased package, an unknown id or a dead source fails in seconds and costs nothing.</p>
-<div class="actions"><a class="btn" href="https://apify.com/bosco_labs/package-vulns">Run it on Apify Store &rarr;</a> <a class="btn ghost" href="/api.html#key">Try the API: $5.00 free credit</a></div>
+<p><strong>Pricing (pay per event):</strong> $0.005 per answer (<code>package-check</code>, $5 per 1,000). A clean &quot;no known vulnerabilities&quot; is a real answer and is charged once the package is confirmed to exist; bad input, a misspelled or unreleased package or an unknown id ends the run in seconds with the reason, and a dead source fails it; both cost nothing.</p>
+<div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/package-vulns">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
 <div class="table"><table><thead><tr><th>Channel</th><th>How</th><th>Pay</th></tr></thead><tbody>
@@ -194,6 +195,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
       ],
       &quot;known_exploited&quot;: false,
       &quot;kev&quot;: null,
+      &quot;kev_date_added&quot;: null,
+      &quot;kev_due_date&quot;: null,
+      &quot;kev_ransomware&quot;: null,
+      &quot;epss_score&quot;: 0.0287,
+      &quot;epss_percentile&quot;: 0.87089,
       &quot;source_db&quot;: &quot;GitHub Advisory Database&quot;,
       &quot;license&quot;: &quot;CC BY 4.0&quot;,
       &quot;source_url&quot;: &quot;https://osv.dev/vulnerability/GHSA-r5fr-rjxr-66jc&quot;
@@ -213,6 +219,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
       ],
       &quot;known_exploited&quot;: false,
       &quot;kev&quot;: null,
+      &quot;kev_date_added&quot;: null,
+      &quot;kev_due_date&quot;: null,
+      &quot;kev_ransomware&quot;: null,
+      &quot;epss_score&quot;: 0.05213,
+      &quot;epss_percentile&quot;: 0.92671,
       &quot;source_db&quot;: &quot;GitHub Advisory Database&quot;,
       &quot;license&quot;: &quot;CC BY 4.0&quot;,
       &quot;source_url&quot;: &quot;https://osv.dev/vulnerability/GHSA-p6mc-m468-83gw&quot;
@@ -256,8 +267,9 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <pre><code>https://mcp.apify.com?tools=bosco_labs/package-vulns</code></pre>
 <p>For &ldquo;Before I bump lodash in package.json: is 4.17.15 vulnerable, is anything exploited, and what is the lowest safe version? Cite the advisories.&rdquo; the agent passes:</p>
 <pre><code>{ &quot;ecosystem&quot;: &quot;npm&quot;, &quot;name&quot;: &quot;lodash&quot;, &quot;version&quot;: &quot;4.17.15&quot; }</code></pre>
-<p>one JSON item (2-15 KB), stable <code>snake_case</code> fields, ISO dates, <code>null</code> for unknown, a one-sentence <code>summary</code>, an OSV link per advisory. Bad input fails at once with a valid example. A package check takes about 1 second; each source has a 15-second limit with two retries.</p>
+<p>one JSON item (2-15 KB), stable <code>snake_case</code> fields, ISO dates, <code>null</code> for unknown, a one-sentence <code>summary</code>, an OSV link per advisory. Bad input ends the run at once with a valid example (nothing charged). A package check takes about 1 second; each source has a 15-second limit with two retries.</p>
 <p>Or call the Apify API: <code>POST https://api.apify.com/v2/acts/bosco_labs~package-vulns/run-sync-get-dataset-items</code> with the input as JSON body. <strong>Cost:</strong> $0.005 per answer.</p>
+<p>An empty result (<code>[]</code>) comes with the reason in the run&rsquo;s <code>statusMessage</code>: a refused input (e.g. an unknown name or a bad date) ends the run SUCCEEDED with no result rows (at most one free item naming the problem) and nothing charged, a source that is down ends it FAILED. The sync endpoint returns only the items of a run that succeeded (a FAILED run makes it answer with an HTTP error naming the run ID, not <code>[]</code>); to read the reason, start the run with <code>POST https://api.apify.com/v2/acts/bosco_labs~package-vulns/runs?waitForFinish=60</code>, read <code>status</code> and <code>statusMessage</code> from <code>GET https://api.apify.com/v2/actor-runs/&lt;runId&gt;</code>, then the rows from its <code>defaultDatasetId</code> (<a href="https://docs.apify.com/academy/api/run-actor-and-retrieve-data-via-api">Apify docs</a>).</p>
 <h2 id="http-api">HTTP API</h2>
 <p>Also on the Bosco Labs HTTP API (beta): same input and same rows as the Actor, <strong>$0.005 per package version or CVE answered</strong> from prepaid credits (max 1 check per call). <a href="/api.html#key">Get a key</a> with a $5.00 free trial; see <a href="/api.html">prices and limits</a>.</p>
 <pre><code>curl https://api.boscolabs.dev/v1/package-vulns \
@@ -269,25 +281,25 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <h2>Input fields</h2>
 <div class="table"><table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>ecosystem</code></td><td>string</td><td>Package registry of <code>name</code>, e.g. &quot;npm&quot;. One of npm, PyPI, Maven, Go, crates.io, NuGet, RubyGems, Packagist (also accepted: pip, cargo, rust, golang, composer, gem; any case). Needed with <code>name</code>; ignored when <code>vulnerabilityId</code> is set. No default.</td></tr>
-<tr><td><code>name</code></td><td>string</td><td>Package name exactly as in its registry, e.g. &quot;lodash&quot;, &quot;requests&quot;, &quot;org.apache.logging.log4j:log4j-core&quot; (Maven = group:artifact) or &quot;github.com/gin-gonic/gin&quot; (Go module path). When OSV has no advisory, the name (and version) is checked in the registry index; an unknown package fails free of charge. Ignored when <code>vulnerabilityId</code> is set.</td></tr>
+<tr><td><code>name</code></td><td>string</td><td>Package name exactly as in its registry, e.g. &quot;lodash&quot;, &quot;requests&quot;, &quot;org.apache.logging.log4j:log4j-core&quot; (Maven = group:artifact) or &quot;github.com/gin-gonic/gin&quot; (Go module path). When OSV has no advisory, the name (and version) is checked in the registry index; an unknown package ends the run free of charge. Ignored when <code>vulnerabilityId</code> is set.</td></tr>
 <tr><td><code>version</code></td><td>string</td><td>Exact version to check, e.g. &quot;4.17.15&quot; (Go: &quot;v1.9.0&quot;). OSV.dev decides whether it falls in an affected range. With a version you also get <code>safe_version</code>: the lowest fixed version above it with no known vulnerability. Empty = every advisory for the package at any version (the 40 most severe are listed, no safe_version).</td></tr>
 <tr><td><code>vulnerabilityId</code></td><td>string</td><td>One vulnerability id instead of a package, e.g. &quot;CVE-2021-44228&quot; or &quot;GHSA-jfh8-c2jp-5v3q&quot; (PYSEC-, GO-, RUSTSEC-, MAL- and OSV- ids work too). Returns the affected packages and version ranges, CISA KEV status, the FIRST EPSS score and NVD&#x27;s CVSS. When set, the package fields are ignored. Empty = package mode.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>Where does the data come from?</strong> OSV.dev, Google&#x27;s open vulnerability database, which collects the GitHub Advisory Database, the PyPA, Go and RustSec databases, OpenSSF malicious-package reports and more. OSV decides whether your exact version is in an affected range (we never re-implement version rules). Exploit status comes from the CISA KEV catalog (downloaded fresh every run); for a CVE/GHSA id we add FIRST&#x27;s EPSS score and NVD&#x27;s record.</p>
+<p><strong>Where does the data come from?</strong> OSV.dev, Google&#x27;s open vulnerability database, which collects the GitHub Advisory Database, the PyPA, Go and RustSec databases, OpenSSF malicious-package reports and more. OSV decides whether your exact version is in an affected range (we never re-implement version rules). Exploit status comes from the CISA KEV catalog (downloaded fresh every run; the API at boscolabs.dev reuses it for up to an hour) and FIRST&#x27;s EPSS scores (one lookup per answer for the vulnerabilities shown); for a CVE/GHSA id we add NVD&#x27;s record.</p>
 <p><strong>Is a clean answer charged?</strong> Yes, once we know the package is real. &quot;No known vulnerabilities in OSV.dev&quot; is the answer you asked for and costs $0.005 like any other. Nothing is charged when the input is invalid, the package or version does not exist, the id is unknown or OSV.dev does not answer.</p>
-<p><strong>Does it check that the package or version exists?</strong> Yes, whenever OSV.dev has no advisory for it: the name (and version) is looked up in the registry index (deps.dev for npm, PyPI, Maven, Go, crates.io, NuGet and RubyGems; Packagist for PHP). Not found = the run fails with &quot;check the spelling&quot; and costs nothing. Releases from the last few hours may not be indexed yet. If the index itself is down, you get the answer with the warning &quot;Existence not verified&quot;. When OSV does have advisories, the package is reported even if it was removed from its registry (for example a malicious package).</p>
+<p><strong>Does it check that the package or version exists?</strong> Yes, whenever OSV.dev has no advisory for it: the name (and version) is looked up in the registry index (deps.dev for npm, PyPI, Maven, Go, crates.io, NuGet and RubyGems; Packagist for PHP). Not found = the run ends with &quot;check the spelling&quot; and costs nothing. Releases from the last few hours may not be indexed yet. If the index itself is down, you get the answer with the warning &quot;Existence not verified&quot;. When OSV does have advisories, the package is reported even if it was removed from its registry (for example a malicious package).</p>
 <p><strong>How fresh is it?</strong> Live: OSV.dev, KEV, EPSS and NVD are queried on every run. OSV imports new GitHub advisories within minutes to hours; brand-new CVEs can take a day to appear.</p>
 <p><strong>How is <code>safe_version</code> chosen, and what are its limits?</strong> We take the fixed versions from the advisories, keep those above your version, and ask OSV which of them have no known vulnerability. If all are hit by other advisories, we follow those advisories&#x27; fixed versions (three rounds). It is not a scan of every release: a clean version that no advisory names as &quot;fixed&quot; is not proposed, and it ignores semver majors (check breaking changes yourself). Versions are ordered numerically; pre-release tags are not ranked precisely. Without a <code>version</code> there is no <code>safe_version</code>: the newest fixed version could be older than what you run.</p>
 <p><strong>Why is <code>cvss_score</code> sometimes null?</strong> OSV records carry CVSS vectors, not scores. We compute the CVSS v3 base score from the vector (FIRST&#x27;s formula); v4-only advisories keep the vector and a null score. In CVE mode, <code>nvd.cvss_score</code> is NVD&#x27;s own score.</p>
 <p><strong>What is not included?</strong> Operating-system packages (Debian, Ubuntu, Alpine, Red Hat), container images and transitive dependencies: pass each package you care about. Advisories from sources whose licence forbids commercial reuse (Chainguard/Wolfi, CC BY-NC-ND) are omitted, with a warning naming them.</p>
 <p><strong>Can I republish the results?</strong> Keep the <code>attribution</code> text. Licences, checked first-hand on 6 Nov 2026: - OSV.dev lists a licence per source (<a href="https://google.github.io/osv.dev/data/">osv.dev data sources</a>). We use only: GitHub Advisory Database, PyPA, Go and OSS-Fuzz data (CC BY 4.0, which requires credit and noting changes: each item names its <code>source_db</code> and <code>license</code>), RustSec (CC0 1.0), OpenSSF Malicious Packages (Apache 2.0) and NVD-converted CVE records (NVD is a US government work in the public domain; CVE content is used under MITRE&#x27;s <a href="https://www.cve.org/Legal/TermsOfUse">CVE Terms of Use</a>, whose copyright line is in <code>attribution</code>). - CISA KEV: &quot;The KEV database is distributed under the Creative Commons 0 1.0 License&quot; (<a href="https://www.cisa.gov/sites/default/files/licenses/kev/license.txt">license.txt</a>); no CISA endorsement is implied. - FIRST EPSS: &quot;Attribution is requested when EPSS data is used in publications or products&quot; (<a href="https://www.first.org/epss/faq">EPSS FAQ</a>); FIRST&#x27;s <a href="https://www.first.org/about/policies/terms">Services Terms</a> license distribution for vulnerability disclosure, incident response or preventative cybersecurity uses. - NVD: This product uses the NVD API but is not endorsed or certified by the NVD (<a href="https://nvd.nist.gov/developers/terms-of-use">NVD terms of use</a>). NVD descriptions over 1,000 characters are shortened and marked as shortened by Bosco Labs. - deps.dev (existence check only): its data is &quot;available under a CC-BY 4.0 license&quot; and the API is used under the Google API Terms of Service (<a href="https://github.com/google/deps.dev#data">deps.dev</a>); only a yes/no is used.</p>
 <p><strong>Personal data?</strong> None. Advisories describe software, not people.</p>
-<div class="actions"><a class="btn" href="https://apify.com/bosco_labs/package-vulns">Run it on Apify Store &rarr;</a> <a class="btn ghost" href="/api.html#key">Try the API: $5.00 free credit</a></div>
+<div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/package-vulns">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>
 </main>
-<footer><div class="wrap"><p><a href="/">All tools</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
+<footer><div class="wrap"><p><a href="/">Home</a> · <a href="/more.html">More data</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
 <p>Data from official public sources, with a source link on every row. Not investment, legal or medical advice.</p></div></footer>
 <script>
 (function(){try{var q=new URLSearchParams(location.search),s=q.get("src")||q.get("utm_source"),r=document.referrer?new URL(document.referrer).hostname:"";

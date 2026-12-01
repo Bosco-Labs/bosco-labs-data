@@ -42,6 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
+   "dateModified": "2026-11-27",
    "installUrl": "https://apify.com/bosco_labs/drug-safety"
   },
   {
@@ -140,7 +141,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Bosco Labs</a>
-<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/#tools">All tools</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
+<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/more.html">More data</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#macro-health-places">Macro, health &amp; places</a></p>
 <article>
@@ -149,7 +150,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p class="lead"><strong>Answers &quot;is this drug safe, and where does it stand with regulators?&quot; in one call</strong>: the FDA boxed warning and indications, the most reported FAERS adverse reactions (counts), US recalls and shortages, and EU authorisation, EPAR link and EU shortages, for one drug name, with a source link for every section. Built for <strong>AI agents</strong> and people in pharma, health tech, pharmacy, compliance and investing. A full dossier (the default) costs $0.02 (5 drug-queries); one section costs $0.004.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.02 per dossier or $0.004 per single-section query</div><div class="fact"><b>Domain</b>Macro, health &amp; places</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402</a></div></div>
 <p><strong>Pricing (pay per event):</strong> $0.02 per <code>dossier</code> (all five sections), or $0.004 per <code>drug-query</code> for one section. Invalid input, unknown drugs, empty answers and partial answers (a source failed) cost nothing.</p>
-<div class="actions"><a class="btn" href="https://apify.com/bosco_labs/drug-safety">Run it on Apify Store &rarr;</a> <a class="btn ghost" href="/api.html#key">Try the API: $5.00 free credit</a></div>
+<div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/drug-safety">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
 <div class="table"><table><thead><tr><th>Channel</th><th>How</th><th>Pay</th></tr></thead><tbody>
@@ -389,6 +390,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <pre><code>{ &quot;drug&quot;: &quot;semaglutide&quot; }</code></pre>
 <p>one row, stable <code>snake_case</code> fields, ISO dates, numbers as numbers, <code>null</code> for unknown, a <code>source_url</code> per section, and a <code>notice</code> to pass on (not medical advice). The run&#x27;s status message is a one-line answer, e.g. &quot;semaglutide (semaglutide): boxed warning; 86,031 FAERS reports (top: NAUSEA, OFF LABEL USE); 57 US recalls; ...&quot;. Typical run: 1-3 seconds after start-up.</p>
 <p>Or call the Apify API: <code>POST https://api.apify.com/v2/acts/bosco_labs~drug-safety/run-sync-get-dataset-items</code> with the input as JSON body. <strong>Cost:</strong> $0.02 per dossier or $0.004 per single-section query.</p>
+<p>An empty result (<code>[]</code>) comes with the reason in the run&rsquo;s <code>statusMessage</code>: a refused input (e.g. an unknown name or a bad date) ends the run SUCCEEDED with no result rows (at most one free item naming the problem) and nothing charged, a source that is down ends it FAILED. The sync endpoint returns only the items of a run that succeeded (a FAILED run makes it answer with an HTTP error naming the run ID, not <code>[]</code>); to read the reason, start the run with <code>POST https://api.apify.com/v2/acts/bosco_labs~drug-safety/runs?waitForFinish=60</code>, read <code>status</code> and <code>statusMessage</code> from <code>GET https://api.apify.com/v2/actor-runs/&lt;runId&gt;</code>, then the rows from its <code>defaultDatasetId</code> (<a href="https://docs.apify.com/academy/api/run-actor-and-retrieve-data-via-api">Apify docs</a>).</p>
 <h2 id="http-api">HTTP API</h2>
 <p>Also on the Bosco Labs HTTP API (beta): same input and same rows as the Actor, <strong>$0.004 per sub-query; a full dossier = 5 units ($0.02); partial answers are free</strong> from prepaid credits (max 1 drug per call). <a href="/api.html#key">Get a key</a> with a $5.00 free trial; see <a href="/api.html">prices and limits</a>.</p>
 <pre><code>curl https://api.boscolabs.dev/v1/drug-safety \
@@ -399,7 +401,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 
 <h2>Input fields</h2>
 <div class="table"><table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-<tr><td><code>drug</code></td><td>string (required)</td><td>One drug: generic name, active ingredient or brand, e.g. &quot;semaglutide&quot;, &quot;metformin&quot; or &quot;Ozempic&quot;. Case does not matter. Brand names are resolved to the active ingredient for FAERS, recalls, shortages and EMA. An unknown or misspelled name fails in seconds with close names to try (nothing charged). Required.</td></tr>
+<tr><td><code>drug</code></td><td>string (required)</td><td>One drug: generic name, active ingredient or brand, e.g. &quot;semaglutide&quot;, &quot;metformin&quot; or &quot;Ozempic&quot;. Case does not matter. Brand names are resolved to the active ingredient for FAERS, recalls, shortages and EMA. An unknown or misspelled name ends the run in seconds with close names to try (nothing charged). Required.</td></tr>
 <tr><td><code>mode</code></td><td>string</td><td>&quot;dossier&quot; (default) fills all five sections in one call and costs $0.02 (one <code>dossier</code> event; on the API 5 drug-queries of $0.004). The other values fill one section only and cost one <code>drug-query</code> event ($0.004): &quot;label&quot;, &quot;adverse_events_top&quot;, &quot;recalls&quot;, &quot;shortages&quot; or &quot;eu_status&quot;. Sections not asked for are null. Empty = dossier.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>Cap on each list in the row: top FAERS reactions, recalls (newest first), US shortage records, EU products and EU shortages, e.g. 10. Default 10, maximum 50. Totals are always reported in full. Does not change the price.</td></tr>
 </tbody></table></div>
@@ -414,11 +416,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p><strong>Why did my run cost nothing?</strong> Unknown names, invalid input, sub-queries that find nothing (for example <code>recalls</code> for a drug that was never recalled) and partial answers (a source did not answer, see <code>failed_sections</code>) are not charged. The row is still saved so you can see the answer; run again later for a complete, charged one.</p>
 <p>US data from <a href="https://open.fda.gov">openFDA</a> (U.S. Food and Drug Administration). Under the <a href="https://open.fda.gov/terms/">openFDA terms</a> the drug data are public domain under CC0: &quot;You can copy, modify, distribute, and perform the work, even for commercial purposes, all without asking permission.&quot; Not endorsed by FDA. openFDA&#x27;s device data carry GMDN nomenclature that needs a licence from the GMDN Agency; this Actor reads only the drug endpoints, never device data.</p>
 <p>EU data from the European Medicines Agency&#x27;s public JSON data files (<a href="https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json">medicines</a>, <a href="https://www.ema.europa.eu/en/documents/report/shortages-output-json-report_en.json">shortages</a>). EMA&#x27;s <a href="https://www.ema.europa.eu/en/about-us/legal-notice">legal notice</a> allows reproduction &quot;for non-commercial and commercial purposes, provided that EMA is always acknowledged as the source of the material&quot;, and &quot;Such acknowledgement must be included in each copy of the material.&quot; Every row therefore carries an <code>attribution</code> that names EMA as the source with the URL and the month and year of access; keep it with any copy. EMA does not endorse Bosco Labs. Bosco Labs selects fields, shortens long texts (cut texts end with <code>[truncated]</code>) and returns FAERS as counts only.</p>
-<div class="actions"><a class="btn" href="https://apify.com/bosco_labs/drug-safety">Run it on Apify Store &rarr;</a> <a class="btn ghost" href="/api.html#key">Try the API: $5.00 free credit</a></div>
+<div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/drug-safety">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>
 </main>
-<footer><div class="wrap"><p><a href="/">All tools</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
+<footer><div class="wrap"><p><a href="/">Home</a> · <a href="/more.html">More data</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
 <p>Data from official public sources, with a source link on every row. Not investment, legal or medical advice.</p></div></footer>
 <script>
 (function(){try{var q=new URLSearchParams(location.search),s=q.get("src")||q.get("utm_source"),r=document.referrer?new URL(document.referrer).hostname:"";

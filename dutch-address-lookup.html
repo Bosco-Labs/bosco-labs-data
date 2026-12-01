@@ -42,6 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
+   "dateModified": "2026-11-27",
    "installUrl": "https://apify.com/bosco_labs/dutch-address-lookup"
   },
   {
@@ -140,7 +141,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Bosco Labs</a>
-<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/#tools">All tools</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
+<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/more.html">More data</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#macro-health-places">Macro, health &amp; places</a></p>
 <article>
@@ -149,7 +150,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p class="lead"><strong>Checks and geocodes Dutch addresses against the BAG</strong>, the official Dutch register of addresses and buildings (Kadaster, served by PDOK). Each address comes back normalised with its postcode, BAG ids, WGS84 and RD coordinates, and building details: construction year, use, floor area, status and number of units. Built for <strong>AI agents</strong> doing real estate, logistics, KYC/KYB, insurance or local-business tasks, and for people cleaning address lists.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.002 per resolved address</div><div class="fact"><b>Domain</b>Macro, health &amp; places</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402</a></div></div>
 <p><strong>Pricing (pay per event):</strong> $0.002 per resolved address. Inputs that don&#x27;t resolve to one address (ambiguous, not found, invalid) are returned too, free of charge.</p>
-<div class="actions"><a class="btn" href="https://apify.com/bosco_labs/dutch-address-lookup">Run it on Apify Store &rarr;</a> <a class="btn ghost" href="/api.html#key">Try the API: $5.00 free credit</a></div>
+<div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/dutch-address-lookup">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
 <div class="table"><table><thead><tr><th>Channel</th><th>How</th><th>Pay</th></tr></thead><tbody>
@@ -221,7 +222,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>schema_version</code></td><td>string</td><td>Output schema version.</td></tr>
 <tr><td><code>input</code></td><td>string</td><td>The input as given: a free-text address, &#x27;POSTCODE number(-to) addition&#x27; for postcode queries, or a BAG id.</td></tr>
 <tr><td><code>input_type</code></td><td>string</td><td>Which input this row answers: address (free text), postcode, or bag_id.</td></tr>
-<tr><td><code>resolved</code></td><td>boolean</td><td>true = one BAG address (or, for a pand id, one building) was found; only these rows are charged.</td></tr>
+<tr><td><code>resolved</code></td><td>boolean</td><td>true = one BAG address (or, for a pand id, one building) was found; only these rows are charged, except one whose building details (asked for in include) the BAG OGC API failed to send (see warnings).</td></tr>
 <tr><td><code>match_quality</code></td><td>string</td><td>exact: every part of the input agrees with the BAG; probable: one address fits but part of the input differs or is missing (see warnings); ambiguous: several addresses fit (see candidates); not_found: no BAG address fits; invalid_input: not a valid BAG id; source_error: PDOK did not answer.</td></tr>
 <tr><td><code>match_score</code></td><td>number | null</td><td>PDOK Locatieserver relevance score for free-text matches (relative within one query, higher is better); null for postcode and BAG id lookups.</td></tr>
 <tr><td><code>address</code></td><td>object | null</td><td>The normalised BAG address. null when not resolved or &#x27;address&#x27; is not in include.</td></tr>
@@ -242,6 +243,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <pre><code>{ &quot;addresses&quot;: [&quot;Damrak 1 Amsterdam&quot;] }</code></pre>
 
 <p>Or call the Apify API: <code>POST https://api.apify.com/v2/acts/bosco_labs~dutch-address-lookup/run-sync-get-dataset-items</code> with the input as JSON body. <strong>Cost:</strong> $0.002 per resolved address.</p>
+<p>An empty result (<code>[]</code>) comes with the reason in the run&rsquo;s <code>statusMessage</code>: a refused input (e.g. an unknown name or a bad date) ends the run SUCCEEDED with no result rows (at most one free item naming the problem) and nothing charged, a source that is down ends it FAILED. The sync endpoint returns only the items of a run that succeeded (a FAILED run makes it answer with an HTTP error naming the run ID, not <code>[]</code>); to read the reason, start the run with <code>POST https://api.apify.com/v2/acts/bosco_labs~dutch-address-lookup/runs?waitForFinish=60</code>, read <code>status</code> and <code>statusMessage</code> from <code>GET https://api.apify.com/v2/actor-runs/&lt;runId&gt;</code>, then the rows from its <code>defaultDatasetId</code> (<a href="https://docs.apify.com/academy/api/run-actor-and-retrieve-data-via-api">Apify docs</a>).</p>
 <h2 id="http-api">HTTP API</h2>
 <p>Also on the Bosco Labs HTTP API (beta): same input and same rows as the Actor, <strong>$0.002 per address resolved (unresolved inputs are free)</strong> from prepaid credits (max 50 addresses/BAG ids or 1 postcode (100 addresses) per call). <a href="/api.html#key">Get a key</a> with a $5.00 free trial; see <a href="/api.html">prices and limits</a>.</p>
 <pre><code>curl https://api.boscolabs.dev/v1/dutch-address-lookup \
@@ -269,13 +271,13 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p><strong>Why is <code>construction_year</code> odd sometimes?</strong> Construction years are as registered by the municipality. Very old buildings often carry an estimated year (e.g. 1600, 1850).</p>
 <p><strong>Are demolished buildings or withdrawn addresses returned?</strong> Address search covers current BAG addresses. A pand id of a demolished building still returns its record, with <code>building_status</code> &quot;Pand gesloopt&quot;.</p>
 <p><strong>Limits?</strong></p>
-<ul><li>100 addresses + BAG ids per run, and up to 100 addresses per postcode query. A larger postcode result says so in <code>warnings</code>; narrow the house number range.</li><li>PDOK is a free best-effort service. If it does not answer, rows are marked <code>source_error</code> and not charged.</li></ul>
+<ul><li>100 addresses + BAG ids per run, and up to 100 addresses per postcode query. A larger postcode result says so in <code>warnings</code>; narrow the house number range.</li><li>PDOK is a free best-effort service. If it does not answer, rows are marked <code>source_error</code> and not charged. An address whose building details (asked for in <code>include</code>) the BAG OGC API did not send is returned free, with a warning.</li></ul>
 <p><strong>Licence and attribution.</strong> BAG data: Kadaster, Public Domain Mark 1.0, served by PDOK. No endorsement by Kadaster or PDOK is implied. See <code>LEGAL.md</code>.</p>
-<div class="actions"><a class="btn" href="https://apify.com/bosco_labs/dutch-address-lookup">Run it on Apify Store &rarr;</a> <a class="btn ghost" href="/api.html#key">Try the API: $5.00 free credit</a></div>
+<div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/dutch-address-lookup">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>
 </main>
-<footer><div class="wrap"><p><a href="/">All tools</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
+<footer><div class="wrap"><p><a href="/">Home</a> · <a href="/more.html">More data</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
 <p>Data from official public sources, with a source link on every row. Not investment, legal or medical advice.</p></div></footer>
 <script>
 (function(){try{var q=new URLSearchParams(location.search),s=q.get("src")||q.get("utm_source"),r=document.referrer?new URL(document.referrer).hostname:"";

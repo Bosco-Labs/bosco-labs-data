@@ -101,20 +101,20 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Bosco Labs</a>
-<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/#tools">All tools</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
+<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/more.html">More data</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
 <main class="wrap" id="main">
 <div class="prose">
 <h1 class="top">Trust and data handling</h1>
 <p class="lead">What an agent builder or compliance reviewer usually asks first, answered in one place. Questions: <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a>.</p>
 <h2>What the tools do</h2>
 <ul>
-<li>Every HTTP API tool only <strong>reads</strong> public, official sources (SEC EDGAR, company registers, the OFAC, UK and EU sanctions lists, EUR-Lex, TED and others) and writes nowhere. No tool asks you for a login, cookie or password for another service.</li>
+<li>Every HTTP API tool only <strong>reads</strong> public, official sources (SEC EDGAR, company registers, the OFAC, UK, EU and UN sanctions lists, EUR-Lex, TED and others) and writes nowhere. No tool asks you for a login, cookie or password for another service.</li>
 <li>Every result row links to the official source it came from. Each tool page names its sources and their licence terms; sources whose terms do not allow resale (for example OpenSanctions) are not used.</li>
 <li>The free planner (<code>POST https://api.boscolabs.dev/v1/plan</code>) works from rules and examples. Only when those are unsure and the caller passed no entities does one budget-capped AI step extract the names and identifiers from the question (the plan then says <code>assisted</code>); if that does not help it returns <code>not_covered</code> and candidate tools instead of guessing. It is tested on a fixed set of compliance questions so that it does not screen a place, a role or a phrase from your question as if it were a name.</li>
 </ul>
 <h2>Sanctions screening is a screening aid</h2>
 <ul>
-<li>It checks names against the official OFAC SDN and Consolidated lists, the US Consolidated Screening List, the UK Sanctions List and the EU Consolidated Financial Sanctions List. Each result names every list checked with its version date.</li>
+<li>It checks names against the official OFAC SDN and Consolidated lists, the US Consolidated Screening List, the UK Sanctions List, the EU Consolidated Financial Sanctions List and the UN Security Council Consolidated List. Each result names every list checked with its version date.</li>
 <li>No PEP or adverse-media lists are covered. Neither a match nor no match is a compliance determination: review every match against countries, identifiers and dates before acting.</li>
 <li>If a list could not be loaded, the result says so: <code>complete: false</code>, <code>lists_not_checked</code>, and a no-match summary that ends with <code>INCOMPLETE</code>.</li>
 </ul>
@@ -126,10 +126,10 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p>Self-serve only for now: prepaid credits by card, or pay per call with x402. We do not yet offer invoices, service-level agreements or data processing agreements. See the <a href="/terms.html">terms</a>.</p>
 <h2>Report a problem</h2>
 <p>A wrong result, a security issue or a source that looks stale: <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a>. Include the tool, the input and the time of the call.</p>
-<p class="muted">Last updated 2026-11-15.</p>
+<p class="muted">Last updated 2026-11-30.</p>
 </div>
 </main>
-<footer><div class="wrap"><p><a href="/">All tools</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
+<footer><div class="wrap"><p><a href="/">Home</a> · <a href="/more.html">More data</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
 <p>Data from official public sources, with a source link on every row. Not investment, legal or medical advice.</p></div></footer>
 <script>
 (function(){try{var q=new URLSearchParams(location.search),s=q.get("src")||q.get("utm_source"),r=document.referrer?new URL(document.referrer).hostname:"";

@@ -101,7 +101,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Bosco Labs</a>
-<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/#tools">All tools</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
+<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/more.html">More data</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
 <main class="wrap" id="main">
 <div class="prose">
 <h1 class="top">Privacy</h1>
@@ -109,7 +109,9 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <h2>API calls</h2>
 <ul>
 <li><strong>What we log</strong>, one line per call: a key id, the tool, the HTTP status, the number of rows, the credits charged, the duration and any source warnings. For some requests that we answer with an error, such as 400, 401 or 404, the log holds more. It holds the method, the path, the User-Agent (the name the calling program sends about itself), the content type and the referring page. It also holds whether a payment header was sent and the names of the fields in the body, never their values.</li>
-<li><strong>What we never log or store</strong>: request bodies and results, except the field names named above and the questions to the free planner and the client name described below. The names you screen with <code>sanctions-screening</code> and the companies or laws you look up are processed only to answer the call and are never stored.</li>
+<li><strong>What we never log or store</strong>: request bodies and results, except the field names named above and the questions to the free planner and the client name described below. The names you screen with <code>sanctions-screening</code> and the companies or laws you look up are processed only to answer the call and are not stored in readable form (the next point covers the one record of an empty or failed answer).</li>
+<li><strong>The keyless demo</strong> (<code>POST /demo/check</code>, the page <a href="/try.html">try</a>): to allow three checks per network per day we keep a daily-salted hash of the network part of the IP address (its /24 for IPv4, /64 for IPv6, never the address itself) and a count. The hash cannot be linked across days. The company name or number you type is processed to answer the call and is not stored.</li>
+<li><strong>Answers that were empty, partial or failed</strong>: when a call finds nothing, is answered only in part because a source failed, or ends in an error, we keep one row for 90 days: the key id, the tool, the two-letter country, the outcome, a short reason from our own fixed list and a SHA-256 hash of the lookup (not the lookup itself). It tells us which unsupported lookups callers try, so we know which registers to add. For <code>sanctions-screening</code>, which can be given a person's name, we store no hash at all. Successful answers are not recorded this way.</li>
 <li><strong>What we count</strong>, without any name or question: per day, tool and country, how often a call ended in a free refusal or in a check we could not make for that country. It tells us which registers to add next. A count is a number next to a tool and a two-letter country code, nothing else.</li>
 <li><strong>Who connects</strong>: per day, endpoint (the address called) and tool we count calls by client. The client is the kind of program, read from the User-Agent, for example curl or a browser. Or it is the first word of the User-Agent, or of the name an MCP client gives when it connects. Words such as mcp, client or desktop stay with that word, and so does the major version of an MCP client. In these counts we never keep a whole User-Agent of several words, and no IP address. If someone puts a personal name or a short key in the User-Agent or in that name, its first word would be counted.</li>
 <li><strong>Questions to the free planner</strong> (<code>POST /v1/plan</code>, the box on our home page and the MCP tool <code>plan_records_query</code>): we keep the text of a question for 30 days. We read these questions to learn which data to add. Before a question is stored, we cut it down:
@@ -153,16 +155,16 @@ This removes most names, addresses, keys and passwords. It does not remove every
 <ul>
 <li>API request logs: only as long as Vercel keeps runtime logs (days, not months).</li>
 <li>E-mail address, hashed key and ledger: while your key exists; ask us to delete them. Payment records: as long as bookkeeping and tax law require (seven years in the Netherlands).</li>
-<li>Sign-up IP hashes: only for the daily sign-up limit.</li>
+<li>Sign-up IP hashes: only for the daily sign-up limit. Demo-check counts: one number per day, deleted on the first demo check each day once older than 7 days.</li>
 <li>Questions to the free planner: 30 days, then deleted by a daily job. We count whole days by UTC time, so a question asked late in the day is deleted up to a day sooner.</li>
 <li>Client counts (who connects) and the counts of calls we could not serve: no end date. A count is a number per day and tool, and per client or per country. No question and no IP address.</li>
 </ul>
 <h2>Data in the results</h2>
 <p>Some tools return personal data that official sources publish, such as the names of sanctioned persons, company officers or insiders in SEC filings. We return it unchanged, with a link to its source, for compliance, research and due-diligence purposes, and limit how much a single call returns.</p>
-<p class="muted">Last updated 2026-11-15.</p>
+<p class="muted">Last updated 2026-11-30.</p>
 </div>
 </main>
-<footer><div class="wrap"><p><a href="/">All tools</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
+<footer><div class="wrap"><p><a href="/">Home</a> · <a href="/more.html">More data</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
 <p>Data from official public sources, with a source link on every row. Not investment, legal or medical advice.</p></div></footer>
 <script>
 (function(){try{var q=new URLSearchParams(location.search),s=q.get("src")||q.get("utm_source"),r=document.referrer?new URL(document.referrer).hostname:"";

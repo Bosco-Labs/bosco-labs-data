@@ -42,6 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
+   "dateModified": "2026-11-27",
    "installUrl": "https://apify.com/bosco_labs/company-accounts"
   },
   {
@@ -140,7 +141,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Bosco Labs</a>
-<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/#tools">All tools</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
+<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/more.html">More data</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#companies">Companies</a></p>
 <article>
@@ -149,7 +150,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p class="lead">Get <strong>normalized financials of UK, Danish and Norwegian companies, including private ones</strong>, straight from the official accounts they file with <strong>Companies House</strong> (UK), <strong>Erhvervsstyrelsen</strong> (Denmark) and the <strong>Brønnøysund Register of Company Accounts</strong> (Norway): revenue, gross profit, operating profit, net income, equity, net assets, current assets, cash, creditors and employees. Every number comes with <strong>the exact fact or field it was taken from</strong>, so you can audit any value. Each row also gets the company&#x27;s <strong>LEI</strong> from GLEIF when it has one. Look up companies by company number, CVR or organisation number, or get the newest filings. For credit checks, KYB, M&amp;A and lead research, and for AI agents.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.04 per company-year</div><div class="fact"><b>Domain</b>Companies</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402, Local MCP server</a></div></div>
 <p><strong>Pricing (pay per event):</strong> $0.04 per company-year ($40 per 1,000 rows). Rows where the filing tags no figures at all (e.g. some dormant companies) are skipped and not charged. The Actor stops at your max charge limit.</p>
-<div class="actions"><a class="btn" href="https://apify.com/bosco_labs/company-accounts">Run it on Apify Store &rarr;</a> <a class="btn ghost" href="/api.html#key">Try the API: $5.00 free credit</a></div>
+<div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/company-accounts">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
 <div class="table"><table><thead><tr><th>Channel</th><th>How</th><th>Pay</th></tr></thead><tbody>
@@ -247,8 +248,9 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <pre><code>https://mcp.apify.com?tools=bosco_labs/company-accounts</code></pre>
 <p>For &ldquo;What were Novo Nordisk&#x27;s revenue and equity in its latest Danish annual report?&rdquo; the agent passes:</p>
 <pre><code>{&quot;cvrNumbers&quot;: [&quot;24256790&quot;], &quot;maxResults&quot;: 1}</code></pre>
-<p>stable, typed JSON, one row per company per fiscal year. Every row has <code>schema_version</code> and a <code>source_url</code> pointing to the filed accounts or the register page a person can open (plus <code>source_data_url</code>, the machine-readable file, and a <code>sources</code> entry per value), so the agent can cite its source. With registration numbers, only their countries are read, so a lookup never returns other companies; bad numbers fail at once with a valid example.</p>
+<p>stable, typed JSON, one row per company per fiscal year. Every row has <code>schema_version</code> and a <code>source_url</code> pointing to the filed accounts or the register page a person can open (plus <code>source_data_url</code>, the machine-readable file, and a <code>sources</code> entry per value), so the agent can cite its source. With registration numbers, only their countries are read, so a lookup never returns other companies; bad numbers end the run at once with a valid example (nothing charged).</p>
 <p>Or call the Apify API: <code>POST https://api.apify.com/v2/acts/bosco_labs~company-accounts/run-sync-get-dataset-items</code> with the input as JSON body. <strong>Cost:</strong> $0.04 per company-year.</p>
+<p>An empty result (<code>[]</code>) comes with the reason in the run&rsquo;s <code>statusMessage</code>: a refused input (e.g. an unknown name or a bad date) ends the run SUCCEEDED with no result rows (at most one free item naming the problem) and nothing charged, a source that is down ends it FAILED. The sync endpoint returns only the items of a run that succeeded (a FAILED run makes it answer with an HTTP error naming the run ID, not <code>[]</code>); to read the reason, start the run with <code>POST https://api.apify.com/v2/acts/bosco_labs~company-accounts/runs?waitForFinish=60</code>, read <code>status</code> and <code>statusMessage</code> from <code>GET https://api.apify.com/v2/actor-runs/&lt;runId&gt;</code>, then the rows from its <code>defaultDatasetId</code> (<a href="https://docs.apify.com/academy/api/run-actor-and-retrieve-data-via-api">Apify docs</a>).</p>
 <h2 id="http-api">HTTP API</h2>
 <p>Also on the Bosco Labs HTTP API (beta): same input and same rows as the Actor, <strong>$0.04 per company-year</strong> from prepaid credits (max 5 companies, 10 years per country (maxResults) per call). <a href="/api.html#key">Get a key</a> with a $5.00 free trial; see <a href="/api.html">prices and limits</a>.</p>
 <pre><code>curl https://api.boscolabs.dev/v1/company-accounts \
@@ -273,14 +275,14 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p><strong>Can I get older UK accounts?</strong> Yes, by company number: every year with digital (iXBRL) accounts. Older paper or PDF-only filings have no data to read and are skipped.</p>
 <p><strong>Why is <code>lei</code> null?</strong> The company has no LEI (most small companies don&#x27;t), or GLEIF has it under a different registration number. <code>lei_status</code> shows whether an LEI found is still <code>ISSUED</code> or e.g. <code>LAPSED</code> (not renewed).</p>
 <p><strong>Are Norwegian figures consolidated?</strong> No: rows hold the company&#x27;s own accounts. Equinor&#x27;s row, for example, is the parent company, not the group.</p>
-<p><strong>Is Belgium supported?</strong> Only when the Actor owner has configured access to the National Bank of Belgium&#x27;s web services; otherwise BE is skipped with a log message and costs nothing.</p>
+<p><strong>Is Belgium supported?</strong> Only when the Actor owner has configured access to the National Bank of Belgium&#x27;s web services; otherwise BE is skipped, the run&#x27;s status message says &quot;Belgium (enterpriseNumbers) is not available on this run&quot;, and it costs nothing.</p>
 <p><strong>Personal data?</strong> Rows contain company-level figures and the company name only. Names of directors, board members, auditors or meeting chairs, addresses and free-text notes are never output. Norwegian sole proprietorships are skipped.</p>
 <p><strong>Legal basis?</strong> The accounts are public register filings. See LEGAL.md in the source for the terms checked.</p>
-<div class="actions"><a class="btn" href="https://apify.com/bosco_labs/company-accounts">Run it on Apify Store &rarr;</a> <a class="btn ghost" href="/api.html#key">Try the API: $5.00 free credit</a></div>
+<div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/company-accounts">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>
 </main>
-<footer><div class="wrap"><p><a href="/">All tools</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
+<footer><div class="wrap"><p><a href="/">Home</a> · <a href="/more.html">More data</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
 <p>Data from official public sources, with a source link on every row. Not investment, legal or medical advice.</p></div></footer>
 <script>
 (function(){try{var q=new URLSearchParams(location.search),s=q.get("src")||q.get("utm_source"),r=document.referrer?new URL(document.referrer).hostname:"";

@@ -1,48 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://boscolabs.dev/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://boscolabs.dev/api.html</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://boscolabs.dev/counterparty-check.html</loc><lastmod>2026-11-19</lastmod></url>
-  <url><loc>https://boscolabs.dev/company-check.html</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://boscolabs.dev/vat-iban-check.html</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://boscolabs.dev/company-accounts.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://boscolabs.dev/uk-new-companies.html</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://boscolabs.dev/company-hiring-signals.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://boscolabs.dev/sanctions-screening.html</loc><lastmod>2026-11-19</lastmod></url>
-  <url><loc>https://boscolabs.dev/eu-law-lookup.html</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://boscolabs.dev/national-law-lookup.html</loc><lastmod>2026-11-10</lastmod></url>
-  <url><loc>https://boscolabs.dev/dutch-case-law.html</loc><lastmod>2026-11-10</lastmod></url>
-  <url><loc>https://boscolabs.dev/us-federal-rules.html</loc><lastmod>2026-11-10</lastmod></url>
-  <url><loc>https://boscolabs.dev/product-recalls.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://boscolabs.dev/tariff-lookup.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://boscolabs.dev/sec-insider-trades.html</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://boscolabs.dev/sec-filings-feed.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://boscolabs.dev/us-house-trades.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://boscolabs.dev/sec-ownership.html</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://boscolabs.dev/sec-company-financials.html</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://boscolabs.dev/sec-company-screen.html</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://boscolabs.dev/esef-annual-reports.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://boscolabs.dev/identifier-resolver.html</loc><lastmod>2026-11-10</lastmod></url>
-  <url><loc>https://boscolabs.dev/eu-tenders.html</loc><lastmod>2026-11-10</lastmod></url>
-  <url><loc>https://boscolabs.dev/dod-contract-awards.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://boscolabs.dev/us-federal-awards.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://boscolabs.dev/eu-rates-inflation.html</loc><lastmod>2026-11-10</lastmod></url>
-  <url><loc>https://boscolabs.dev/clinical-trials.html</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://boscolabs.dev/drug-safety.html</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://boscolabs.dev/dutch-address-lookup.html</loc><lastmod>2026-11-10</lastmod></url>
-  <url><loc>https://boscolabs.dev/weather-forecast.html</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://boscolabs.dev/us-energy-prices.html</loc><lastmod>2026-11-10</lastmod></url>
-  <url><loc>https://boscolabs.dev/package-vulns.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://boscolabs.dev/pdf-to-data.html</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://boscolabs.dev/dataset-dedup.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://boscolabs.dev/dataset-change-monitor.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://boscolabs.dev/sheets-export.html</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://boscolabs.dev/wallet-screening.html</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://boscolabs.dev/privacy.html</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>https://boscolabs.dev/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://boscolabs.dev/api.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://boscolabs.dev/counterparty-check.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://boscolabs.dev/company-check.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://boscolabs.dev/vat-iban-check.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://boscolabs.dev/company-accounts.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/uk-new-companies.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/company-hiring-signals.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/sanctions-screening.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://boscolabs.dev/eu-law-lookup.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/national-law-lookup.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/dutch-case-law.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/us-federal-rules.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/product-recalls.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/tariff-lookup.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/sec-insider-trades.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/sec-filings-feed.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/us-house-trades.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/sec-ownership.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/sec-company-financials.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/sec-company-screen.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/esef-annual-reports.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/identifier-resolver.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/eu-tenders.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/dod-contract-awards.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/us-federal-awards.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/eu-rates-inflation.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/clinical-trials.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/drug-safety.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/dutch-address-lookup.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/weather-forecast.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/us-energy-prices.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/package-vulns.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/pdf-to-data.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/dataset-dedup.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/dataset-change-monitor.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://boscolabs.dev/sheets-export.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://boscolabs.dev/wallet-screening.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://boscolabs.dev/more.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://boscolabs.dev/privacy.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://boscolabs.dev/terms.html</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://boscolabs.dev/security.html</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://boscolabs.dev/status.html</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://boscolabs.dev/account.html</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://boscolabs.dev/security.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://boscolabs.dev/status.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://boscolabs.dev/account.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://boscolabs.dev/benchmark.html</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://boscolabs.dev/q/index.html</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://boscolabs.dev/q/tesla-insider-buys-last-90-days.html</loc><lastmod>2026-11-10</lastmod></url>
@@ -152,7 +153,7 @@
   <url><loc>https://boscolabs.dev/blog/counterparty-check-benchmark.html</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://boscolabs.dev/blog/kyb-mcp-server-ai-agents.html</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://boscolabs.dev/blog/vies-vat-check-api-python.html</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://boscolabs.dev/registers/index.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://boscolabs.dev/registers/index.html</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://boscolabs.dev/registers/be.html</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://boscolabs.dev/registers/cz.html</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://boscolabs.dev/registers/ee.html</loc><lastmod>2026-11-11</lastmod></url>
@@ -160,9 +161,11 @@
   <url><loc>https://boscolabs.dev/registers/fr.html</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://boscolabs.dev/registers/ie.html</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://boscolabs.dev/registers/lv.html</loc><lastmod>2026-11-11</lastmod></url>
+  <url><loc>https://boscolabs.dev/registers/lt.html</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://boscolabs.dev/registers/no.html</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://boscolabs.dev/registers/pl.html</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://boscolabs.dev/registers/sk.html</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://boscolabs.dev/registers/es.html</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://boscolabs.dev/registers/se.html</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://boscolabs.dev/registers/gb.html</loc><lastmod>2026-11-11</lastmod></url>
 </urlset>

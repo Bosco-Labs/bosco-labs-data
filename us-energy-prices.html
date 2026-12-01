@@ -42,6 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
+   "dateModified": "2026-11-27",
    "installUrl": "https://apify.com/bosco_labs/us-energy-prices"
   },
   {
@@ -140,7 +141,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Bosco Labs</a>
-<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/#tools">All tools</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
+<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/more.html">More data</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#macro-health-places">Macro, health &amp; places</a></p>
 <article>
@@ -148,7 +149,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <div class="prose">
 <p class="lead"><strong>Ask for US energy data by plain name and get the latest value, the change and the recent history.</strong> Weekly retail gasoline and diesel prices (US, regions, 9 states), monthly electricity prices for every state and sector, and the weekly crude, gasoline, distillate and natural gas stock reports, straight from the U.S. Energy Information Administration. No EIA API key needed. Built for <strong>AI agents</strong> and for anyone who needs a quick, sourced number.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.002 per series returned</div><div class="fact"><b>Domain</b>Macro, health &amp; places</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.002 per series returned ($2 per 1,000). A series with no data and the catalogue are free; an unknown name fails in a second and costs nothing. The same data is free at eia.gov with your own API key; you pay for the keyless plain-name lookup, the latest/previous/change summary and the hosted API.</p>
+<p><strong>Pricing (pay per event):</strong> $0.002 per series returned ($2 per 1,000). A series with no data and the catalogue are free; an unknown name ends the run in a second and costs nothing. The same data is free at eia.gov with your own API key; you pay for the keyless plain-name lookup, the latest/previous/change summary and the hosted API.</p>
 <div class="actions"><a class="btn" href="https://apify.com/bosco_labs/us-energy-prices">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -224,12 +225,13 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <pre><code>https://mcp.apify.com?tools=bosco_labs/us-energy-prices</code></pre>
 <p>For &ldquo;How much did US gasoline and diesel prices change last week, and how full is natural gas storage? Cite the source.&rdquo; the agent passes:</p>
 <pre><code>{ &quot;series&quot;: [&quot;gasoline_retail&quot;, &quot;diesel_retail&quot;, &quot;gas_storage&quot;], &quot;last&quot;: 2 }</code></pre>
-<p>one small JSON item per series (about 2 KB with the default 12 observations), stable <code>snake_case</code> fields, numbers as numbers, ISO dates, <code>null</code> for unknown, a source link and the API query per series. Unknown names fail at once with &quot;did you mean&quot; suggestions. 14 series take about 6 seconds.</p>
+<p>one small JSON item per series (about 2 KB with the default 12 observations), stable <code>snake_case</code> fields, numbers as numbers, ISO dates, <code>null</code> for unknown, a source link and the API query per series. Unknown names end the run at once with &quot;did you mean&quot; suggestions (nothing charged). 14 series take about 6 seconds.</p>
 <p>Or call the Apify API: <code>POST https://api.apify.com/v2/acts/bosco_labs~us-energy-prices/run-sync-get-dataset-items</code> with the input as JSON body. <strong>Cost:</strong> $0.002 per series returned.</p>
+<p>An empty result (<code>[]</code>) comes with the reason in the run&rsquo;s <code>statusMessage</code>: a refused input (e.g. an unknown name or a bad date) ends the run SUCCEEDED with no result rows (at most one free item naming the problem) and nothing charged, a source that is down ends it FAILED. The sync endpoint returns only the items of a run that succeeded (a FAILED run makes it answer with an HTTP error naming the run ID, not <code>[]</code>); to read the reason, start the run with <code>POST https://api.apify.com/v2/acts/bosco_labs~us-energy-prices/runs?waitForFinish=60</code>, read <code>status</code> and <code>statusMessage</code> from <code>GET https://api.apify.com/v2/actor-runs/&lt;runId&gt;</code>, then the rows from its <code>defaultDatasetId</code> (<a href="https://docs.apify.com/academy/api/run-actor-and-retrieve-data-via-api">Apify docs</a>).</p>
 
 <h2>Input fields</h2>
 <div class="table"><table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-<tr><td><code>series</code></td><td>array</td><td>Which series to fetch, by plain name (case-insensitive), up to 20 per run, e.g. [&quot;gasoline_retail:CA&quot;, &quot;crude_stocks&quot;, &quot;electricity_price:TX:RES&quot;]. Names: gasoline_retail[:&lt;area&gt;] and diesel_retail[:&lt;area&gt;] (USD/gallon, weekly; area US (default), PADD1-PADD5, or CA, CO, FL, MA, MN, NY, OH, TX, WA; diesel US, PADD1-5, CA), electricity_price[:&lt;state&gt;[:&lt;sector&gt;]] (cents/kWh, monthly; state US (default) or a 2-letter code; sector ALL (default), RES, COM, IND, TRA), crude_stocks, spr_stocks, gasoline_stocks, distillate_stocks (thousand barrels, weekly), crude_production (thousand barrels/day, weekly), gas_storage (Bcf, weekly), refinery_utilization (%, weekly). Not offered: WTI/Brent/Henry Hub spot prices (licensed third-party data at EIA). An unknown name fails at once with suggestions and costs nothing. Empty = list the catalogue for free.</td></tr>
+<tr><td><code>series</code></td><td>array</td><td>Which series to fetch, by plain name (case-insensitive), up to 20 per run, e.g. [&quot;gasoline_retail:CA&quot;, &quot;crude_stocks&quot;, &quot;electricity_price:TX:RES&quot;]. Names: gasoline_retail[:&lt;area&gt;] and diesel_retail[:&lt;area&gt;] (USD/gallon, weekly; area US (default), PADD1-PADD5, or CA, CO, FL, MA, MN, NY, OH, TX, WA; diesel US, PADD1-5, CA), electricity_price[:&lt;state&gt;[:&lt;sector&gt;]] (cents/kWh, monthly; state US (default) or a 2-letter code; sector ALL (default), RES, COM, IND, TRA), crude_stocks, spr_stocks, gasoline_stocks, distillate_stocks (thousand barrels, weekly), crude_production (thousand barrels/day, weekly), gas_storage (Bcf, weekly), refinery_utilization (%, weekly). Not offered: WTI/Brent/Henry Hub spot prices (licensed third-party data at EIA). An unknown name ends the run at once with suggestions and costs nothing. Empty = list the catalogue for free.</td></tr>
 <tr><td><code>last</code></td><td>integer</td><td>How many of the newest observations to return per series, e.g. 12 (12 weeks of a weekly series). Empty = 12, or with dateFrom every observation in the window (up to 1000). latest_value, previous_value and change are always filled. The price is the same for any number.</td></tr>
 <tr><td><code>dateFrom</code></td><td>string</td><td>First date of the window, YYYY-MM-DD, e.g. &quot;2026-01-01&quot;. For monthly series the month holding the date counts. Empty = no lower bound (only <code>last</code> limits).</td></tr>
 <tr><td><code>dateTo</code></td><td>string</td><td>Last date of the window, YYYY-MM-DD, e.g. &quot;2026-03-15&quot;. With last = 1 you get the value on that date or the last one before it. Empty = up to the latest published value.</td></tr>
@@ -246,7 +248,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </div>
 </article>
 </main>
-<footer><div class="wrap"><p><a href="/">All tools</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
+<footer><div class="wrap"><p><a href="/">Home</a> · <a href="/more.html">More data</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
 <p>Data from official public sources, with a source link on every row. Not investment, legal or medical advice.</p></div></footer>
 <script>
 (function(){try{var q=new URLSearchParams(location.search),s=q.get("src")||q.get("utm_source"),r=document.referrer?new URL(document.referrer).hostname:"";

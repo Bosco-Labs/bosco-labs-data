@@ -42,6 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
+   "dateModified": "2026-11-27",
    "installUrl": "https://apify.com/bosco_labs/identifier-resolver"
   },
   {
@@ -140,7 +141,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Bosco Labs</a>
-<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/#tools">All tools</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
+<nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/more.html">More data</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#finance-sec">Finance &amp; SEC</a></p>
 <article>
@@ -149,7 +150,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p class="lead"><strong>One identifier in, the whole crosswalk out:</strong> give an ISIN, LEI, SEC CIK, ticker, FIGI or company name and get the issuer&#x27;s legal name, LEI, CIK, tickers per exchange, ISINs, FIGIs, CFI code and the EU trading venues, each value with its source URL. Built for <strong>AI agents</strong> and people who join datasets keyed by different identifiers (KYC, portfolio data, filings research).</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.002 per resolved identifier</div><div class="fact"><b>Domain</b>Finance &amp; SEC</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402</a></div></div>
 <p><strong>Pricing (pay per event):</strong> $0.002 per resolved identifier (<code>resolve</code>). A malformed identifier (wrong ISIN/LEI/FIGI check digit), an identifier nobody knows, or a failed source costs nothing.</p>
-<div class="actions"><a class="btn" href="https://apify.com/bosco_labs/identifier-resolver">Run it on Apify Store &rarr;</a> <a class="btn ghost" href="/api.html#key">Try the API: $5.00 free credit</a></div>
+<div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/identifier-resolver">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
 <div class="table"><table><thead><tr><th>Channel</th><th>How</th><th>Pay</th></tr></thead><tbody>
@@ -267,6 +268,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <pre><code>{ &quot;identifier&quot;: &quot;NL0010273215&quot; }</code></pre>
 <p>one small row (typically 3-8 KB), stable <code>snake_case</code> fields, <code>null</code> for unknown, a source URL per value. A resolve takes about 0.5-3 seconds (measured 0.3-1.7 s for ISINs, LEIs and CIKs; up to 6 s for names). <strong>Cost:</strong> $0.002 per resolved identifier, billed to the Apify account the MCP server is signed in with.</p>
 <p>Or call the Apify API: <code>POST https://api.apify.com/v2/acts/bosco_labs~identifier-resolver/run-sync-get-dataset-items</code> with the input as JSON body. <strong>Cost:</strong> $0.002 per resolved identifier.</p>
+<p>An empty result (<code>[]</code>) comes with the reason in the run&rsquo;s <code>statusMessage</code>: a refused input (e.g. an unknown name or a bad date) ends the run SUCCEEDED with no result rows (at most one free item naming the problem) and nothing charged, a source that is down ends it FAILED. The sync endpoint returns only the items of a run that succeeded (a FAILED run makes it answer with an HTTP error naming the run ID, not <code>[]</code>); to read the reason, start the run with <code>POST https://api.apify.com/v2/acts/bosco_labs~identifier-resolver/runs?waitForFinish=60</code>, read <code>status</code> and <code>statusMessage</code> from <code>GET https://api.apify.com/v2/actor-runs/&lt;runId&gt;</code>, then the rows from its <code>defaultDatasetId</code> (<a href="https://docs.apify.com/academy/api/run-actor-and-retrieve-data-via-api">Apify docs</a>).</p>
 <h2 id="http-api">HTTP API</h2>
 <p>Also on the Bosco Labs HTTP API (beta): same input and same rows as the Actor, <strong>$0.002 per identifier resolved</strong> from prepaid credits (max 1 identifier per call). <a href="/api.html#key">Get a key</a> with a $5.00 free trial; see <a href="/api.html">prices and limits</a>.</p>
 <pre><code>curl https://api.boscolabs.dev/v1/identifier-resolver \
@@ -277,7 +279,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 
 <h2>Input fields</h2>
 <div class="table"><table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-<tr><td><code>identifier</code></td><td>string (required)</td><td>ONE identifier of a security or company: an ISIN (&quot;US0378331005&quot;), an LEI (&quot;HWUPKR0MPOU8FGXBT394&quot;), an SEC CIK (&quot;320193&quot;), a ticker (&quot;AAPL&quot;, &quot;BRK.B&quot;; add exchange for non-US markets), a FIGI (&quot;BBG000B9XRY4&quot;) or a company name (&quot;Siemens AG&quot;). The type is detected automatically; ISIN, LEI and FIGI check digits are verified before any lookup, and a bad one fails in seconds with the correct digit, at no charge. Required.</td></tr>
+<tr><td><code>identifier</code></td><td>string (required)</td><td>ONE identifier of a security or company: an ISIN (&quot;US0378331005&quot;), an LEI (&quot;HWUPKR0MPOU8FGXBT394&quot;), an SEC CIK (&quot;320193&quot;), a ticker (&quot;AAPL&quot;, &quot;BRK.B&quot;; add exchange for non-US markets), a FIGI (&quot;BBG000B9XRY4&quot;) or a company name (&quot;Siemens AG&quot;). The type is detected automatically; ISIN, LEI and FIGI check digits are verified before any lookup, and a bad one ends the run in seconds with the correct digit, at no charge. Required.</td></tr>
 <tr><td><code>idType</code></td><td>string</td><td>What the identifier is. Default &quot;auto&quot;: digits only = CIK, 20 characters = LEI, 12 characters = ISIN or FIGI (by check digit), up to 6 characters without spaces = ticker (read as a name if no US ticker matches), anything else = company name. Set it for short names; numeric tickers just need exchange (&quot;7203&quot; with &quot;JT&quot;).</td></tr>
 <tr><td><code>exchange</code></td><td>string</td><td>Only for a ticker outside the US: a Bloomberg exchange code (&quot;LN&quot; London, &quot;GR&quot; Germany, &quot;NA&quot; Amsterdam, &quot;FP&quot; Paris, &quot;JT&quot; Tokyo, &quot;SW&quot; Swiss) or a 4-letter MIC (&quot;XLON&quot;, &quot;XAMS&quot;). Empty (default) = US tickers from the SEC&#x27;s list. With an exchange, an all-digit identifier is read as a ticker (&quot;7974&quot; + &quot;JT&quot; = Nintendo), not a CIK.</td></tr>
 </tbody></table></div>
@@ -290,11 +292,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p><strong>How fresh is it?</strong> Live on every call: GLEIF updates daily, FIRDS publishes daily, the SEC ticker list is cached for at most 6 hours per run.</p>
 <p><strong>Personal data?</strong> None. GLEIF records of sole proprietors (natural persons) are never used for name matches.</p>
 <p><strong>Is this investment advice?</strong> No. It returns identifiers and reference data as the sources publish them.</p>
-<div class="actions"><a class="btn" href="https://apify.com/bosco_labs/identifier-resolver">Run it on Apify Store &rarr;</a> <a class="btn ghost" href="/api.html#key">Try the API: $5.00 free credit</a></div>
+<div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/identifier-resolver">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>
 </main>
-<footer><div class="wrap"><p><a href="/">All tools</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
+<footer><div class="wrap"><p><a href="/">Home</a> · <a href="/more.html">More data</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
 <p>Data from official public sources, with a source link on every row. Not investment, legal or medical advice.</p></div></footer>
 <script>
 (function(){try{var q=new URLSearchParams(location.search),s=q.get("src")||q.get("utm_source"),r=document.referrer?new URL(document.referrer).hostname:"";
