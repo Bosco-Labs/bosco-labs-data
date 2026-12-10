@@ -26,8 +26,8 @@
    "@type": "TechArticle",
    "headline": "Check a Polish company by API: the KRS open API",
    "description": "How to check a Polish company with the open KRS API, which needs no token, what has no API at all, and one call for a full check.",
-   "datePublished": "2026-11-11",
-   "dateModified": "2026-11-11",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
    "author": {
     "@type": "Organization",
     "name": "Bosco Labs",
@@ -138,7 +138,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <article class="prose">
 <p class="crumbs"><a href="/registers/index.html">Company registers</a> &rsaquo; Poland</p>
 <h1>Check a Polish company by API: the KRS open API</h1>
-<p class="muted">National Court Register (KRS) &middot; read from the national register &middot; checked <time datetime="2026-11-11">11 November 2026</time></p>
+<p class="muted">National Court Register (KRS) &middot; read from the national register &middot; checked <time datetime="2026-12-08">8 December 2026</time></p>
 <h2>The official route</h2>
 <p>The Ministry of Justice publishes an open API for the National Court Register (KRS). One request returns the current extract of a company:</p>
 <p><code>https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/{KRS}?rejestr=P&amp;format=json</code></p>
@@ -158,6 +158,8 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td>LEI status</td><td>GLEIF</td></tr>
 </tbody></table></div>
 <p>$0.05 per company checked, empty and failed calls are free, and so is a company for which a source we asked failed (you still get the partial answer; on the API within a daily limit).</p>
+<h2>An independent test</h2>
+<p>Datacircle&#x27;s <a href="https://datacircle.dev/business-verification-api-pricing/poland">Poland ranking of business-verification APIs</a> gives Bosco Labs an accuracy score of 100, shown with its Most Accurate badge. Five other providers share that score, so we are tied for most accurate, not alone. Overall we are 7th of 24 on that page, because price and speed pull the score down. Read on 8 December 2026.</p>
 <h2>Sources</h2>
 <ul><li><a href="https://prs.ms.gov.pl/krs/openApi">KRS open API (Ministry of Justice)</a></li><li><a href="https://www.gov.pl/web/kas/api-wykazu-podatnikow-vat">VAT white list API (KAS)</a></li><li><a href="https://www.gov.pl/web/sprawiedliwosc/faq3">Ministry of Justice FAQ on the debtors register</a></li></ul>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a><a class="btn ghost" href="/#ask">Try the planner without a key</a></div>
