@@ -1,5 +1,7 @@
 # Bosco Labs data APIs
 
+[![Bosco-Labs/bosco-labs-data-mcp MCP server](https://glama.ai/mcp/servers/Bosco-Labs/bosco-labs-data-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Bosco-Labs/bosco-labs-data-mcp)
+
 Official-source data for AI agents, with a source link on every row. 29 tools over SEC EDGAR
 (filings, insider trades, 13F and N-PORT holdings, financials), a counterparty (KYB) check for one
 company or a list of up to 10, company registers (UK, DK, NO, FR, FI, EE, PL, US) and annual
