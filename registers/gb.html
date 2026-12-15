@@ -139,6 +139,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p class="crumbs"><a href="/registers/index.html">Company registers</a> &rsaquo; United Kingdom</p>
 <h1>Check a UK company by API: Companies House</h1>
 <p class="muted">Companies House &middot; read from the national register &middot; checked <time datetime="2026-11-11">11 November 2026</time></p>
+<h2>For UK lenders and marketplaces onboarding SMEs</h2>
+<p>Coverage first: for UK companies we read Companies House (status, officers, accounts), The Gazette (corporate insolvency notices since 2020), GLEIF and the OFAC, UN, UK, EU and US export sanctions lists. We do not check UK VAT numbers (HMRC, not VIES), notices from before 2020, PEP lists or adverse media.</p>
+<p>One <code>check_counterparty</code> call on a company number returns, each with its source link:</p>
+<ul><li>register status, company type and incorporation date</li><li>insolvency: Companies House cases and Gazette notices</li><li>the company and its directors and officers against the sanctions lists</li><li>recent accounts where they were filed electronically, and the LEI status</li></ul>
+<p>It costs $0.05 per company. An empty or failed call is free. A new API key comes with $5 of free credit and needs no card, which is 100 checks. The worked example below (&quot;A real check: Tesco PLC&quot;) is a real answer with every source linked; the answer for a small private company has the same shape, with accounts figures only where the company filed them.</p>
 <h2>The official route</h2>
 <p>Companies House has a free REST API. You register on the <a href="https://developer.company-information.service.gov.uk/">developer hub</a>, create a key and send it as the HTTP Basic user name. The limit is 600 requests per 5 minutes per key, and going over it returns 429 for the rest of that window. The company profile gives the name, status, type and registered office. Other endpoints list officers, persons with significant control (PSCs) and charges. The data is Crown copyright under the Open Government Licence v3.0. Companies House also publishes free daily ZIP files of electronically filed accounts, and those need no key.</p>
 <h2>Where it gets hard</h2>
