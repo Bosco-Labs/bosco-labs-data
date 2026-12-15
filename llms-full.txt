@@ -15,8 +15,8 @@ Contact: support@boscolabs.dev
 
 ## Companies
 
-- [Counterparty Check API: KYB, sanctions screening, insolvency](https://boscolabs.dev/counterparty-check.html): KYB check by company name or number (UK, NO, FR, FI, EE, PL, IE, CZ, LV, LT, SK; DK, DE partial via GLEIF): status, LEI, insolvency, sanctions (OFAC, UN, UK, EU) of company and officers, VAT (VIES), IBAN; pass/fail/review, sourced. Insolvency: UK, PL, FR, DE, NL, NO, FI, EE, IE, CZ, LV, SK, BE, US. Price: Apify Store $0.05 per company checked; HTTP API $0.05 per company checked; free when the name is ambiguous, or when a source we asked failed (a daily limit applies). ([Apify Store](https://apify.com/bosco_labs/counterparty-check))
-- [Company Check API: due diligence, LEI, financials & SEC filings](https://boscolabs.dev/company-check.html): Company due diligence in one call: name, LEI, number, status, address, officers and owners, financials, SEC filings; UK Companies House charges, appointments and Gazette insolvency. By name, LEI, UK/NO/FR/FI/EE/PL/IE/CZ/LV/LT/SK/SE/BE number (DK by CVR number: status via GLEIF), ticker or CIK. Price: Apify Store $0.03 per report; HTTP API $0.03 per company report; free when a source we asked failed (a daily limit applies). ([Apify Store](https://apify.com/bosco_labs/company-check))
+- [European Company Check: KYB, Sanctions, VAT, Insolvency](https://boscolabs.dev/counterparty-check.html): Supplier KYB in one call: register status, insolvency notices, sanctions (OFAC, UN, UK, EU), VIES VAT and IBAN check. Registers read directly: UK, NO, SE, BE, FR, FI, EE, PL, IE, CZ, LV, LT, SK. Returns pass, fail, review or unverified with source links. $0.045 per company; failed lookups are free. Price: Apify Store $0.05 per company checked; HTTP API $0.05 per company checked; free when the name is ambiguous, or when a source we asked failed (a daily limit applies). ([Apify Store](https://apify.com/bosco_labs/counterparty-check))
+- [UK & EU Company Lookup: Register, LEI, Officers, Filings](https://boscolabs.dev/company-check.html): Company due diligence in one call: legal name, LEI, status, address, officers, owners and filings from official registers (UK incl. charges and Gazette insolvency, NO, SE, BE, FR, FI, EE, PL, IE, CZ, LV, LT, SK), plus SEC data. Source link on every row. By name, LEI, number, ticker or CIK. Price: Apify Store $0.03 per report; HTTP API $0.03 per company report; free when a source we asked failed (a daily limit applies). ([Apify Store](https://apify.com/bosco_labs/company-check))
 - [EU VAT Number Validation (VIES) & IBAN Validator API](https://boscolabs.dev/vat-iban-check.html): EU VAT number validation live in the official VIES service (valid or not, registered name, address, name match) and an IBAN validator (ISO 13616 check digits, length, bank code, country match). Pass, fail or unverified per check, with the source; unverified and malformed input are free. Price: Apify Store $0.002 per check with a definite answer; HTTP API $0.002 per definite check (VAT number answered by VIES, or a valid IBAN); malformed, failed and unverified are free. ([Apify Store](https://apify.com/bosco_labs/vat-iban-check))
 - [Company Financials API: UK, Denmark (CVR), Norway accounts](https://boscolabs.dev/company-accounts.html): Financials (revenue, profit, equity, assets, cash, employees) of private and public companies from official accounts: UK Companies House, Denmark Erhvervsstyrelsen, Norway Brønnøysund; adds the LEI from GLEIF and a source per value. Price: Apify Store $0.04 per company-year; HTTP API $0.04 per company-year. ([Apify Store](https://apify.com/bosco_labs/company-accounts))
 - [UK Newly Registered Companies API: daily Companies House list](https://boscolabs.dev/uk-new-companies.html): Newly registered UK companies, incorporated on any day (default: yesterday), from the official Companies House API: number, name, type, status, SIC codes with descriptions, registered address and a register link. Filter by SIC prefix (e.g. 56101 restaurants), location and type. No director data. Price: Apify Store $0.002 per company; HTTP API $0.002 per company returned. ([Apify Store](https://apify.com/bosco_labs/uk-new-companies))
@@ -153,7 +153,7 @@ Contact: support@boscolabs.dev
 - [Is Equinor ASA an active company, and what were its revenue and profit in the last 3 years?](https://boscolabs.dev/q/equinor-company-check.html) -> `company-check` `{"query": "Equinor ASA", "country": "NO", "maxYears": 3}`
 - [What is Nokia Oyj's business ID and LEI, and is it still active?](https://boscolabs.dev/q/nokia-oyj-business-id.html) -> `company-check` `{"query": "Nokia Oyj", "country": "FI", "maxYears": 3}`
 - [What cybersecurity measures does NIS2 Article 21 require?](https://boscolabs.dev/q/nis2-article-21-security-measures.html) -> `eu-law-lookup` `{"query": "NIS2", "article": "21"}`
-- [Which EU acts on Russia were published in the Official Journal in the last month?](https://boscolabs.dev/q/eu-russia-sanctions-official-journal.html) -> `eu-law-lookup` `{"ojSince": "2026-10-11", "keywords": "Russia", "maxResults": 20}`
+- [Which EU acts on Russia were published in the Official Journal in the last month?](https://boscolabs.dev/q/eu-russia-sanctions-official-journal.html) -> `eu-law-lookup` `{"ojSince": "2026-11-15", "keywords": "Russia", "maxResults": 20}`
 - [What does article 7:658 of the Dutch Civil Code say about employer liability?](https://boscolabs.dev/q/dutch-civil-code-7-658-employer-liability.html) -> `national-law-lookup` `{"query": "artikel 7:658 BW"}`
 - [What does section 7 of the UK Bribery Act 2010 (failure to prevent bribery) say?](https://boscolabs.dev/q/uk-bribery-act-section-7.html) -> `national-law-lookup` `{"query": "Bribery Act 2010 s 7", "jurisdiction": "UK"}`
 - [What did the Hoge Raad decide in the Urgenda climate case?](https://boscolabs.dev/q/urgenda-hoge-raad-ruling.html) -> `dutch-case-law` `{"ecli": "ECLI:NL:HR:2019:2007"}`
@@ -198,6 +198,7 @@ Contact: support@boscolabs.dev
 ## Blog
 
 - [All posts](https://boscolabs.dev/blog/index.html), Atom feed: https://boscolabs.dev/blog/feed.xml
+- [One company check, start to finish: Equinor, Sovcomflot](https://boscolabs.dev/blog/equinor-sovcomflot-company-check.html) (2026-12-14): What a European company check returns for a listed Norwegian company and a sanctioned Russian one, each row with its source link. Coverage first.
 - [Look up a Dutch court ruling by ECLI as JSON](https://boscolabs.dev/blog/dutch-court-ruling-ecli-api.html) (2026-11-25): A Dutch court decision from rechtspraak.nl by its ECLI: court, date, legal area, summary, related rulings in the same case and, if you want, the full text.
 - [The current text of a UK Act section as JSON](https://boscolabs.dev/blog/uk-legislation-section-text-api.html) (2026-11-23): Look up a UK Act section by its plain citation and get the text as in force today or on a past date, with pending changes and a legislation.gov.uk link.
 - [Web search vs one API call on companies nobody has heard of](https://boscolabs.dev/blog/benchmark2-results.html) (2026-11-22): A pre-registered test of web search against one company-check API call on companies nobody has heard of. Rules, seed and every answer are public.
@@ -268,7 +269,7 @@ Contact: support@boscolabs.dev
 - `tariff-lookup`: $0.005 per code lookup or code search (US or UK) (max 1 code or 5 candidates).
 - Free partial answers: A company check or report where a source we asked timed out, failed or asked us to slow down is free, and you still get the partial answer with those sources in `failed_sources`: up to 20 such free partial answers per API key per UTC day (x402 payers share one such allowance). After that such an answer is not checked and not charged, and the message says when the count resets at 00:00 UTC. In counterparty-check the free sanctions screen of a name that is ambiguous or that no source knows counts as one of them too; past the limit that name is not screened. So does a sanctions-screening name or address screened free because a list you asked for could not be loaded; past the limit it is charged at the normal price and still says complete: false, naming the lists not checked. Charged answers are never limited.
 
-## Counterparty Check API: KYB, sanctions screening, insolvency
+## European Company Check: KYB, Sanctions, VAT, Insolvency
 
 Docs: https://boscolabs.dev/counterparty-check.html
 Apify Store: https://apify.com/bosco_labs/counterparty-check
@@ -276,7 +277,7 @@ MCP: https://mcp.apify.com?tools=bosco_labs/counterparty-check
 Price: Apify Store $0.05 per company checked; HTTP API $0.05 per company checked; free when the name is ambiguous, or when a source we asked failed (a daily limit applies)
 API: POST https://api.boscolabs.dev/v1/counterparty-check, $0.05 per company checked; free when the name is ambiguous, or when a source we asked failed (a daily limit applies) (max 10 companies (companies))
 
-KYB check by company name or number (UK, NO, FR, FI, EE, PL, IE, CZ, LV, LT, SK; DK, DE partial via GLEIF): status, LEI, insolvency, sanctions (OFAC, UN, UK, EU) of company and officers, VAT (VIES), IBAN; pass/fail/review, sourced. Insolvency: UK, PL, FR, DE, NL, NO, FI, EE, IE, CZ, LV, SK, BE, US.
+Supplier KYB in one call: register status, insolvency notices, sanctions (OFAC, UN, UK, EU), VIES VAT and IBAN check. Registers read directly: UK, NO, SE, BE, FR, FI, EE, PL, IE, CZ, LV, LT, SK. Returns pass, fail, review or unverified with source links. $0.045 per company; failed lookups are free.
 
 Example questions:
 
@@ -289,6 +290,7 @@ Example questions:
 - `vatNumber` (string): The VAT number the counterparty gave you, with its country prefix, e.g. "DK24256790". Checked live in VIES (valid or not, registered name) and matched against the register's name and country. Empty = the VAT number the register lists, if any (Estonia, Czech Republic; Poland: PL + the NIP in KRS, where a VIES "not valid" is unverified, not a fail); otherwise the VAT check is unverified.
 - `iban` (string): The bank account the counterparty wants to be paid on, e.g. "DK5000400440116243". Checked offline: length, layout and ISO 13616 check digits, bank code, and whether its country matches the company's. No bank is contacted, so it does not prove who holds the account.
 - `walletAddresses` (array): Wallet addresses the counterparty wants to be paid on, e.g. ["0x7FF9cFad3877F21d41Da833E2F775dB0569eE3D9"]. Each is matched exactly against the addresses OFAC lists. At most 10.
+- `compact` (boolean): Return a summary of each company, roughly a quarter to a third of the size of the full answer: identity, the verdict counts, every check's status with one source_url and a short reason. Officers, filings and the sanctions and VAT detail are left out. Same price and the same charging rules; the default answer is unchanged.
 - `companies` (array): Check a list of companies in one run instead of `query`: up to 10 companies, each a name or number ("Tesco PLC") or an object with the fields above, e.g. ["Tesco PLC", {"query": "Novo Nordisk A/S", "country": "DK", "vatNumber": "DK24256790"}, {"query": "00445790", "country": "GB"}]. One row per company, priced like a single check ($0.05 per company checked); an ambiguous name, or a company no source knows or that does not answer in time, is a row that costs nothing. Leave `query` empty when you use this.
 
 ### Output fields
@@ -323,7 +325,7 @@ Example questions:
 { "query": "24256790", "country": "DK", "vatNumber": "DK24256790", "iban": "DK5000400440116243" }
 ```
 
-## Company Check API: due diligence, LEI, financials & SEC filings
+## UK & EU Company Lookup: Register, LEI, Officers, Filings
 
 Docs: https://boscolabs.dev/company-check.html
 Apify Store: https://apify.com/bosco_labs/company-check
@@ -331,7 +333,7 @@ MCP: https://mcp.apify.com?tools=bosco_labs/company-check
 Price: Apify Store $0.03 per report; HTTP API $0.03 per company report; free when a source we asked failed (a daily limit applies)
 API: POST https://api.boscolabs.dev/v1/company-check, $0.03 per company report; free when a source we asked failed (a daily limit applies) (max 1 report)
 
-Company due diligence in one call: name, LEI, number, status, address, officers and owners, financials, SEC filings; UK Companies House charges, appointments and Gazette insolvency. By name, LEI, UK/NO/FR/FI/EE/PL/IE/CZ/LV/LT/SK/SE/BE number (DK by CVR number: status via GLEIF), ticker or CIK.
+Company due diligence in one call: legal name, LEI, status, address, officers, owners and filings from official registers (UK incl. charges and Gazette insolvency, NO, SE, BE, FR, FI, EE, PL, IE, CZ, LV, LT, SK), plus SEC data. Source link on every row. By name, LEI, number, ticker or CIK.
 
 Example questions:
 
