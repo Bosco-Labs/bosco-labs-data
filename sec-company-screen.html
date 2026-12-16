@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SEC Stock Screener API: filter US companies by financials</title>
-<meta name="description" content="Screen all US SEC filers by revenue, net income, margins, cash flow and 30 more metrics for one year or quarter. Each value cites its SEC filing.">
+<title>SEC EDGAR Stock Screener API: US company financial data</title>
+<meta name="description" content="Stock screener API on SEC EDGAR data: filter US companies by revenue, net income, net margin or cash flow per year or quarter. Each value cites its filing.">
 <link rel="canonical" href="https://boscolabs.dev/sec-company-screen.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
 <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Bosco Labs blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
-<meta property="og:title" content="SEC Stock Screener API: filter US companies by financials">
-<meta property="og:description" content="Screen all US SEC filers by revenue, net income, margins, cash flow and 30 more metrics for one year or quarter. Each value cites its SEC filing.">
+<meta property="og:title" content="SEC EDGAR Stock Screener API: US company financial data">
+<meta property="og:description" content="Stock screener API on SEC EDGAR data: filter US companies by revenue, net income, net margin or cash flow per year or quarter. Each value cites its filing.">
 <meta property="og:url" content="https://boscolabs.dev/sec-company-screen.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/sec-company-screen.png">
 <meta name="twitter:card" content="summary">
@@ -24,8 +24,8 @@
  "@graph": [
   {
    "@type": "SoftwareApplication",
-   "name": "US Stock Screener API: SEC financial data, revenue, net margin",
-   "description": "Find US companies by financials, e.g. revenue over $1B and net margin above 20% last year: screens every SEC filer on revenue, net income, margins, cash flow, assets and 30 more metrics (SEC XBRL) for one year or quarter, sorted. Each value cites its SEC filing. $0.002 per company.",
+   "name": "US Stock Screener API: SEC EDGAR financial data, net margin",
+   "description": "Stock screener API for every US SEC filer: filter and rank companies on 36 income statement, balance sheet, cash flow and margin metrics from SEC EDGAR XBRL data, e.g. revenue over $1B and net margin above 20% in a year or quarter. Each value cites its SEC filing. $0.002 per company.",
    "url": "https://boscolabs.dev/sec-company-screen.html",
    "image": "https://boscolabs.dev/icons/sec-company-screen.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/sec-company-screen"
   },
   {
@@ -63,7 +63,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "US Stock Screener API: SEC financial data, revenue, net margin",
+     "name": "US Stock Screener API: SEC EDGAR financial data, net margin",
      "item": "https://boscolabs.dev/sec-company-screen.html"
     }
    ]
@@ -145,11 +145,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#finance-sec">Finance &amp; SEC</a></p>
 <article>
-<div class="head"><img src="/icons/sec-company-screen.svg" alt="" width="84" height="84"><div><h1>US Stock Screener API: SEC financial data, revenue, net margin</h1><span class="badge live">On Apify Store</span></div></div>
+<div class="head"><img src="/icons/sec-company-screen.svg" alt="" width="84" height="84"><div><h1>US Stock Screener API: SEC EDGAR financial data, net margin</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead"><strong>Screen every US company that files with the SEC</strong> by revenue, profit, margins, cash flow and balance sheet for one calendar year or quarter: &quot;revenue over $10B and net margin above 20% in 2025&quot;, &quot;top 20 by operating cash flow&quot;. For analysts, finance apps and AI agents. Every value cites <strong>the XBRL tag and the SEC filing it came from</strong>.</p>
+<p class="lead"><strong>Stock screener API for every US company that files with the SEC</strong>: filter and rank companies by revenue, net income, net margin, cash flow and balance sheet figures from SEC EDGAR XBRL data, for one calendar year or quarter: &quot;revenue over $10B and net margin above 20% in 2025&quot;, &quot;top 20 by operating cash flow&quot;. For analysts, finance apps and AI agents. Every value cites <strong>the XBRL tag and the SEC filing it came from</strong>.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.002 per company returned</div><div class="fact"><b>Domain</b>Finance &amp; SEC</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.002 per company returned ($2 per 1,000). A top 20 costs $0.04, the default 50 rows $0.10. <code>maxResults</code> caps the cost; screens that match nothing, are refused or fail are free.</p>
+<p><strong>Pricing (pay per event):</strong> $0.002 per company returned ($2 per 1,000), down to $0.0014 on higher Apify discount tiers. A top 20 costs $0.04, the default 50 rows $0.10. <code>maxResults</code> caps the cost; screens that match nothing, are refused or fail add no row charge.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/sec-company-screen">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -161,6 +161,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li>&ldquo;Which US companies had revenue over $10B and net margin above 20% in fiscal 2025?&rdquo;</li><li>&ldquo;Top 20 US companies by operating cash flow in 2025.&rdquo;</li><li>&ldquo;Which companies with a ticker had an operating margin above 30% in Q3 2025?&rdquo;</li><li><a href="/q/us-companies-revenue-over-10b-net-margin-over-20.html">Which US companies had revenue over $10B and a net margin above 20% in fiscal 2025?</a></li><li><a href="/q/top-20-us-companies-operating-cash-flow-2025.html">What were the top 20 US companies by operating cash flow in 2025?</a></li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{
@@ -318,12 +319,22 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>includeSources</code></td><td>boolean</td><td>true = each row has <code>sources</code>: per value the XBRL tag, the SEC accession number and the filing URL (or the formula for derived values). false = values only, about 3x smaller rows. Default true.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>Which companies?</strong> Every SEC filer whose XBRL facts are in the frames: about 6,000 companies with annual revenue or net income for 2025, including some without a ticker (delisted companies, private issuers of public debt); <code>tickersOnly</code> drops those. Values are in USD only: companies reporting in another currency (many 20-F filers, e.g. in EUR or DKK) are not in USD frames, and the SEC publishes no frames for IFRS tags, so most IFRS filers are missing. Use the SEC Company Financials Actor for them.</p>
-<p><strong>How fresh?</strong> The SEC updates frames shortly after filings. A calendar year fills up as annual reports come in, up to about three months after each company&#x27;s year end (and later for fiscal years ending early the next year), so screens of the latest year miss late filers.</p>
-<p><strong>Why is a company missing?</strong> It didn&#x27;t tag the metric with one of the standard candidate tags, reported it for a period that doesn&#x27;t fit the calendar period, has no value for a filter or the sort metric, or reports in another currency. Banks have no gross profit, operating profit or current assets; most companies report quarterly cash flow only year to date, so quarterly (<code>CY2025Q3</code>) cash-flow fields are usually <code>null</code> except for a company&#x27;s first fiscal quarter. Calendar-year companies report no separate fourth quarter (the 10-K has only the full year), so a <code>Q4</code> period (<code>CY2025Q4</code>) holds mostly companies with other fiscal years: use <code>CY2025</code> instead.</p>
-<p><strong>Fiscal year or calendar year?</strong> Calendar-aligned, see above: each company appears with the fiscal period that best fits the calendar period. For exact fiscal years and quarters of a given company, use the SEC Company Financials Actor.</p>
-<p><strong>What is not included?</strong> Market data (prices, market cap, P/E), revenue growth, segment figures, non-GAAP figures, forecasts, and anything before 2009.</p>
-<p><strong>Legal basis?</strong> SEC filings are US government public records. See LEGAL.md.</p>
+<h3>Which companies does the stock screener cover?</h3>
+<p>Every SEC filer whose XBRL facts are in the frames: about 6,000 companies with annual revenue or net income for 2025, including some without a ticker (delisted companies, private issuers of public debt); <code>tickersOnly</code> drops those. Values are in USD only: companies reporting in another currency (many 20-F filers, e.g. in EUR or DKK) are not in USD frames, and the SEC publishes no frames for IFRS tags, so most IFRS filers are missing. Use the SEC Company Financials Actor for them.</p>
+<h3>How fresh is the SEC data?</h3>
+<p>The SEC updates frames shortly after filings, and every run reads them from the SEC. A calendar year fills up as annual reports come in, up to about three months after each company&#x27;s year end (and later for fiscal years ending early the next year), so screens of the latest year miss late filers.</p>
+<h3>Why is a company missing?</h3>
+<p>It didn&#x27;t tag the metric with one of the standard candidate tags, reported it for a period that doesn&#x27;t fit the calendar period, has no value for a filter or the sort metric, or reports in another currency. Banks have no gross profit, operating profit or current assets; most companies report quarterly cash flow only year to date, so quarterly (<code>CY2025Q3</code>) cash-flow fields are usually <code>null</code> except for a company&#x27;s first fiscal quarter. Calendar-year companies report no separate fourth quarter (the 10-K has only the full year), so a <code>Q4</code> period (<code>CY2025Q4</code>) holds mostly companies with other fiscal years: use <code>CY2025</code> instead.</p>
+<h3>Why did my screen return no rows?</h3>
+<p>The status message says which case it is: the SEC has no data for that period yet (a year that has only just ended), or companies have data but none passed your filters. The most common cause of the second is scale: filters take full USD (<code>10000000000</code> = $10B) and ratios as fractions (<code>0.2</code> = 20%, not <code>20</code>). Neither case is charged per row.</p>
+<h3>Fiscal year or calendar year?</h3>
+<p>Calendar-aligned, see above: each company appears with the fiscal period that best fits the calendar period. For exact fiscal years and quarters of a given company, use the SEC Company Financials Actor.</p>
+<h3>What is not included?</h3>
+<p>Market data (prices, market cap, P/E), revenue growth, segment figures, non-GAAP figures, forecasts, and anything before 2009.</p>
+<h3>Can I use it from my own code or an integration?</h3>
+<p>Yes. Start a run through the Apify API (see the <code>curl</code> example above) or the Apify clients; the results are a regular dataset you can read as JSON, CSV or Excel or pass on with a webhook or integration. AI agents can call it over MCP, as described above.</p>
+<h3>Is it legal to use SEC EDGAR data?</h3>
+<p>Yes. SEC filings and the SEC&#x27;s XBRL data APIs are US government public records, free to reuse. The Actor follows the SEC&#x27;s fair-access policy: it identifies itself in the User-Agent, stays under the SEC&#x27;s request limit and backs off when the SEC asks it to. The data holds no personal data, only company-level figures. See LEGAL.md.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/sec-company-screen">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>

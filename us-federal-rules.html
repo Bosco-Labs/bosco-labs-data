@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Federal Register + eCFR API: CFR text as of a date</title>
-<meta name="description" content="CFR section text as in force on any date, its amendment history and the Federal Register rules behind each change. Search FR documents by agency or number.">
+<title>eCFR &amp; Federal Register API: CFR text and amendments</title>
+<meta name="description" content="Code of Federal Regulations (eCFR) text as in force on any date, its amendment history and the Federal Register rules behind each change. FR search API.">
 <link rel="canonical" href="https://boscolabs.dev/us-federal-rules.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
 <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Bosco Labs blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
-<meta property="og:title" content="Federal Register + eCFR API: CFR text as of a date">
-<meta property="og:description" content="CFR section text as in force on any date, its amendment history and the Federal Register rules behind each change. Search FR documents by agency or number.">
+<meta property="og:title" content="eCFR &amp; Federal Register API: CFR text and amendments">
+<meta property="og:description" content="Code of Federal Regulations (eCFR) text as in force on any date, its amendment history and the Federal Register rules behind each change. FR search API.">
 <meta property="og:url" content="https://boscolabs.dev/us-federal-rules.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/us-federal-rules.png">
 <meta name="twitter:card" content="summary">
@@ -24,8 +24,8 @@
  "@graph": [
   {
    "@type": "SoftwareApplication",
-   "name": "Federal Register & eCFR API: CFR text as of a date, changes",
-   "description": "Federal Register documents and Code of Federal Regulations (eCFR) text: a CFR section as in force today or on any date, its amendment history and the rules that changed it; what changed in a CFR part since a date; Federal Register search by agency or number. Official data, a source link per row.",
+   "name": "eCFR Code of Federal Regulations & Federal Register API",
+   "description": "Code of Federal Regulations (eCFR) text and Federal Register documents: a CFR section as in force today or on any date since 2017, its amendments and the rules behind each change; what changed in a CFR part since a date; Federal Register search by agency, words or number. A source link per row.",
    "url": "https://boscolabs.dev/us-federal-rules.html",
    "image": "https://boscolabs.dev/icons/us-federal-rules.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/us-federal-rules"
   },
   {
@@ -63,7 +63,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Federal Register & eCFR API: CFR text as of a date, changes",
+     "name": "eCFR Code of Federal Regulations & Federal Register API",
      "item": "https://boscolabs.dev/us-federal-rules.html"
     }
    ]
@@ -145,11 +145,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#compliance-law">Compliance &amp; law</a></p>
 <article>
-<div class="head"><img src="/icons/us-federal-rules.svg" alt="" width="84" height="84"><div><h1>Federal Register &amp; eCFR API: CFR text as of a date, changes</h1><span class="badge live">On Apify Store</span></div></div>
+<div class="head"><img src="/icons/us-federal-rules.svg" alt="" width="84" height="84"><div><h1>eCFR Code of Federal Regulations &amp; Federal Register API</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead"><strong>One call answers &quot;what does 21 CFR 101.9 say today, when did it last change, and which Federal Register rule changed it?&quot;</strong>: the section as plain text from the eCFR (as in force today or on any date since 2017), its amendment history, and the final rules behind each change. It also lists what changed in a CFR part since a date (&quot;15 CFR 744 this week&quot;) and returns Federal Register documents by number or search. Built for <strong>AI agents</strong> doing regulatory, compliance and export-control work, and for people who want a sourced answer without learning two APIs.</p>
+<p class="lead"><strong>eCFR and Federal Register API for the Code of Federal Regulations: one call answers &quot;what does 21 CFR 101.9 say today, when did it last change, and which Federal Register rule changed it?&quot;</strong> You get the section as plain text from the eCFR (as in force today or on any date since 2017), its amendment history, and the final rules behind each change. It also lists what changed in a CFR part since a date (&quot;15 CFR 744 this week&quot;) and returns Federal Register documents by number or search. Built for <strong>AI agents</strong> doing regulatory, compliance and export-control work, and for people who want a sourced answer without learning two APIs.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.005 per section, $0.002 per document</div><div class="fact"><b>Domain</b>Compliance &amp; law</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.005 per CFR section returned (<code>section</code>), $0.002 per Federal Register document returned (<code>document</code>). A citation that can&#x27;t be read, a section that doesn&#x27;t exist or an empty result ends the run in seconds with the reason and costs nothing.</p>
+<p><strong>Pricing (pay per event):</strong> $0.005 per CFR section returned (<code>section</code>), $0.002 per Federal Register document returned (<code>document</code>), less on Apify&#x27;s Bronze, Silver and Gold discount tiers (down to $0.0035 and $0.0014), plus Apify&#x27;s $0.00005 start event per run. A citation that can&#x27;t be read, a section that doesn&#x27;t exist or an empty result ends the run in seconds with the reason and no section or document charge.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/us-federal-rules">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -161,6 +161,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li>&ldquo;What changed in the Export Administration Regulations part 744 since August, and which Federal Register notices did it? Link the sources.&rdquo;</li><li><a href="/q/rule-10b-5-text.html">What does SEC Rule 10b-5 (17 CFR 240.10b-5) say?</a></li><li><a href="/q/fda-final-rules-federal-register-since-october.html">Which final rules has the FDA published in the Federal Register since October 2026?</a></li><li><a href="/q/bis-entity-list-rules-2026.html">Which Entity List rules did BIS publish in the Federal Register in 2026?</a></li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{ &quot;citation&quot;: &quot;21 CFR 101.9&quot;, &quot;asOf&quot;: &quot;2024-01-01&quot; }</code></pre></div>
@@ -306,14 +307,26 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>maxTextChars</code></td><td>integer</td><td>Cap on each section&#x27;s text in characters, e.g. 20000 (default). Longer text is cut at a line end and flagged with text_truncated and a warning; source_url has the whole text.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>Where does the data come from?</strong> Only from the two official APIs of the Office of the Federal Register (National Archives) and the Government Publishing Office: the eCFR versioner API (point-in-time CFR text and version history) and the FederalRegister.gov API (documents since 1994). Both are keyless. The text is converted from XML to plain text and nothing else is changed.</p>
-<p><strong>May you resell this?</strong> Yes. FederalRegister.gov and eCFR.gov state: &quot;Any person may reproduce or republish any material appearing in any regular or special edition of the Federal Register (1 CFR 2.6). There are no restrictions regarding what is reproduced, who can reproduce it, or where it can be reproduced.&quot; Works of the US Government have no copyright (17 U.S.C. 105), and GPO&#x27;s e-CFR guide says &quot;there are no restrictions on re-use of information in the e-CFR documents&quot;. We don&#x27;t use NARA or OFR seals or CFR logos and don&#x27;t claim to be an official edition. Sources: <a href="https://www.ecfr.gov/reader-aids/government-policy-and-ofr-procedures/about-this-site">About this site</a>, <a href="https://www.govinfo.gov/about/policies">govinfo policies</a>, <a href="https://github.com/usgpo/bulk-data/blob/main/ECFR-XML-User-Guide.md">e-CFR XML guide</a>.</p>
-<p><strong>Is the eCFR text the law?</strong> It is, in the OFR&#x27;s words, &quot;authoritative but unofficial&quot;. The official CFR is the annual print edition on govinfo.gov, kept current by the daily Federal Register. For legal research, verify against the official editions; each document row links the official govinfo PDF (<code>pdf_url</code>). This is not legal advice.</p>
-<p><strong>How exact is the link between a change and a Federal Register rule?</strong> The Federal Register indexes documents by CFR part, not section. For each amendment date we list the final rules that affect the same part and took effect (or were published) that day: in practice that is the rule that made the change, but on a busy day it can include a rule that changed a neighbouring section. Each comes with its title and link so an agent can check. Only the 5 newest amendment dates per run are looked up (older ones show <code>fr_documents: null</code>); in a part listing that is each unit&#x27;s newest change, for the 5 most recent dates. If the Federal Register lookup fails, the row is kept with <code>fr_documents: null</code> and a warning.</p>
-<p><strong>How current is it?</strong> Live. The eCFR is updated daily and is usually 1-2 days behind the Federal Register (<code>ecfr_up_to_date_as_of</code>); an <code>asOf</code> later than that returns the latest text with a warning. The point-in-time history starts around January 2017; earlier dates end the run with the first available date (nothing charged).</p>
-<p><strong>Can it diff two versions or return one paragraph?</strong> Not yet. A section is returned whole (a citation like <code>21 CFR 101.9(c)(8)</code> returns all of 101.9 with a warning), and &quot;what changed&quot; is answered by dates and the rules that made the change, not a text diff. Huge appendices such as the Entity List are cut at <code>maxTextChars</code> (raise it up to 500,000).</p>
-<p><strong>Which CFR units work?</strong> All 50 titles: sections, and appendices or supplements (<code>15 CFR 744 Supplement No. 4</code>, <code>40 CFR part 60 appendix A-1</code>). Reserved titles end the run with a clear message.</p>
-<p><strong>Personal data?</strong> None is requested. Federal Register documents and CFR appendices can name people or companies (e.g. the Entity List); they are returned only as published.</p>
+<h3>Where does the eCFR and Federal Register data come from?</h3>
+<p>Only from the two official APIs of the Office of the Federal Register (National Archives) and the Government Publishing Office: the eCFR versioner API (point-in-time CFR text and version history) and the FederalRegister.gov API (documents since 1994). Both are keyless. The text is converted from XML to plain text and nothing else is changed.</p>
+<h3>May you resell this?</h3>
+<p>Yes. FederalRegister.gov and eCFR.gov state: &quot;Any person may reproduce or republish any material appearing in any regular or special edition of the Federal Register (1 CFR 2.6). There are no restrictions regarding what is reproduced, who can reproduce it, or where it can be reproduced.&quot; Works of the US Government have no copyright (17 U.S.C. 105), and GPO&#x27;s e-CFR guide says &quot;there are no restrictions on re-use of information in the e-CFR documents&quot;. We don&#x27;t use NARA or OFR seals or CFR logos and don&#x27;t claim to be an official edition. Sources: <a href="https://www.ecfr.gov/reader-aids/government-policy-and-ofr-procedures/about-this-site">About this site</a>, <a href="https://www.govinfo.gov/about/policies">govinfo policies</a>, <a href="https://github.com/usgpo/bulk-data/blob/main/ECFR-XML-User-Guide.md">e-CFR XML guide</a>.</p>
+<h3>Is the eCFR text the law?</h3>
+<p>It is, in the OFR&#x27;s words, &quot;authoritative but unofficial&quot;. The official CFR is the annual print edition on govinfo.gov, kept current by the daily Federal Register. For legal research, verify against the official editions; each document row links the official govinfo PDF (<code>pdf_url</code>). This is not legal advice.</p>
+<h3>How exact is the link between a CFR amendment and a Federal Register rule?</h3>
+<p>The Federal Register indexes documents by CFR part, not section. For each amendment date we list the final rules that affect the same part and took effect (or were published) that day: in practice that is the rule that made the change, but on a busy day it can include a rule that changed a neighbouring section. Each comes with its title and link so an agent can check. Only the 5 newest amendment dates per run are looked up (older ones show <code>fr_documents: null</code>); in a part listing that is each unit&#x27;s newest change, for the 5 most recent dates. If the Federal Register lookup fails, the row is kept with <code>fr_documents: null</code> and a warning.</p>
+<h3>How current is the CFR text?</h3>
+<p>Live. The eCFR is updated daily and is usually 1-2 days behind the Federal Register (<code>ecfr_up_to_date_as_of</code>); an <code>asOf</code> later than that returns the latest text with a warning. The point-in-time history starts around January 2017; earlier dates end the run with the first available date (nothing charged).</p>
+<h3>Can it diff two versions or return one paragraph?</h3>
+<p>Not yet. A section is returned whole (a citation like <code>21 CFR 101.9(c)(8)</code> returns all of 101.9 with a warning), and &quot;what changed&quot; is answered by dates and the rules that made the change, not a text diff. Huge appendices such as the Entity List are cut at <code>maxTextChars</code> (raise it up to 500,000).</p>
+<h3>Which CFR units work?</h3>
+<p>All 50 titles: sections, and appendices or supplements (<code>15 CFR 744 Supplement No. 4</code>, <code>40 CFR part 60 appendix A-1</code>). Reserved titles end the run with a clear message.</p>
+<h3>Can I use it through the API or in an integration?</h3>
+<p>Yes. Every run&#x27;s rows are an Apify dataset you can fetch as JSON, CSV or Excel through the Apify API, and the Actor can be called from the Apify MCP server, a schedule, or any tool that starts Apify Actors. See How to use.</p>
+<h3>Why did my run return nothing?</h3>
+<p>The status message always says why: a citation it could not read (with examples of the expected form), a section that does not exist, a part with no changes since <code>since</code> (with the part&#x27;s last change date), or a search with no matches. None of these is charged. For a search, try fewer words, an earlier <code>since</code>, or drop <code>agency</code> or <code>documentType</code>.</p>
+<h3>Personal data?</h3>
+<p>None is requested. Federal Register documents and CFR appendices can name people or companies (e.g. the Entity List); they are returned only as published.</p>
 <p>Content: Office of the Federal Register (National Archives) and US Government Publishing Office, via ecfr.gov and federalregister.gov. Not an official legal edition.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/us-federal-rules">Run it on Apify Store &rarr;</a></div>
 </div>

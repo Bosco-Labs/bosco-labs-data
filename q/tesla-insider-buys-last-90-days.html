@@ -119,7 +119,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <article class="prose">
 <h1 class="sub">Did any Tesla insiders buy shares in the last 90 days?</h1>
 <p class="lead">Open-market purchases (Form 4 code P) by Tesla directors, officers and 10% owners in the last 90 days, from SEC EDGAR. No rows means no insider bought.</p>
-<div class="facts"><div class="fact"><b>Answered by</b><a href="/sec-insider-trades.html">SEC Insider Trading API (Form 4): stock transactions since 2006</a></div><div class="fact"><b>Price</b>$0.0018 per transaction row and $0.02 per cluster signal</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
+<div class="facts"><div class="fact"><b>Answered by</b><a href="/sec-insider-trades.html">SEC Insider Trading API (Form 4): stock transactions since 2006</a></div><div class="fact"><b>Price</b>$0.0018 per transaction row and $0.02 per cluster signal plus $0.00005 per run</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
 <p>Transaction code P is an open-market purchase on SEC Form 4, so this input returns only real buys by Tesla directors, officers and 10% owners filed in the last 90 days, and leaves out grants, option exercises and tax withholding. Each row has the insider_name, insider_roles, transaction_date, shares, price and value_usd, the shares_owned_after the trade, and a filing_url to the Form 4 on EDGAR. An empty result means no insider bought on the open market in that window, which is itself the answer.</p>
 <h2>Tool input</h2>
 <pre><code>{
@@ -139,7 +139,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p>Then ask:</p>
 <pre><code>Use the bosco_labs/sec-insider-trades tool to answer: Did any Tesla insiders buy shares in the last 90 days?</code></pre>
 <h2>Call the Apify API</h2>
-<p>Runs the Actor and returns the rows in one request, billed to your Apify account ($0.0018 per transaction row and $0.02 per cluster signal).</p>
+<p>Runs the Actor and returns the rows in one request, billed to your Apify account ($0.0018 per transaction row and $0.02 per cluster signal plus $0.00005 per run).</p>
 <pre><code>curl https://api.apify.com/v2/acts/bosco_labs~sec-insider-trades/run-sync-get-dataset-items \
   -H &quot;Authorization: Bearer $APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
@@ -152,7 +152,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
   -d &#x27;{&quot;tickers&quot;: [&quot;TSLA&quot;], &quot;transactionCodes&quot;: [&quot;P&quot;], &quot;lookbackDays&quot;: 90, &quot;includeClusterSignals&quot;: false, &quot;maxResults&quot;: 50}&#x27;</code></pre>
 
 <h2>Example output</h2>
-<p class="muted">Snapshot taken 2026-11-10: the run returned no rows, so nothing matched that day.</p>
+<p class="muted">Snapshot taken 2026-12-15: the run returned no rows, so nothing matched that day.</p>
 <pre><code>[]</code></pre>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/sec-insider-trades">Run it on Apify Store &rarr;</a><a class="btn ghost" href="/sec-insider-trades.html">All fields and limits</a></div>
 <h2>More questions for this tool</h2><ul class="qs"><li><a href="/q/insider-cluster-buys-last-30-days.html">Which US stocks had insider cluster buys in the last 30 days?</a></li><li><a href="/q/nvidia-insider-sales-over-1-million.html">List Nvidia insider sales over $1 million in the last year, with links to the Form 4s.</a></li></ul>

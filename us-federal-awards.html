@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>USAspending API: federal contracts and grants by company</title>
-<meta name="description" content="US federal contract, grant and loan awards from every agency via USAspending.gov: winner, parent company, stock ticker, agency, amount, NAICS/PSC, dates.">
+<meta name="description" content="Federal spending data API from USAspending.gov: government contracts, grants and loans by company or stock ticker, with winner, agency, amount and dates.">
 <link rel="canonical" href="https://boscolabs.dev/us-federal-awards.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
 <meta property="og:title" content="USAspending API: federal contracts and grants by company">
-<meta property="og:description" content="US federal contract, grant and loan awards from every agency via USAspending.gov: winner, parent company, stock ticker, agency, amount, NAICS/PSC, dates.">
+<meta property="og:description" content="Federal spending data API from USAspending.gov: government contracts, grants and loans by company or stock ticker, with winner, agency, amount and dates.">
 <meta property="og:url" content="https://boscolabs.dev/us-federal-awards.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/us-federal-awards.png">
 <meta name="twitter:card" content="summary">
@@ -25,7 +25,7 @@
   {
    "@type": "SoftwareApplication",
    "name": "USAspending Federal Awards API: contracts & grants by recipient",
-   "description": "US government contracts, grants and loans by recipient company or stock ticker, every agency, from USAspending.gov: winner, UEI, parent company, agency, amounts, dates, NAICS/PSC/assistance listing, place of performance and a source link. Filter by company, ticker, agency, keyword, state, date.",
+   "description": "US federal spending data from USAspending.gov: government contracts, grants and loans from every agency, by company, UEI or stock ticker. Each award: winner, parent company, agency, amounts, dates, NAICS/PSC/assistance listing, place of performance, source link. Filter by keyword, state, date.",
    "url": "https://boscolabs.dev/us-federal-awards.html",
    "image": "https://boscolabs.dev/icons/us-federal-awards.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/us-federal-awards"
   },
   {
@@ -147,9 +147,9 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <article>
 <div class="head"><img src="/icons/us-federal-awards.svg" alt="" width="84" height="84"><div><h1>USAspending Federal Awards API: contracts &amp; grants by recipient</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead">Get <strong>US federal contracts, grants and loans from every agency</strong> (USAspending.gov): who won, which agency paid, how much, when, for what (NAICS, PSC, assistance listing), where, plus the winner&#x27;s <strong>parent company and US stock ticker</strong>. For sales intelligence, investors measuring government revenue exposure, and procurement or policy research.</p>
+<p class="lead">Get <strong>US federal spending data from USAspending.gov</strong>: <strong>government contracts, grants and loans from every agency</strong>, searchable by recipient company, UEI or stock ticker. Each row says who won, which agency paid, how much, when, for what (NAICS, PSC, assistance listing) and where, plus the winner&#x27;s <strong>parent company and US stock ticker</strong>. For sales intelligence, investors measuring government revenue exposure, and procurement or policy research.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.004 per award row</div><div class="fact"><b>Domain</b>Government &amp; procurement</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.004 per award row ($4 per 1,000). Nothing is charged for an empty or failed run, and the Actor stops at your max charge limit.</p>
+<p><strong>Pricing (pay per event):</strong> $0.004 per award row ($4 per 1,000), down to $0.0028 on Apify&#x27;s higher discount tiers. No award row is charged for invalid input, an empty search or a run that fails before delivering rows, and the Actor stops at your max charge limit.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/us-federal-awards">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -161,6 +161,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li>&ldquo;Which federal contracts did Palantir win this quarter?&rdquo;</li><li>&ldquo;Largest NASA contracts last month&rdquo;</li><li>&ldquo;Grants to universities in Texas for AI this year&rdquo;</li><li><a href="/q/palantir-federal-contracts-last-30-days.html">Which federal contracts did Palantir win in the last 30 days?</a></li><li><a href="/q/largest-nasa-contracts-last-30-days.html">What were the largest NASA contracts in the last 30 days?</a></li><li><a href="/q/texas-university-ai-grants-2026.html">Which grants for AI went to universities in Texas in 2026?</a></li><li><a href="/q/dhs-largest-contracts-2026.html">Which companies won the largest Department of Homeland Security contracts in 2026?</a></li><li><a href="/q/anduril-federal-contracts-2026.html">Which federal contracts did Anduril win in 2026?</a></li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{
@@ -276,15 +277,26 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>maxResults</code></td><td>integer</td><td>Maximum award rows, one per award, e.g. 20. Default 20, maximum 1000. Each row is one charged event.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>One row per award or per transaction?</strong> Per award. An award (contract, grant, loan) gets many actions over its life: the base award and its modifications. A row shows the award&#x27;s largest action in your window (<code>action_amount_usd</code>, <code>action_date</code>, <code>modification_number</code>) next to its lifetime totals. If <code>award_date_signed</code> is before your window, the row is a modification of an older award, not a new win; <code>is_admin_change: true</code> marks a $0 action (paperwork, no new money).</p>
-<p><strong>How fresh is the data?</strong> Civilian agencies report within days. <strong>Department of Defense contract actions are published up to 90 days after signing</strong> (a DoD rule), so recent DoD windows are nearly empty; for same-evening DoD awards use our <a href="/dod-contract-awards.html">Pentagon / DoD Contract Awards</a> Actor.</p>
-<p><strong>What does <code>minAmount</code> filter on?</strong> The award&#x27;s total obligated amount, not the single action.</p>
-<p><strong>Why is an amount 0 or negative?</strong> Administrative modifications obligate $0, de-obligations are negative, and loan actions obligate $0 (the face value is in <code>total_value_usd</code>).</p>
-<p><strong>How does ticker matching work?</strong> The recipient name and its parent company (from the award record) are cleaned (lower case, no Inc/Corp/LLC/Holdings) and must exactly equal the cleaned name of a NYSE, Nasdaq or CBOE company in the SEC&#x27;s ticker list. We would rather miss a match than give a wrong ticker: joint ventures, foreign parents, renamed subsidiaries and private companies stay <code>null</code>. It is not investment advice.</p>
-<p><strong>Are individuals included?</strong> No. USAspending redacts financial assistance to individuals (&quot;REDACTED DUE TO PII&quot;) and groups small payments into county-level &quot;MULTIPLE RECIPIENTS&quot; records; we leave both out. Some contracts go to sole proprietors whose business name is a person&#x27;s name; those are shown exactly as USAspending publishes them, with nothing added.</p>
-<p><strong>Why does a keyword match an award whose description lacks it?</strong> USAspending&#x27;s keyword search covers more text fields than the description shown.</p>
-<p><strong>What is not included?</strong> Sub-awards, IDV vehicles themselves (their task orders are included), DUNS numbers, recipient street addresses and executive pay. Search history starts at 2007-10-01. A run scans at most 2,000 actions; narrow the filters for rare matches.</p>
-<p><strong>Legal basis?</strong> USAspending.gov data may be copied, redistributed and used commercially (see LEGAL.md in the source). Source: USAspending.gov, U.S. Department of the Treasury, Bureau of the Fiscal Service. Company names and locations may include data supplied by Dun &amp; Bradstreet, Inc. (D&amp;B); they are served per query, never as a bulk extract.</p>
+<h3>One row per award or per transaction?</h3>
+<p>Per award. An award (contract, grant, loan) gets many actions over its life: the base award and its modifications. A row shows the award&#x27;s largest action in your window (<code>action_amount_usd</code>, <code>action_date</code>, <code>modification_number</code>) next to its lifetime totals. If <code>award_date_signed</code> is before your window, the row is a modification of an older award, not a new win; <code>is_admin_change: true</code> marks a $0 action (paperwork, no new money).</p>
+<h3>How fresh is the USAspending data?</h3>
+<p>Civilian agencies report within days. <strong>Department of Defense contract actions are published up to 90 days after signing</strong> (a DoD rule), so recent DoD windows are nearly empty; for same-evening DoD awards use our <a href="/dod-contract-awards.html">Pentagon / DoD Contract Awards</a> Actor.</p>
+<h3>What does <code>minAmount</code> filter on?</h3>
+<p>The award&#x27;s total obligated amount, not the single action.</p>
+<h3>Why is an amount 0 or negative?</h3>
+<p>Administrative modifications obligate $0, de-obligations are negative, and loan actions obligate $0 (the face value is in <code>total_value_usd</code>).</p>
+<h3>How does ticker matching work?</h3>
+<p>The recipient name and its parent company (from the award record) are cleaned (lower case, no Inc/Corp/LLC/Holdings) and must exactly equal the cleaned name of a NYSE, Nasdaq or CBOE company in the SEC&#x27;s ticker list. We would rather miss a match than give a wrong ticker: joint ventures, foreign parents, renamed subsidiaries and private companies stay <code>null</code>. It is not investment advice.</p>
+<h3>Are individuals included?</h3>
+<p>No. USAspending redacts financial assistance to individuals (&quot;REDACTED DUE TO PII&quot;) and groups small payments into county-level &quot;MULTIPLE RECIPIENTS&quot; records; we leave both out. Some contracts go to sole proprietors whose business name is a person&#x27;s name; those are shown exactly as USAspending publishes them, with nothing added.</p>
+<h3>Why does a keyword match an award whose description lacks it?</h3>
+<p>USAspending&#x27;s keyword search covers more text fields than the description shown.</p>
+<h3>Why did my run return no rows?</h3>
+<p>The status message says what was searched and why nothing came back. Widen <code>dateFrom</code>/<code>dateTo</code> or drop a filter; an agency name that is not a top-tier agency is searched as a sub-agency name, so check its spelling (e.g. &quot;NASA&quot;, &quot;Department of Energy&quot;). For contracts, remember the DoD delay above.</p>
+<h3>What is not included?</h3>
+<p>Sub-awards, IDV vehicles themselves (their task orders are included), DUNS numbers, recipient street addresses and executive pay. Search history starts at 2007-10-01. A run scans at most 2,000 actions; narrow the filters for rare matches.</p>
+<h3>Is USAspending data legal to reuse?</h3>
+<p>Yes. USAspending.gov data may be copied, redistributed and used commercially (see LEGAL.md in the source). Source: USAspending.gov, U.S. Department of the Treasury, Bureau of the Fiscal Service. Company names and locations may include data supplied by Dun &amp; Bradstreet, Inc. (D&amp;B); they are served per query, never as a bulk extract.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/us-federal-awards">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>

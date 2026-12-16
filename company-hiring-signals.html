@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Company Jobs API: Greenhouse, Lever, Ashby job postings</title>
-<meta name="description" content="Is a company hiring? Open roles by department, location and remote share, plus job rows with links, from public Greenhouse, Lever and Ashby job boards.">
+<title>Company Jobs Scraper API: Greenhouse, Lever, Ashby ATS</title>
+<meta name="description" content="Is a company hiring? Company jobs API and scraper for public Greenhouse, Lever and Ashby careers boards: open roles by department and location, with links.">
 <link rel="canonical" href="https://boscolabs.dev/company-hiring-signals.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
 <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Bosco Labs blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
-<meta property="og:title" content="Company Jobs API: Greenhouse, Lever, Ashby job postings">
-<meta property="og:description" content="Is a company hiring? Open roles by department, location and remote share, plus job rows with links, from public Greenhouse, Lever and Ashby job boards.">
+<meta property="og:title" content="Company Jobs Scraper API: Greenhouse, Lever, Ashby ATS">
+<meta property="og:description" content="Is a company hiring? Company jobs API and scraper for public Greenhouse, Lever and Ashby careers boards: open roles by department and location, with links.">
 <meta property="og:url" content="https://boscolabs.dev/company-hiring-signals.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/company-hiring-signals.png">
 <meta name="twitter:card" content="summary">
@@ -24,8 +24,8 @@
  "@graph": [
   {
    "@type": "SoftwareApplication",
-   "name": "Company Jobs Scraper API: Greenhouse, Lever, Ashby job postings",
-   "description": "Is a company (e.g. Stripe) hiring? Open job postings from its public Greenhouse, Lever or Ashby careers board: roles by department, location and remote share, newest and oldest posting dates, top titles, plus job rows with a link each. Look up by company name, domain or board URL.",
+   "name": "Company Jobs Scraper API: Greenhouse, Lever, Ashby job listings",
+   "description": "Company job listings from public Greenhouse, Lever and Ashby careers boards: is a company like Stripe hiring, for what and where? Open roles by department, location and remote share, newest and oldest posting dates, top titles, plus job rows with links. Look up by company name, domain or board URL.",
    "url": "https://boscolabs.dev/company-hiring-signals.html",
    "image": "https://boscolabs.dev/icons/company-hiring-signals.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/company-hiring-signals"
   },
   {
@@ -63,7 +63,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Company Jobs Scraper API: Greenhouse, Lever, Ashby job postings",
+     "name": "Company Jobs Scraper API: Greenhouse, Lever, Ashby job listings",
      "item": "https://boscolabs.dev/company-hiring-signals.html"
     }
    ]
@@ -145,9 +145,9 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#companies">Companies</a></p>
 <article>
-<div class="head"><img src="/icons/company-hiring-signals.svg" alt="" width="84" height="84"><div><h1>Company Jobs Scraper API: Greenhouse, Lever, Ashby job postings</h1><span class="badge live">On Apify Store</span></div></div>
+<div class="head"><img src="/icons/company-hiring-signals.svg" alt="" width="84" height="84"><div><h1>Company Jobs Scraper API: Greenhouse, Lever, Ashby job listings</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead"><strong>Is a company hiring, for what, where and since when?</strong> Give company names, domains or job board URLs; get one summary per company (open roles by department, location and country, remote share, newest and oldest posting dates, top titles) plus the open jobs, each with a link to the posting. Built for <strong>AI agents</strong> doing sales prospecting, recruiting or market research, and for people who want hiring data without scraping LinkedIn or Indeed.</p>
+<p class="lead"><strong>Is a company hiring, for what, where and since when?</strong> This <strong>company jobs API</strong> reads the open <strong>job listings</strong> on a company&#x27;s public <strong>Greenhouse, Lever or Ashby</strong> careers board and returns one summary per company (open roles by department, location and country, remote share, newest and oldest posting dates, top titles) plus the open jobs, each with a link to the posting. Built for <strong>AI agents</strong> and people doing sales prospecting, recruiting or market research who want hiring data without scraping LinkedIn or Indeed.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.005 per company found plus $0.001 per job row</div><div class="fact"><b>Domain</b>Companies</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402</a></div></div>
 <p><strong>Pricing (pay per event):</strong> $0.005 per company summary and $0.001 per job row. Companies without a public board on a supported provider cost nothing.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/company-hiring-signals">Run it on Apify Store &rarr;</a></div>
@@ -161,6 +161,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li><a href="/q/is-notion-hiring-engineers.html">&ldquo;Is Notion hiring engineers? How many roles, where, and since when? Link the postings.&rdquo;</a></li><li><a href="/q/stripe-hiring-summary.html">How many open roles does Stripe have, and in which departments and countries?</a></li><li><a href="/q/is-openai-hiring-in-london.html">Is OpenAI hiring in London, and for which roles?</a></li><li><a href="/q/cloudflare-sales-roles-last-30-days.html">Which sales roles has Cloudflare posted in the last 30 days?</a></li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{
@@ -283,14 +284,28 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>compareWithPrevious</code></td><td>boolean</td><td>true = add a <code>trend</code> (change in open roles, new and closed jobs) versus the last run that also had this on, and save this run&#x27;s job IDs for next time in the key-value store &quot;company-hiring-signals-history&quot; in your account. The first run has no trend. Default false.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>Which companies are covered?</strong> Companies whose public job board runs on Greenhouse, Lever or Ashby: many tech and venture-backed companies (Stripe, Airbnb, Figma, Spotify, Palantir, Notion, Ramp, ...). Companies on Workday, SmartRecruiters, Workable, iCIMS, SuccessFactors or their own careers site are not covered and come back as <code>found: false</code> at no charge.</p>
-<p><strong>A name gave no board or the wrong one.</strong> Board names don&#x27;t always match the company name. Open the company&#x27;s careers page, follow a job link, and pass that URL (e.g. <code>https://job-boards.greenhouse.io/airbnb</code>) or <code>greenhouse:airbnb</code>.</p>
-<p><strong>Why is <code>by_country</code> short, or <code>remote</code> null?</strong> Greenhouse has no country or workplace field: <code>remote</code> is true only when the location text says &quot;remote&quot;, and countries are read from the location text (&quot;US-Remote&quot;, &quot;Dublin, Ireland&quot;; a bare &quot;Seattle&quot; has none). Lever gives ISO country codes (<code>GB</code>), Ashby country names (<code>United Kingdom</code>).</p>
-<p><strong>What do departments look like?</strong> Each company names its own. Some use broad names (&quot;Engineering&quot;), some internal codes (Stripe: &quot;Tech&quot; with teams like &quot;8217 Risk Engineering&quot;). For Greenhouse, <code>department</code> is the top-level department and <code>team</code> the one the job sits in. Filtering on title <code>keywords</code> is often more reliable across companies.</p>
-<p><strong>What does <code>posted_at</code> mean?</strong> Greenhouse: first published; Lever: when the posting was created; Ashby: when it was last published. Postings are as the company publishes them; the Actor doesn&#x27;t check whether a role is really still open.</p>
-<p><strong>Are job descriptions or salaries included?</strong> No. Rows hold titles, departments, locations, dates and links; descriptions stay on the linked posting page.</p>
-<p><strong>Personal data?</strong> Company-level data only. No recruiter or hiring-manager names or emails are collected or output.</p>
-<p><strong>How fresh is it?</strong> Live: every run reads the job boards directly.</p>
+<h3>Which companies are covered?</h3>
+<p>Companies whose public job board runs on Greenhouse, Lever or Ashby: many tech and venture-backed companies (Stripe, Airbnb, Figma, Spotify, Palantir, Notion, Ramp, ...). Companies on Workday, SmartRecruiters, Workable, iCIMS, SuccessFactors or their own careers site are not covered and come back as <code>found: false</code> at no charge.</p>
+<h3>Is it allowed to use this job data?</h3>
+<p>The Actor reads only the public job-board APIs that Greenhouse, Lever and Ashby document for reading published postings without a login; Lever&#x27;s postings API documentation says published postings may be scraped by third parties. Requests are kept light: each board is fetched once per run, at most 4 at a time per provider, and Lever requests one second apart.</p>
+<h3>How fresh is the data?</h3>
+<p>Live: every run reads the job boards directly, so it shows the postings that are published at that moment.</p>
+<h3>A name gave no board or the wrong one</h3>
+<p>Board names don&#x27;t always match the company name. Open the company&#x27;s careers page, follow a job link, and pass that URL (e.g. <code>https://job-boards.greenhouse.io/airbnb</code>) or <code>greenhouse:airbnb</code>.</p>
+<h3>A job board did not answer</h3>
+<p>A provider&#x27;s API was down or answered with something unreadable. Those companies come back as <code>found: false</code> with the reason in <code>not_found_reason</code> and are not charged, and the status message names them; when no company could be found because of it, the run fails. Try again later.</p>
+<h3>Why is <code>by_country</code> short, or <code>remote</code> null?</h3>
+<p>Greenhouse has no country or workplace field: <code>remote</code> is true only when the location text says &quot;remote&quot;, and countries are read from the location text (&quot;US-Remote&quot;, &quot;Dublin, Ireland&quot;; a bare &quot;Seattle&quot; has none). Lever gives ISO country codes (<code>GB</code>), Ashby country names (<code>United Kingdom</code>).</p>
+<h3>What do departments look like?</h3>
+<p>Each company names its own. Some use broad names (&quot;Engineering&quot;), some internal codes (Stripe: &quot;Tech&quot; with teams like &quot;8217 Risk Engineering&quot;). For Greenhouse, <code>department</code> is the top-level department and <code>team</code> the one the job sits in. Filtering on title <code>keywords</code> is often more reliable across companies.</p>
+<h3>What does <code>posted_at</code> mean?</h3>
+<p>Greenhouse: first published; Lever: when the posting was created; Ashby: when it was last published. Postings are as the company publishes them; the Actor doesn&#x27;t check whether a role is really still open.</p>
+<h3>Are job descriptions or salaries included?</h3>
+<p>No. Rows hold titles, departments, locations, dates and links; descriptions stay on the linked posting page.</p>
+<h3>Can I use it from Python, n8n, Make or Zapier?</h3>
+<p>Yes, like any Apify Actor: call it through the Apify API or client libraries, or start it from Apify&#x27;s integrations, and read the results from the run&#x27;s dataset.</p>
+<h3>Personal data?</h3>
+<p>Company-level data only. No recruiter or hiring-manager names or emails are collected or output.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/company-hiring-signals">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>

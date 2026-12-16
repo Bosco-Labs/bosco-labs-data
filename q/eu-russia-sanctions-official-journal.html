@@ -33,7 +33,7 @@
  },
  "about": {
   "@type": "SoftwareApplication",
-  "name": "EUR-Lex Scraper API: EU law article text, in force, amendments",
+  "name": "EUR-Lex Scraper API: EU legislation, article text, amendments",
   "url": "https://boscolabs.dev/eu-law-lookup.html"
  },
  "publisher": {
@@ -119,11 +119,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <article class="prose">
 <h1 class="sub">Which EU acts on Russia were published in the Official Journal in the last month?</h1>
 <p class="lead">Acts with Russia in the title published in the Official Journal L series in the last month, mostly Council sanctions regulations and decisions.</p>
-<div class="facts"><div class="fact"><b>Answered by</b><a href="/eu-law-lookup.html">EUR-Lex Scraper API: EU law article text, in force, amendments</a></div><div class="fact"><b>Price</b>$0.005 per act or article returned</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
+<div class="facts"><div class="fact"><b>Answered by</b><a href="/eu-law-lookup.html">EUR-Lex Scraper API: EU legislation, article text, amendments</a></div><div class="fact"><b>Price</b>$0.005 per act or article returned</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
 <p>Official Journal mode lists the acts published in the OJ L series since the given date whose title contains Russia, newest first: mostly Council implementing regulations and CFSP decisions on restrictive measures. Each row has the CELEX number, title, dates, in_force and the EUR-Lex link. ojSince can go back 31 days.</p>
 <h2>Tool input</h2>
 <pre><code>{
-  &quot;ojSince&quot;: &quot;2026-10-11&quot;,
+  &quot;ojSince&quot;: &quot;2026-11-15&quot;,
   &quot;keywords&quot;: &quot;Russia&quot;,
   &quot;maxResults&quot;: 20
 }</code></pre>
@@ -137,40 +137,40 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <pre><code>curl https://api.apify.com/v2/acts/bosco_labs~eu-law-lookup/run-sync-get-dataset-items \
   -H &quot;Authorization: Bearer $APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;ojSince&quot;: &quot;2026-10-11&quot;, &quot;keywords&quot;: &quot;Russia&quot;, &quot;maxResults&quot;: 20}&#x27;</code></pre>
+  -d &#x27;{&quot;ojSince&quot;: &quot;2026-11-15&quot;, &quot;keywords&quot;: &quot;Russia&quot;, &quot;maxResults&quot;: 20}&#x27;</code></pre>
 <h2>Call the Bosco Labs HTTP API</h2>
 <p>Bosco Labs HTTP API (beta): same input and rows, <strong>$0.005 per act or article returned</strong> from prepaid credits. <a href="/api.html#key">Get a key</a> with a $5.00 free trial, or send the same call without a key and <a href="/api.html#x402">pay per call in USDC via x402</a> (no account).</p>
 <pre><code>curl https://api.boscolabs.dev/v1/eu-law-lookup \
   -H &quot;Authorization: Bearer $BOSCO_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;ojSince&quot;: &quot;2026-10-11&quot;, &quot;keywords&quot;: &quot;Russia&quot;, &quot;maxResults&quot;: 20}&#x27;</code></pre>
+  -d &#x27;{&quot;ojSince&quot;: &quot;2026-11-15&quot;, &quot;keywords&quot;: &quot;Russia&quot;, &quot;maxResults&quot;: 20}&#x27;</code></pre>
 <p class="notice">Consolidated texts from EUR-Lex (© European Union) are a documentation tool with no legal effect; only the acts published in the Official Journal of the European Union are authentic.</p>
 <h2>Example output</h2>
-<p class="muted">Snapshot taken 2026-11-10, source links in each row. First 1 of 2 rows (snapshot runs stop at 5 rows); long values shortened.</p>
+<p class="muted">Snapshot taken 2026-12-15, source links in each row. First 1 of 5 rows (snapshot runs stop at 5 rows); long values shortened.</p>
 <pre><code>[
   {
     &quot;schema_version&quot;: &quot;1&quot;,
     &quot;query&quot;: null,
-    &quot;celex&quot;: &quot;32026R2313&quot;,
-    &quot;eli&quot;: &quot;http://data.europa.eu/eli/reg_impl/2026/2313/oj&quot;,
-    &quot;title&quot;: &quot;Council Implementing Regulation (EU) 2026/2313 of 13 October 2026 implementing Regulation (EC) No 765/2006 concerning restrictive measures in view of the sit...&quot;,
+    &quot;celex&quot;: &quot;32026R2765&quot;,
+    &quot;eli&quot;: &quot;http://data.europa.eu/eli/reg_impl/2026/2765/oj&quot;,
+    &quot;title&quot;: &quot;Council Implementing Regulation (EU) 2026/2765 of 14 December 2026 implementing Regulation (EU) 2024/2642 concerning restrictive measures in view of Russia’s...&quot;,
     &quot;act_type&quot;: &quot;Implementing regulation&quot;,
     &quot;act_type_code&quot;: &quot;REG_IMPL&quot;,
-    &quot;date_document&quot;: &quot;2026-10-13&quot;,
-    &quot;date_publication&quot;: &quot;2026-10-14&quot;,
-    &quot;oj_reference&quot;: &quot;OJ L, 2026/2313&quot;,
-    &quot;date_entry_into_force&quot;: &quot;2026-10-15&quot;,
+    &quot;date_document&quot;: &quot;2026-12-14&quot;,
+    &quot;date_publication&quot;: &quot;2026-12-14&quot;,
+    &quot;oj_reference&quot;: &quot;OJ L, 2026/2765&quot;,
+    &quot;date_entry_into_force&quot;: &quot;2026-12-14&quot;,
     &quot;entry_into_force_dates&quot;: [
-      &quot;2026-10-15&quot;
+      &quot;2026-12-14&quot;
     ],
     &quot;date_end_of_validity&quot;: null,
-    &quot;in_force&quot;: true,
-    &quot;eur_lex_url&quot;: &quot;https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2313&quot;,
+    &quot;in_force&quot;: null,
+    &quot;eur_lex_url&quot;: &quot;https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2765&quot;,
     &quot;language&quot;: &quot;EN&quot;,
-    &quot;source_url&quot;: &quot;https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2313&quot;,
+    &quot;source_url&quot;: &quot;https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2765&quot;,
     &quot;provided_by&quot;: &quot;Bosco Labs (boscolabs.dev)&quot;,
     &quot;warnings&quot;: [],
-    &quot;retrieved_at&quot;: &quot;2026-11-10T15:17:27+00:00&quot;,
+    &quot;retrieved_at&quot;: &quot;2026-12-15T02:53:38+00:00&quot;,
     &quot;duration_seconds&quot;: 1.2
   }
 ]</code></pre>

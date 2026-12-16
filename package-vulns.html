@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>npm &amp; PyPI Package Vulnerability Check: CVE, safe upgrade</title>
-<meta name="description" content="Is this npm, PyPI, Maven, Go or Rust package version vulnerable or exploited? CVEs, CVSS, CISA KEV and the lowest safe upgrade, per call.">
+<title>npm &amp; PyPI Package Vulnerability Scanner &amp; CVE Lookup API</title>
+<meta name="description" content="Check if an npm, PyPI, Maven, Go or Rust package version is vulnerable: CVEs, CVSS, CISA KEV exploited status and the lowest safe upgrade, via API or MCP.">
 <link rel="canonical" href="https://boscolabs.dev/package-vulns.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
 <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Bosco Labs blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
-<meta property="og:title" content="npm &amp; PyPI Package Vulnerability Check: CVE, safe upgrade">
-<meta property="og:description" content="Is this npm, PyPI, Maven, Go or Rust package version vulnerable or exploited? CVEs, CVSS, CISA KEV and the lowest safe upgrade, per call.">
+<meta property="og:title" content="npm &amp; PyPI Package Vulnerability Scanner &amp; CVE Lookup API">
+<meta property="og:description" content="Check if an npm, PyPI, Maven, Go or Rust package version is vulnerable: CVEs, CVSS, CISA KEV exploited status and the lowest safe upgrade, via API or MCP.">
 <meta property="og:url" content="https://boscolabs.dev/package-vulns.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/package-vulns.png">
 <meta name="twitter:card" content="summary">
@@ -24,8 +24,8 @@
  "@graph": [
   {
    "@type": "SoftwareApplication",
-   "name": "Package Vulnerability Check API: npm, PyPI, CVE, safe upgrade",
-   "description": "Is an npm, PyPI, Maven, Go, crates.io, NuGet, RubyGems or Packagist package version vulnerable? Known CVE/GHSA vulnerabilities with severity, CVSS, fixed versions, CISA KEV exploited status, EPSS score and the lowest safe upgrade; or one CVE id in. From OSV.dev, CISA KEV and FIRST EPSS, sourced.",
+   "name": "Package Vulnerability Scanner API: npm, PyPI, CVE lookup",
+   "description": "Package vulnerability scanner and CVE lookup for npm, PyPI, Maven, Go, crates.io, NuGet, RubyGems and Packagist: known CVE/GHSA vulnerabilities per version with CVSS, fixed versions and the lowest safe upgrade from the OSV.dev vulnerability database, plus CISA KEV exploited status and EPSS score.",
    "url": "https://boscolabs.dev/package-vulns.html",
    "image": "https://boscolabs.dev/icons/package-vulns.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/package-vulns"
   },
   {
@@ -63,7 +63,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Package Vulnerability Check API: npm, PyPI, CVE, safe upgrade",
+     "name": "Package Vulnerability Scanner API: npm, PyPI, CVE lookup",
      "item": "https://boscolabs.dev/package-vulns.html"
     }
    ]
@@ -145,11 +145,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#software-security">Software security</a></p>
 <article>
-<div class="head"><img src="/icons/package-vulns.svg" alt="" width="84" height="84"><div><h1>Package Vulnerability Check API: npm, PyPI, CVE, safe upgrade</h1><span class="badge live">On Apify Store</span></div></div>
+<div class="head"><img src="/icons/package-vulns.svg" alt="" width="84" height="84"><div><h1>Package Vulnerability Scanner API: npm, PyPI, CVE lookup</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead"><strong>Is this package version vulnerable, is any of it exploited in the wild, and which version is safe to upgrade to?</strong> One call answers it for npm, PyPI, Maven, Go, crates.io, NuGet, RubyGems and Packagist packages, or for one CVE/GHSA id, from OSV.dev, the CISA KEV catalog and FIRST&#x27;s EPSS score per vulnerability (a CVE lookup also shows NVD&#x27;s record). Built for <strong>coding agents</strong> and for developers who want a sourced answer instead of a scanner setup.</p>
+<p class="lead"><strong>Package vulnerability scanner and CVE lookup</strong>: is this package version vulnerable, is any of it exploited in the wild, and which version is safe to upgrade to? One call answers it for <strong>npm, PyPI, Maven, Go, crates.io, NuGet, RubyGems and Packagist</strong> dependencies, or for one <strong>CVE or GHSA id</strong>, from the <strong>OSV.dev</strong> vulnerability database, the <strong>CISA KEV</strong> catalog of known exploited vulnerabilities and FIRST&#x27;s <strong>EPSS</strong> score per vulnerability (a CVE lookup also shows NVD&#x27;s record). Built for <strong>coding agents</strong> and for developers who want a sourced answer without setting up a scanner.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.005 per answer</div><div class="fact"><b>Domain</b>Software security</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.005 per answer (<code>package-check</code>, $5 per 1,000). A clean &quot;no known vulnerabilities&quot; is a real answer and is charged once the package is confirmed to exist; bad input, a misspelled or unreleased package or an unknown id ends the run in seconds with the reason, and a dead source fails it; both cost nothing.</p>
+<p><strong>Pricing (pay per event):</strong> $0.005 per answer (<code>package-check</code>, $5 per 1,000; $0.0035 to $0.0045 on Apify&#x27;s Bronze, Silver and Gold discount tiers), plus Apify&#x27;s $0.00005 start event per run. A clean &quot;no known vulnerabilities&quot; is a real answer and is charged once the package is confirmed to exist; bad input, a misspelled or unreleased package or an unknown id ends the run in seconds with the reason, and a dead source fails it; neither is charged as an answer.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/package-vulns">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -160,7 +160,8 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td>x402</td><td><code>POST https://api.boscolabs.dev/v1/package-vulns</code> without a key: pay per call, no account (<a href="/api.html#x402">how</a>)</td><td>$0.005 per package version or CVE answered, in USDC on Base</td></tr>
 </tbody></table></div>
 <h2>Questions agents ask</h2>
-<ul class="qs"><li>&ldquo;Before I bump lodash in package.json: is 4.17.15 vulnerable, is anything exploited, and what is the lowest safe version? Cite the advisories.&rdquo;</li><li><a href="/q/log4j-core-2-14-1-log4shell.html">Is log4j-core 2.14.1 vulnerable to Log4Shell, and which version fixes it?</a></li><li><a href="/q/requests-2-25-0-vulnerabilities.html">Does Python requests 2.25.0 have known vulnerabilities?</a></li><li><a href="/q/cve-2024-3094-xz-affected-versions.html">What is CVE-2024-3094 (the xz backdoor) and which versions are affected?</a></li></ul>
+<ul class="qs"><li>&ldquo;Before I bump lodash in package.json: is 4.17.15 vulnerable, is anything exploited, and what is the lowest safe version? Cite the advisories.&rdquo;</li><li>&ldquo;Is CVE-2021-44228 exploited in the wild, and which log4j-core versions fix it?&rdquo;</li><li><a href="/q/log4j-core-2-14-1-log4shell.html">Is log4j-core 2.14.1 vulnerable to Log4Shell, and which version fixes it?</a></li><li><a href="/q/requests-2-25-0-vulnerabilities.html">Does Python requests 2.25.0 have known vulnerabilities?</a></li><li><a href="/q/cve-2024-3094-xz-affected-versions.html">What is CVE-2024-3094 (the xz backdoor) and which versions are affected?</a></li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{ &quot;ecosystem&quot;: &quot;PyPI&quot;, &quot;name&quot;: &quot;requests&quot;, &quot;version&quot;: &quot;2.32.5&quot; }</code></pre></div>
@@ -286,15 +287,28 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>vulnerabilityId</code></td><td>string</td><td>One vulnerability id instead of a package, e.g. &quot;CVE-2021-44228&quot; or &quot;GHSA-jfh8-c2jp-5v3q&quot; (PYSEC-, GO-, RUSTSEC-, MAL- and OSV- ids work too). Returns the affected packages and version ranges, CISA KEV status, the FIRST EPSS score and NVD&#x27;s CVSS. When set, the package fields are ignored. Empty = package mode.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>Where does the data come from?</strong> OSV.dev, Google&#x27;s open vulnerability database, which collects the GitHub Advisory Database, the PyPA, Go and RustSec databases, OpenSSF malicious-package reports and more. OSV decides whether your exact version is in an affected range (we never re-implement version rules). Exploit status comes from the CISA KEV catalog (downloaded fresh every run; the API at boscolabs.dev reuses it for up to an hour) and FIRST&#x27;s EPSS scores (one lookup per answer for the vulnerabilities shown); for a CVE/GHSA id we add NVD&#x27;s record.</p>
-<p><strong>Is a clean answer charged?</strong> Yes, once we know the package is real. &quot;No known vulnerabilities in OSV.dev&quot; is the answer you asked for and costs $0.005 like any other. Nothing is charged when the input is invalid, the package or version does not exist, the id is unknown or OSV.dev does not answer.</p>
-<p><strong>Does it check that the package or version exists?</strong> Yes, whenever OSV.dev has no advisory for it: the name (and version) is looked up in the registry index (deps.dev for npm, PyPI, Maven, Go, crates.io, NuGet and RubyGems; Packagist for PHP). Not found = the run ends with &quot;check the spelling&quot; and costs nothing. Releases from the last few hours may not be indexed yet. If the index itself is down, you get the answer with the warning &quot;Existence not verified&quot;. When OSV does have advisories, the package is reported even if it was removed from its registry (for example a malicious package).</p>
-<p><strong>How fresh is it?</strong> Live: OSV.dev, KEV, EPSS and NVD are queried on every run. OSV imports new GitHub advisories within minutes to hours; brand-new CVEs can take a day to appear.</p>
-<p><strong>How is <code>safe_version</code> chosen, and what are its limits?</strong> We take the fixed versions from the advisories, keep those above your version, and ask OSV which of them have no known vulnerability. If all are hit by other advisories, we follow those advisories&#x27; fixed versions (three rounds). It is not a scan of every release: a clean version that no advisory names as &quot;fixed&quot; is not proposed, and it ignores semver majors (check breaking changes yourself). Versions are ordered numerically; pre-release tags are not ranked precisely. Without a <code>version</code> there is no <code>safe_version</code>: the newest fixed version could be older than what you run.</p>
-<p><strong>Why is <code>cvss_score</code> sometimes null?</strong> OSV records carry CVSS vectors, not scores. We compute the CVSS v3 base score from the vector (FIRST&#x27;s formula); v4-only advisories keep the vector and a null score. In CVE mode, <code>nvd.cvss_score</code> is NVD&#x27;s own score.</p>
-<p><strong>What is not included?</strong> Operating-system packages (Debian, Ubuntu, Alpine, Red Hat), container images and transitive dependencies: pass each package you care about. Advisories from sources whose licence forbids commercial reuse (Chainguard/Wolfi, CC BY-NC-ND) are omitted, with a warning naming them.</p>
-<p><strong>Can I republish the results?</strong> Keep the <code>attribution</code> text. Licences, checked first-hand on 6 Nov 2026: - OSV.dev lists a licence per source (<a href="https://google.github.io/osv.dev/data/">osv.dev data sources</a>). We use only: GitHub Advisory Database, PyPA, Go and OSS-Fuzz data (CC BY 4.0, which requires credit and noting changes: each item names its <code>source_db</code> and <code>license</code>), RustSec (CC0 1.0), OpenSSF Malicious Packages (Apache 2.0) and NVD-converted CVE records (NVD is a US government work in the public domain; CVE content is used under MITRE&#x27;s <a href="https://www.cve.org/Legal/TermsOfUse">CVE Terms of Use</a>, whose copyright line is in <code>attribution</code>). - CISA KEV: &quot;The KEV database is distributed under the Creative Commons 0 1.0 License&quot; (<a href="https://www.cisa.gov/sites/default/files/licenses/kev/license.txt">license.txt</a>); no CISA endorsement is implied. - FIRST EPSS: &quot;Attribution is requested when EPSS data is used in publications or products&quot; (<a href="https://www.first.org/epss/faq">EPSS FAQ</a>); FIRST&#x27;s <a href="https://www.first.org/about/policies/terms">Services Terms</a> license distribution for vulnerability disclosure, incident response or preventative cybersecurity uses. - NVD: This product uses the NVD API but is not endorsed or certified by the NVD (<a href="https://nvd.nist.gov/developers/terms-of-use">NVD terms of use</a>). NVD descriptions over 1,000 characters are shortened and marked as shortened by Bosco Labs. - deps.dev (existence check only): its data is &quot;available under a CC-BY 4.0 license&quot; and the API is used under the Google API Terms of Service (<a href="https://github.com/google/deps.dev#data">deps.dev</a>); only a yes/no is used.</p>
-<p><strong>Personal data?</strong> None. Advisories describe software, not people.</p>
+<h3>Where does the data come from?</h3>
+<p>OSV.dev, Google&#x27;s open vulnerability database, which collects the GitHub Advisory Database, the PyPA, Go and RustSec databases, OpenSSF malicious-package reports and more. OSV decides whether your exact version is in an affected range (we never re-implement version rules). Exploit status comes from the CISA KEV catalog (downloaded fresh every run; the API at boscolabs.dev reuses it for up to an hour) and FIRST&#x27;s EPSS scores (one lookup per answer for the vulnerabilities shown); for a CVE/GHSA id we add NVD&#x27;s record.</p>
+<h3>Is a clean answer charged?</h3>
+<p>Yes, once we know the package is real. &quot;No known vulnerabilities in OSV.dev&quot; is the answer you asked for and costs $0.005 like any other. Nothing is charged when the input is invalid, the package or version does not exist, the id is unknown or OSV.dev does not answer.</p>
+<h3>Does it check that the package or version exists?</h3>
+<p>Yes, whenever OSV.dev has no advisory for it: the name (and version) is looked up in the registry index (deps.dev for npm, PyPI, Maven, Go, crates.io, NuGet and RubyGems; Packagist for PHP). Not found = the run ends with &quot;check the spelling&quot; and costs nothing. Releases from the last few hours may not be indexed yet. If the index itself is down, you get the answer with the warning &quot;Existence not verified&quot;. When OSV does have advisories, the package is reported even if it was removed from its registry (for example a malicious package).</p>
+<h3>How fresh is it?</h3>
+<p>Live: OSV.dev, KEV, EPSS and NVD are queried on every run. OSV imports new GitHub advisories within minutes to hours; brand-new CVEs can take a day to appear.</p>
+<h3>How is <code>safe_version</code> chosen, and what are its limits?</h3>
+<p>We take the fixed versions from the advisories, keep those above your version, and ask OSV which of them have no known vulnerability. If all are hit by other advisories, we follow those advisories&#x27; fixed versions (three rounds). It is not a scan of every release: a clean version that no advisory names as &quot;fixed&quot; is not proposed, and it ignores semver majors (check breaking changes yourself). Versions are ordered numerically; pre-release tags are not ranked precisely. Without a <code>version</code> there is no <code>safe_version</code>: the newest fixed version could be older than what you run.</p>
+<h3>Why is <code>cvss_score</code> sometimes null?</h3>
+<p>OSV records carry CVSS vectors, not scores. We compute the CVSS v3 base score from the vector (FIRST&#x27;s formula); v4-only advisories keep the vector and a null score. In CVE mode, <code>nvd.cvss_score</code> is NVD&#x27;s own score.</p>
+<h3>What is not included?</h3>
+<p>Operating-system packages (Debian, Ubuntu, Alpine, Red Hat), container images and transitive dependencies: pass each package you care about. Advisories from sources whose licence forbids commercial reuse (Chainguard/Wolfi, CC BY-NC-ND) are omitted, with a warning naming them.</p>
+<h3>Can I republish the results?</h3>
+<p>Keep the <code>attribution</code> text. Licences, checked first-hand on 6 Nov 2026: - OSV.dev lists a licence per source (<a href="https://google.github.io/osv.dev/data/">osv.dev data sources</a>). We use only: GitHub Advisory Database, PyPA, Go and OSS-Fuzz data (CC BY 4.0, which requires credit and noting changes: each item names its <code>source_db</code> and <code>license</code>), RustSec (CC0 1.0), OpenSSF Malicious Packages (Apache 2.0) and NVD-converted CVE records (NVD is a US government work in the public domain; CVE content is used under MITRE&#x27;s <a href="https://www.cve.org/Legal/TermsOfUse">CVE Terms of Use</a>, whose copyright line is in <code>attribution</code>). - CISA KEV: &quot;The KEV database is distributed under the Creative Commons 0 1.0 License&quot; (<a href="https://www.cisa.gov/sites/default/files/licenses/kev/license.txt">license.txt</a>); no CISA endorsement is implied. - FIRST EPSS: &quot;Attribution is requested when EPSS data is used in publications or products&quot; (<a href="https://www.first.org/epss/faq">EPSS FAQ</a>); FIRST&#x27;s <a href="https://www.first.org/about/policies/terms">Services Terms</a> license distribution for vulnerability disclosure, incident response or preventative cybersecurity uses. - NVD: This product uses the NVD API but is not endorsed or certified by the NVD (<a href="https://nvd.nist.gov/developers/terms-of-use">NVD terms of use</a>). NVD descriptions over 1,000 characters are shortened and marked as shortened by Bosco Labs. - deps.dev (existence check only): its data is &quot;available under a CC-BY 4.0 license&quot; and the API is used under the Google API Terms of Service (<a href="https://github.com/google/deps.dev#data">deps.dev</a>); only a yes/no is used.</p>
+<h3>Can I call it from code, Make, Zapier or n8n?</h3>
+<p>Yes. It is a regular Apify Actor: the Apify API (see the <code>curl</code> call above), the Apify Python and JavaScript clients and Apify&#x27;s Make, Zapier and n8n integrations all take the same JSON input, and each run returns one dataset item.</p>
+<h3>Why did my run end without a result?</h3>
+<p>The run&#x27;s status message says why: invalid input (with a valid example), a package or version that its registry index does not know (check the spelling; releases from the last few hours may not be indexed yet), an unknown vulnerability id, or OSV.dev not answering (the run fails; try again in a minute). None of these is charged as an answer. If your maximum charge per run is below the price of one answer, the answer is not delivered: raise the limit.</p>
+<h3>Personal data?</h3>
+<p>None. Advisories describe software, not people.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/package-vulns">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>

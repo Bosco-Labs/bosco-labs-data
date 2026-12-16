@@ -33,7 +33,7 @@
  },
  "about": {
   "@type": "SoftwareApplication",
-  "name": "EU Tenders API (TED): public procurement & contract awards",
+  "name": "TED EU Tenders API: government procurement & contract awards",
   "url": "https://boscolabs.dev/eu-tenders.html"
  },
  "publisher": {
@@ -115,11 +115,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Bosco Labs</a>
 <nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/more.html">More data</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
 <main class="wrap" id="main">
-<p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/q/index.html">Questions</a> &rsaquo; <a href="/eu-tenders.html">EU Tenders API (TED)</a></p>
+<p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/q/index.html">Questions</a> &rsaquo; <a href="/eu-tenders.html">TED EU Tenders API</a></p>
 <article class="prose">
 <h1 class="sub">Alert me to new cloud hosting tenders in the Nordics every morning.</h1>
 <p class="lead">Cloud hosting tenders from Nordic buyers published on TED in the last 7 days, and how to run the same search every morning for new notices only.</p>
-<div class="facts"><div class="fact"><b>Answered by</b><a href="/eu-tenders.html">EU Tenders API (TED): public procurement &amp; contract awards</a></div><div class="fact"><b>Price</b>$0.002 per notice</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
+<div class="facts"><div class="fact"><b>Answered by</b><a href="/eu-tenders.html">TED EU Tenders API: government procurement &amp; contract awards</a></div><div class="fact"><b>Price</b>$0.002 per notice plus $0.00005 per run</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
 <p>This input returns the notices published in the last 7 days. For a morning alert, run it on an Apify schedule and add onlyNewSinceLastRun: true, so each run returns (and charges for) only notices that earlier runs have not delivered. keywords searches the notice title and description; countries are the buyer countries. Each row has the deadline, buyer, estimated value and a ted_url.</p>
 <h2>Tool input</h2>
 <pre><code>{
@@ -138,7 +138,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p>Then ask:</p>
 <pre><code>Use the bosco_labs/eu-tenders tool to answer: Alert me to new cloud hosting tenders in the Nordics every morning.</code></pre>
 <h2>Call the Apify API</h2>
-<p>Runs the Actor and returns the rows in one request, billed to your Apify account ($0.002 per notice).</p>
+<p>Runs the Actor and returns the rows in one request, billed to your Apify account ($0.002 per notice plus $0.00005 per run).</p>
 <pre><code>curl https://api.apify.com/v2/acts/bosco_labs~eu-tenders/run-sync-get-dataset-items \
   -H &quot;Authorization: Bearer $APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
@@ -151,7 +151,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
   -d &#x27;{&quot;keywords&quot;: &quot;cloud hosting&quot;, &quot;countries&quot;: [&quot;SE&quot;, &quot;NO&quot;, &quot;DK&quot;, &quot;FI&quot;], &quot;maxResults&quot;: 50}&#x27;</code></pre>
 
 <h2>Example output</h2>
-<p class="muted">Snapshot taken 2026-11-10: the run returned no rows, so nothing matched that day.</p>
+<p class="muted">Snapshot taken 2026-12-15: the run returned no rows, so nothing matched that day.</p>
 <pre><code>[]</code></pre>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/eu-tenders">Run it on Apify Store &rarr;</a><a class="btn ghost" href="/eu-tenders.html">All fields and limits</a></div>
 <h2>More questions for this tool</h2><ul class="qs"><li><a href="/q/open-it-tenders-germany-netherlands-over-1m.html">Find open IT tenders above 1 million euros in Germany and the Netherlands and list their deadlines.</a></li><li><a href="/q/polish-construction-contract-awards.html">Which companies won construction contracts from Polish buyers since October 2026, and for how much?</a></li><li><a href="/q/spain-medical-equipment-tenders.html">Which Spanish hospitals are tendering for medical equipment right now?</a></li></ul>

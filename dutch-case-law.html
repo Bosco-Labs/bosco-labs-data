@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dutch Case Law API: Rechtspraak court rulings by ECLI</title>
-<meta name="description" content="Dutch court rulings (uitspraken), incl. Hoge Raad (Supreme Court), by ECLI or keyword: court, case numbers, summary, full text. Rechtspraak Open Data.">
+<meta name="description" content="Dutch case law API: Hoge Raad (Supreme Court) and other court rulings (uitspraken) by ECLI or keyword, with summary and full text. Rechtspraak Open Data.">
 <link rel="canonical" href="https://boscolabs.dev/dutch-case-law.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
 <meta property="og:title" content="Dutch Case Law API: Rechtspraak court rulings by ECLI">
-<meta property="og:description" content="Dutch court rulings (uitspraken), incl. Hoge Raad (Supreme Court), by ECLI or keyword: court, case numbers, summary, full text. Rechtspraak Open Data.">
+<meta property="og:description" content="Dutch case law API: Hoge Raad (Supreme Court) and other court rulings (uitspraken) by ECLI or keyword, with summary and full text. Rechtspraak Open Data.">
 <meta property="og:url" content="https://boscolabs.dev/dutch-case-law.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/dutch-case-law.png">
 <meta name="twitter:card" content="summary">
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/dutch-case-law"
   },
   {
@@ -147,9 +147,9 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <article>
 <div class="head"><img src="/icons/dutch-case-law.svg" alt="" width="84" height="84"><div><h1>Dutch Case Law API (Rechtspraak): court rulings by ECLI</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead"><strong>Look up Dutch court decisions (uitspraken) by ECLI, or search them by court, legal area, date and keywords</strong>: court, decision and publication dates, case numbers, legal areas, procedure, the court&#x27;s own summary (inhoudsindicatie), appeal / cassation / Advocate-General relations, referenced laws, and optionally the full text. Built for <strong>AI agents</strong> doing legal and compliance research, and for people who want Rechtspraak data as clean JSON.</p>
+<p class="lead"><strong>Dutch case law API for court rulings (uitspraken) from Rechtspraak</strong>: look up decisions by ECLI, or search them by court, legal area, date and keywords, from the <strong>Hoge Raad (Supreme Court)</strong> and the Raad van State to the courts of appeal and district courts. Each decision is one JSON row with its dates, case numbers, legal areas, procedure, the court&#x27;s own summary (inhoudsindicatie), appeal / cassation / Advocate-General links, referenced laws and, on request, the full text. Built for <strong>AI agents</strong> doing legal and compliance research, and for people who want Rechtspraak data as clean JSON.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.005 per decision returned</div><div class="fact"><b>Domain</b>Compliance &amp; law</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.005 per decision returned (<code>decision</code>). An unknown ECLI, bad input or an empty search costs nothing.</p>
+<p><strong>Pricing (pay per event):</strong> $0.005 per decision returned (<code>decision</code>), from $0.0035 on higher Apify discount tiers. An unknown ECLI, bad input or an empty search adds no decision charge.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/dutch-case-law">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -161,6 +161,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li><a href="/q/hoge-raad-tenancy-law-rulings-since-2024.html">&ldquo;Find Hoge Raad rulings on tenancy law (huurrecht) since 2024 and summarise what each one decided, with links.&rdquo;</a></li><li><a href="/q/raad-van-state-nitrogen-rulings.html">Which Raad van State rulings on nitrogen (stikstof) were published since 2025?</a></li><li><a href="/q/urgenda-hoge-raad-ruling.html">What did the Hoge Raad decide in the Urgenda climate case?</a></li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{ &quot;query&quot;: &quot;huurrecht&quot;, &quot;courts&quot;: [&quot;HR&quot;], &quot;dateFrom&quot;: &quot;2024-01-01&quot;, &quot;maxResults&quot;: 20 }</code></pre></div>
@@ -288,12 +289,26 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>maxTextChars</code></td><td>integer</td><td>With includeText: cap on the text per decision in characters, e.g. 20000 (default). Longer text is cut and flagged (text_truncated, text_chars gives the full length).</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>Where does the data come from?</strong> Only from the Open Data service of the Dutch judiciary (Rechtspraak, <code>data.rechtspraak.nl</code>): the ECLI index and the decision XML. Nothing is added, rewritten or summarised; the summary is the court&#x27;s own inhoudsindicatie.</p>
-<p><strong>Which courts?</strong> Everything Rechtspraak publishes: Hoge Raad and its Procureur-Generaal (PHR), Raad van State, Centrale Raad van Beroep, College van Beroep voor het bedrijfsleven, the four courts of appeal, the eleven district courts, the Caribbean courts and several disciplinary tribunals, from the 1990s on. Courts publish only a selection of their decisions, so absence from Rechtspraak does not mean a case does not exist.</p>
-<p><strong>Personal data?</strong> Courts pseudonymise decisions before publishing them: parties and other private persons appear as <code>[eiser]</code>, <code>[verdachte]</code>, <code>[adres]</code> and so on. This Actor returns the published text as is, adds nothing, links nothing to other sources and offers no search by person. Do not use it to try to re-identify anyone.</p>
-<p><strong>How current is it?</strong> Live: every run reads data.rechtspraak.nl. New decisions appear the day Rechtspraak publishes them, usually days to weeks after the decision date.</p>
-<p><strong>Is this legal advice?</strong> No. It returns published decisions and their metadata; it does not interpret them. English translations of some landmark decisions are unofficial (the courts say so in the summary); the Dutch text is authentic.</p>
-<p><strong>Limits:</strong> 100 ECLIs or 200 search results per run; no full-text search (see above); no filter by procedure type (the API has none; <code>procedures</code> is in every row); text cut at <code>maxTextChars</code>. Rechtspraak asks users to stay under 10 requests per second, so this Actor reads one decision at a time.</p>
+<h3>Where does the Dutch case law data come from?</h3>
+<p>Only from the Open Data service of the Dutch judiciary (Rechtspraak, <code>data.rechtspraak.nl</code>): the ECLI index and the decision XML. Nothing is added, rewritten or summarised; the summary is the court&#x27;s own inhoudsindicatie.</p>
+<h3>Is this a rechtspraak.nl scraper?</h3>
+<p>No scraping is involved: the Actor reads Rechtspraak&#x27;s official Open Data endpoints and only links to uitspraken.rechtspraak.nl. You get the published decisions as structured JSON, with the links between them.</p>
+<h3>Which Dutch courts are covered?</h3>
+<p>Everything Rechtspraak publishes: Hoge Raad and its Procureur-Generaal (PHR), Raad van State, Centrale Raad van Beroep, College van Beroep voor het bedrijfsleven, the four courts of appeal, the eleven district courts, the Caribbean courts and several disciplinary tribunals, from the 1990s on. Courts publish only a selection of their decisions, so absence from Rechtspraak does not mean a case does not exist.</p>
+<h3>How current is the data?</h3>
+<p>Live: every run reads data.rechtspraak.nl. New decisions appear the day Rechtspraak publishes them, usually days to weeks after the decision date.</p>
+<h3>Can I search the full text of rulings?</h3>
+<p>No. The official API has no full-text search, so keywords are matched on the title and the summary (see How keyword search works). The full text of each decision you get back is available with <code>includeText</code>.</p>
+<h3>What about personal data?</h3>
+<p>Courts pseudonymise decisions before publishing them: parties and other private persons appear as <code>[eiser]</code>, <code>[verdachte]</code>, <code>[adres]</code> and so on. This Actor returns the published text as is, adds nothing, links nothing to other sources and offers no search by person. Do not use it to try to re-identify anyone.</p>
+<h3>Can I use it from my own code or an AI agent?</h3>
+<p>Yes: call it through the Apify API (see How to use), connect it with Apify integrations and webhooks, or load it as a tool in any MCP client through the Apify MCP server.</p>
+<h3>Why did my run return no rows?</h3>
+<p>The run&#x27;s status message says why: no decision matched the filters, no summary contained the keywords (summaries are in Dutch, so try Dutch words such as <code>huur</code> instead of <code>rent</code>), the keyword scan reached its 10,000-decision limit before older decisions (narrow with dates or courts, or pass the ECLI), or the ECLI is unknown. If Rechtspraak itself does not answer, the run fails with a message to try again in a minute. None of these add a decision charge.</p>
+<h3>What are the limits?</h3>
+<p>100 ECLIs or 200 search results per run; no full-text search (see above); no filter by procedure type (the API has none; <code>procedures</code> is in every row); text cut at <code>maxTextChars</code>. Rechtspraak asks users to stay under 10 requests per second, so this Actor reads one decision at a time.</p>
+<h3>Is this legal advice?</h3>
+<p>No. It returns published decisions and their metadata; it does not interpret them. English translations of some landmark decisions are unofficial (the courts say so in the summary); the Dutch text is authentic.</p>
 <p>Content: decisions of the Dutch courts via Rechtspraak Open Data, https://www.rechtspraak.nl/uitspraken/open-data (court decisions carry no copyright, art. 11 Auteurswet). Text is converted from XML to plain text and long texts are cut where <code>maxTextChars</code> says; nothing else is changed.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/dutch-case-law">Run it on Apify Store &rarr;</a></div>
 </div>

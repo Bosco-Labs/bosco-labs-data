@@ -25,7 +25,7 @@
   {
    "@type": "SoftwareApplication",
    "name": "HTS Code Duty Lookup API: US Harmonized Tariff Schedule & UK",
-   "description": "US import duty rate for an HTS code (e.g. 8712.00.15) from the official USITC Harmonized Tariff Schedule: general (MFN), special and column 2 rates, Chapter 99 references, source link. UK commodity codes too (HMRC, with VAT). Or a product description in, 5 candidate codes out. $0.005 per code.",
+   "description": "US import duty rate for an HTS code (e.g. 8712.00.15) from the official USITC Harmonized Tariff Schedule: general (MFN), special and column 2 rates, Chapter 99 references, source link. UK commodity codes too (HMRC, with VAT). Or describe a product: up to 5 candidate codes. $0.005 a lookup or search.",
    "url": "https://boscolabs.dev/tariff-lookup.html",
    "image": "https://boscolabs.dev/icons/tariff-lookup.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/tariff-lookup"
   },
   {
@@ -147,9 +147,9 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <article>
 <div class="head"><img src="/icons/tariff-lookup.svg" alt="" width="84" height="84"><div><h1>HTS Code Duty Lookup API: US Harmonized Tariff Schedule &amp; UK</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead"><strong>Send a US HTS code and get the official description hierarchy, the general (MFN) duty rate, preferential rates, linked Chapter 99 references and units, with a source link.</strong> No code yet? Send a plain product description and get up to 5 candidate codes from the official USITC search. Built for <strong>AI agents</strong>, customs brokers and e-commerce teams who need a sourced duty rate, not a guess. <strong>UK Trade Tariff too:</strong> send a UK 10-digit commodity code (or a description) with <code>&quot;market&quot;: &quot;UK&quot;</code> for the UK duty, preferential rates, VAT and trade remedies, read live from HMRC.</p>
+<p class="lead"><strong>HTS code duty rate lookup</strong>: send a US HTS code and get the <strong>import duty rate</strong> from the official USITC <strong>Harmonized Tariff Schedule</strong>: the general (MFN) rate, preferential (special) rates, the column 2 rate, linked Chapter 99 references, units and the description hierarchy, with a source link. No code yet? Send a plain product description and get up to 5 candidate codes from the official USITC search. <strong>UK Trade Tariff too:</strong> a UK 10-digit commodity code (or a description) with <code>&quot;market&quot;: &quot;UK&quot;</code> returns the UK duty, preferential rates, VAT and trade remedies, read live from HMRC. Built for <strong>AI agents</strong>, customs brokers and e-commerce teams who need a sourced duty rate, not a guess.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.005 per lookup or search</div><div class="fact"><b>Domain</b>Compliance &amp; law</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.005 per code lookup (<code>code-lookup</code>) and $0.005 per description search however many candidates it returns (<code>code-search</code>). Same price for US and UK. Bad input, unknown or non-declarable codes and searches without results end the run in seconds with the reason; source outages fail it. Both cost nothing. The data is free from USITC (hts.usitc.gov) and HMRC (trade-tariff.service.gov.uk); you pay for the one-call summary across both tariffs and the hosted API.</p>
+<p><strong>Pricing (pay per event):</strong> $0.005 per code lookup (<code>code-lookup</code>) and $0.005 per description search however many candidates it returns (<code>code-search</code>), less on Apify&#x27;s Bronze, Silver and Gold discount tiers. Same price for US and UK. Bad input, unknown or non-declarable codes, searches without results and source outages are not charged. The data is free from USITC (hts.usitc.gov) and HMRC (trade-tariff.service.gov.uk); you pay for the one-call summary across both tariffs and the hosted API.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/tariff-lookup">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -161,6 +161,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li>&ldquo;What US import duty applies to kids&#x27; bicycles (wheels under 63.5 cm) from Vietnam? Give the HTS code and cite the source.&rdquo;</li><li><a href="/q/hts-code-bicycle-us-duty.html">What is the HTS code and US import duty rate for a bicycle?</a></li><li><a href="/q/hts-8471-30-01-laptop-duty-china.html">What is the US import duty on laptops (HTS 8471.30.01) from China?</a></li><li><a href="/q/uk-commodity-code-cotton-t-shirt.html">What is the UK commodity code and import duty for cotton T-shirts from China?</a></li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{ &quot;code&quot;: &quot;8712.00.15&quot;, &quot;market&quot;: &quot;US&quot; }</code></pre></div>
@@ -272,15 +273,28 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>originCountry</code></td><td>string</td><td>ISO 3166 alpha-2 code of the country the goods come from, e.g. &quot;CN&quot; or &quot;DE&quot;. UK: preferential rates, additional duties and VAT are filtered to measures that apply to that country. US: preferential programs are filtered to ones named by that country code (plus USMCA for CA/MX), and column 2 and China Section 301 notes are added. Empty = all rates, unfiltered.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>Is this a classification?</strong> No. A code lookup returns what the official tariff says for the code you give. A search returns the official search engine&#x27;s hits (for the US, ranked by us: lines under a heading that matches your words first). Neither is a binding ruling; the importer or declarant remains responsible. Get a binding ruling from U.S. CBP or an HMRC Advance Tariff Ruling.</p>
-<p><strong>Does it give the total duty I will pay?</strong> No. It gives the rates the tariff publishes. It does not apply rules of origin, quotas, end-use relief, valuation or the duty calculator.</p>
-<p><strong>US: are Section 301, 232 and IEEPA tariffs included?</strong> Only where the HTS data links them to the line: Chapter 99 footnotes on the line and Chapter 99 lines whose text names the code. Duties applied through Chapter 99 note lists (most Section 301 China lists, Section 232 derivatives, IEEPA reciprocal tariffs) are not linked per line in the HTS data, so every US row says so in <code>warnings</code>. Check HTS Chapter 99 for goods of China and for steel, aluminium and autos.</p>
-<p><strong>How is UK read?</strong> Live from HMRC&#x27;s production Trade Tariff API with Bosco Labs&#x27; own developer-portal credentials (OAuth 2.0); you need no HMRC account. A UK lookup takes about 1-2 s.</p>
-<p><strong>UK: what is left out?</strong> Import controls and prohibitions (licences, certificates) are counted in <code>warnings</code>, not listed. Excise and some company-specific anti-dumping rates depend on conditions and come back with <code>rate: null</code>; follow <code>source_url</code>. Export measures, quotas&#x27; balances and Northern Ireland (XI) tariffs are not included.</p>
-<p><strong>How fresh is it?</strong> Each run reads the current US HTS edition (named in <code>edition</code>) live. UK responses are cached for up to 24 hours, as HMRC recommends (&quot;It is recommended you cache requests for 24 hours&quot;): within a run on Apify, and per server process in the Bosco Labs API.</p>
-<p><strong>Where does the data come from, and may I reuse it?</strong> USITC&#x27;s HTS REST API (a U.S. Government work, public domain in the US) and HMRC&#x27;s UK Trade Tariff API (Open Government Licence v3.0: keep the <code>attribution</code> text when you republish UK data). USITC&#x27;s disclaimer says the site is &quot;only intended to be general summary information to the public. It is not intended to provide legal advice&quot;. HMRC&#x27;s terms say &quot;If you use the Trade Tariff APIs, you must follow published guidance and usage limits&quot;, which we do: managed OAuth credentials on HMRC&#x27;s production host, the 24-hour cache, retries with backoff and a 20-second limit. Neither forbids automated access within those limits.</p>
-<p><strong>The candidates are about one word of my description.</strong> The official US search matches any word, so &quot;hexamoor bicycle&quot; returns the bicycle lines. When words of your description appear in no line, each candidate carries a warning naming them, so you can tell a search for your product from a search for part of it. Describe the product the way the tariff does (the noun, then material or use), or pass a code.</p>
-<p><strong>Which codes work?</strong> US: 8- and 10-digit HTS lines (description searches skip Chapters 98 and 99, which are special provisions). UK: declarable 10-digit commodity codes; anything shorter lists the declarable codes under it for free.</p>
+<h3>Is this an HTS classification?</h3>
+<p>No. A code lookup returns what the official tariff says for the code you give. A search returns the official search engine&#x27;s hits (for the US, ranked by us: lines under a heading that matches your words first). Neither is a binding ruling; the importer or declarant remains responsible. Get a binding ruling from U.S. CBP or an HMRC Advance Tariff Ruling.</p>
+<h3>Does it give the total duty I will pay?</h3>
+<p>No. It gives the rates the tariff publishes. It does not apply rules of origin, quotas, end-use relief, valuation or the duty calculator.</p>
+<h3>US: are Section 301, 232 and IEEPA tariffs included?</h3>
+<p>Only where the HTS data links them to the line: Chapter 99 footnotes on the line and Chapter 99 lines whose text names the code. Duties applied through Chapter 99 note lists (most Section 301 China lists, Section 232 derivatives, IEEPA reciprocal tariffs) are not linked per line in the HTS data, so every US row says so in <code>warnings</code>. Check HTS Chapter 99 for goods of China and for steel, aluminium and autos.</p>
+<h3>Which codes work?</h3>
+<p>US: 8- and 10-digit HTS lines (description searches skip Chapters 98 and 99, which are special provisions). UK: declarable 10-digit commodity codes; anything shorter lists the declarable codes under it for free.</p>
+<h3>UK: what is left out?</h3>
+<p>Import controls and prohibitions (licences, certificates) are counted in <code>warnings</code>, not listed. Excise and some company-specific anti-dumping rates depend on conditions and come back with <code>rate: null</code>; follow <code>source_url</code>. Export measures, quotas&#x27; balances and Northern Ireland (XI) tariffs are not included.</p>
+<h3>How is UK tariff data read?</h3>
+<p>Live from HMRC&#x27;s production Trade Tariff API with Bosco Labs&#x27; own developer-portal credentials (OAuth 2.0); you need no HMRC account. A UK lookup takes about 1-2 s.</p>
+<h3>How fresh are the duty rates?</h3>
+<p>Each run reads the current US HTS edition (named in <code>edition</code>) live. UK responses are cached for up to 24 hours, as HMRC recommends (&quot;It is recommended you cache requests for 24 hours&quot;): within a run on Apify, and per server process in the Bosco Labs API.</p>
+<h3>Where does the data come from, and may I reuse it?</h3>
+<p>USITC&#x27;s HTS REST API (a U.S. Government work, public domain in the US) and HMRC&#x27;s UK Trade Tariff API (Open Government Licence v3.0: keep the <code>attribution</code> text when you republish UK data). USITC&#x27;s disclaimer says the site is &quot;only intended to be general summary information to the public. It is not intended to provide legal advice&quot;. HMRC&#x27;s terms say &quot;If you use the Trade Tariff APIs, you must follow published guidance and usage limits&quot;, which we do: managed OAuth credentials on HMRC&#x27;s production host, the 24-hour cache, retries with backoff and a 20-second limit. Neither forbids automated access within those limits.</p>
+<h3>Can I call it from my own code or an AI agent?</h3>
+<p>Yes. Use the Apify API call under How to use, the Apify API clients for Python and JavaScript, or the Apify MCP server for agents. Every row has the same stable fields, so a pipeline can read <code>general_rate</code> and <code>preferential_rates</code> directly.</p>
+<h3>The candidates are about one word of my description. Why?</h3>
+<p>The official US search matches any word, so &quot;hexamoor bicycle&quot; returns the bicycle lines. When words of your description appear in no line, each candidate carries a warning naming them, so you can tell a search for your product from a search for part of it. Describe the product the way the tariff does (the noun, then material or use), or pass a code.</p>
+<h3>Why did my run end without a row, or fail?</h3>
+<p>A run that ends without a row explains why in its status message: invalid input, a code not in the tariff, a code that is too short (with the codes under it) or a search without results. None of these is charged. A failed run means USITC or HMRC did not answer within the limits; nothing is charged; try again in a minute.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/tariff-lookup">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>

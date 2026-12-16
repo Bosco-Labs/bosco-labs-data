@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ESEF Annual Reports API: European company financials</title>
-<meta name="description" content="Revenue, operating income, net income, EPS, equity, cash flow from ESEF annual reports of EU listed companies in 28 countries, linked to the XBRL facts.">
+<meta name="description" content="Financial statements API: revenue, operating income, net income, EPS, equity and cash flow from ESEF annual reports of European listed firms, 28 countries.">
 <link rel="canonical" href="https://boscolabs.dev/esef-annual-reports.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
 <meta property="og:title" content="ESEF Annual Reports API: European company financials">
-<meta property="og:description" content="Revenue, operating income, net income, EPS, equity, cash flow from ESEF annual reports of EU listed companies in 28 countries, linked to the XBRL facts.">
+<meta property="og:description" content="Financial statements API: revenue, operating income, net income, EPS, equity and cash flow from ESEF annual reports of European listed firms, 28 countries.">
 <meta property="og:url" content="https://boscolabs.dev/esef-annual-reports.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/esef-annual-reports.png">
 <meta name="twitter:card" content="summary">
@@ -25,7 +25,7 @@
   {
    "@type": "SoftwareApplication",
    "name": "EU Annual Reports API (ESEF): XBRL financial statements",
-   "description": "Key financials (revenue, operating income/EBIT, net income, EPS, assets, equity, cash flows, margins, growth) from the ESEF annual reports of European listed companies in 28 countries, via filings.xbrl.org. Each value links to its XBRL fact. Filter by LEI, company name, country, fiscal year.",
+   "description": "Company financial statements from ESEF annual reports of European listed companies in 28 countries: revenue, operating income (EBIT), net income, EPS, assets, equity, cash flows, margins, growth. Each value links to its XBRL fact. Look up by LEI, company name, country or fiscal year.",
    "url": "https://boscolabs.dev/esef-annual-reports.html",
    "image": "https://boscolabs.dev/icons/esef-annual-reports.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/esef-annual-reports"
   },
   {
@@ -147,9 +147,9 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <article>
 <div class="head"><img src="/icons/esef-annual-reports.svg" alt="" width="84" height="84"><div><h1>EU Annual Reports API (ESEF): XBRL financial statements</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead">Get <strong>normalized key financials from the official ESEF annual reports of European listed companies</strong>, by LEI, company name, country or fiscal year: revenue, EBIT, EBITDA, net income, EPS, dividends, balance sheet and cash flows, plus margins, return on equity and revenue growth versus the prior year. Every number comes with <strong>the exact XBRL fact it was taken from</strong> and a link to the annual report viewer, so you can audit any value in one click. For equity analysts, finance apps and AI agents that need comparable numbers for European listed companies.</p>
+<p class="lead">Get <strong>company financial statements from the official ESEF annual reports of European listed companies</strong>, by LEI, company name, country or fiscal year: revenue, operating income (EBIT), EBITDA, net income, EPS, dividends, balance sheet and cash flows, plus margins, return on equity and revenue growth versus the prior year. Every number comes with <strong>the exact XBRL fact it was taken from</strong> and a link to the annual report viewer, so you can audit any value in one click. For equity analysts, finance apps and AI agents that need comparable numbers for European listed companies.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.01 per run plus $0.05 per annual report; raw XBRL fact rows, if switched on, $0.0005 each</div><div class="fact"><b>Domain</b>Finance &amp; SEC</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402, Local MCP server</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.01 per run plus $0.05 per annual report ($50 per 1,000 reports). Each report includes the comparative prior year at no extra cost. Raw XBRL fact rows, if you switch them on, cost $0.0005 each. You only pay for reports delivered, the same fiscal year is never charged twice, and the Actor stops at your max charge limit.</p>
+<p><strong>Pricing (pay per event):</strong> $0.01 per run plus $0.05 per annual report ($50 per 1,000 reports). Each report includes the comparative prior year at no extra cost. Raw XBRL fact rows, if you switch them on, cost $0.0005 each. You only pay for reports delivered, the same fiscal year is never charged twice in a run, and the Actor stops at your max charge limit.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/esef-annual-reports">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -162,6 +162,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li>&ldquo;Get Heineken&#x27;s latest revenue growth and operating margin from its annual report.&rdquo;</li><li><a href="/q/belgian-listed-companies-net-income-2024.html">&ldquo;Compare net income and equity of Belgian listed companies for fiscal years ending in 2024.&rdquo;</a></li><li>&ldquo;Which XBRL fact does ASML&#x27;s reported revenue come from?&rdquo;</li><li><a href="/q/heineken-revenue-growth-operating-margin.html">What were Heineken&#x27;s latest revenue growth and operating margin, from its annual report?</a></li><li><a href="/q/asml-revenue-net-profit-annual-report.html">What were ASML&#x27;s revenue and net profit in its latest annual report?</a></li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{ &quot;countries&quot;: [&quot;NL&quot;, &quot;BE&quot;, &quot;FR&quot;], &quot;periodFrom&quot;: &quot;2025-01-01&quot;, &quot;maxFilings&quot;: 50 }</code></pre></div>
@@ -296,12 +297,22 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>onlyNewSinceLastRun</code></td><td>boolean</td><td>true = skip (and don&#x27;t charge for) reports an earlier run with the same filters already delivered. For scheduled runs. Default false. Remembered in a named key-value store in your account. E.g. <code>true</code> for a daily scheduled run.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>Which countries?</strong> All 28 countries in the filings.xbrl.org index, listed above. Germany is not in the index (0 filings). Most testing was done on NL, BE and FR reports; reports from countries with their own IFRS taxonomy variant (e.g. Ukraine) may have fewer standard fields filled. <code>metrics_found</code> tells you how complete a row is.</p>
-<p><strong>How fresh?</strong> Reports appear a few days to a few weeks after publication, once filings.xbrl.org has processed them.</p>
-<p><strong>Why are some fields empty?</strong> Companies tag their statements differently. Some use their own (extension) concepts instead of the standard IFRS ones; those stay <code>null</code> rather than being guessed. For example, LVMH tags no standard operating profit, so its operating margin and EBITDA are empty too.</p>
-<p><strong>Number of employees?</strong> ESEF reports almost never tag the headcount as a number (it sits in text notes), so it isn&#x27;t included. <code>employee_benefits_expense</code> (total staff costs) is.</p>
-<p><strong>Are the numbers in thousands?</strong> No. All values are in full currency units (XBRL canonical values), per-share figures are per share, and ratios are fractions (0.25 = 25%).</p>
-<p><strong>Legal basis?</strong> These are public regulatory disclosures, and filings.xbrl.org currently places no restrictions on use. Raw fact rows can contain names from notes such as directors&#x27; remuneration; if you process those, you are responsible for your own legal basis under GDPR.</p>
+<h3>Which countries are covered?</h3>
+<p>All 28 countries in the filings.xbrl.org index; the largest are listed above. Germany is not in the index (0 filings). Most testing was done on NL, BE and FR reports; reports from countries with their own IFRS taxonomy variant (e.g. Ukraine) may have fewer standard fields filled. <code>metrics_found</code> tells you how complete a row is.</p>
+<h3>How fresh is the annual report data?</h3>
+<p>Reports appear a few days to a few weeks after publication, once filings.xbrl.org has processed them. Each row has <code>published</code> (when the filing was published) and <code>retrieved_at</code> (when this run fetched it).</p>
+<h3>Why are some fields empty?</h3>
+<p>Companies tag their statements differently. Some use their own (extension) concepts instead of the standard IFRS ones; those stay <code>null</code> rather than being guessed. For example, LVMH tags no standard operating profit, so its operating margin and EBITDA are empty too.</p>
+<h3>Does it include the number of employees?</h3>
+<p>ESEF reports almost never tag the headcount as a number (it sits in text notes), so it isn&#x27;t included. <code>employee_benefits_expense</code> (total staff costs) is.</p>
+<h3>Are the numbers in thousands?</h3>
+<p>No. All values are in full currency units (XBRL canonical values), per-share figures are per share, and ratios are fractions (0.25 = 25%).</p>
+<h3>Can I use it from my own code or an integration?</h3>
+<p>Yes. Every run can be started through the Apify API (see the <code>curl</code> example above) or the Apify clients, and the results are a regular dataset you can read as JSON, CSV or Excel or send on with a webhook or integration. AI agents can call it over MCP, as described above.</p>
+<h3>My search returns no reports or the wrong company. What now?</h3>
+<p>A name search matches part of the registered name and can match several companies, so check <code>company_name</code> in the output, or search by LEI for an exact match. If nothing matches, the run&#x27;s status message says so: try a shorter part of the name, or the LEI. German companies and US companies are not in the source; for US 10-K figures use <a href="/sec-company-financials.html">SEC EDGAR Financials API</a>.</p>
+<h3>Is it legal to use this data?</h3>
+<p>These are public regulatory disclosures, and filings.xbrl.org currently places no restrictions on use. Raw fact rows can contain names from notes such as directors&#x27; remuneration; if you process those, you are responsible for your own legal basis under GDPR.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/esef-annual-reports">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>

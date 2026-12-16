@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drug Safety API: FDA adverse events, side effects, recalls</title>
-<meta name="description" content="Boxed warning, top FAERS adverse reactions, US recalls and shortages plus EU authorisation for any drug name. Sourced JSON for AI agents. $0.02.">
+<meta name="description" content="FDA drug adverse events API: top FAERS side effects, boxed warning, US recalls and shortages plus EMA status for one drug name. Sourced JSON, $0.02 a drug.">
 <link rel="canonical" href="https://boscolabs.dev/drug-safety.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
 <meta property="og:title" content="Drug Safety API: FDA adverse events, side effects, recalls">
-<meta property="og:description" content="Boxed warning, top FAERS adverse reactions, US recalls and shortages plus EU authorisation for any drug name. Sourced JSON for AI agents. $0.02.">
+<meta property="og:description" content="FDA drug adverse events API: top FAERS side effects, boxed warning, US recalls and shortages plus EMA status for one drug name. Sourced JSON, $0.02 a drug.">
 <meta property="og:url" content="https://boscolabs.dev/drug-safety.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/drug-safety.png">
 <meta name="twitter:card" content="summary">
@@ -24,8 +24,8 @@
  "@graph": [
   {
    "@type": "SoftwareApplication",
-   "name": "Drug Safety API: FDA adverse events, side effects, shortages",
-   "description": "Drug safety dossier for one drug name as one sourced JSON row: most reported side effects (FDA FAERS adverse events), boxed warning, indications, US recalls and shortages (openFDA), EU authorisation, EPAR link and EU shortages (EMA). Or one cheaper sub-query. Not medical advice.",
+   "name": "Drug Safety API: FDA adverse events, recalls, shortages",
+   "description": "Drug safety data for one drug name as one sourced JSON row: top FDA adverse events (FAERS side effect counts), boxed warning, indications, US drug recalls and shortages (openFDA), EU authorisation, EPAR link and EU shortages (EMA). Or one cheaper sub-query. Not medical advice.",
    "url": "https://boscolabs.dev/drug-safety.html",
    "image": "https://boscolabs.dev/icons/drug-safety.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/drug-safety"
   },
   {
@@ -63,7 +63,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Drug Safety API: FDA adverse events, side effects, shortages",
+     "name": "Drug Safety API: FDA adverse events, recalls, shortages",
      "item": "https://boscolabs.dev/drug-safety.html"
     }
    ]
@@ -145,11 +145,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#macro-health-places">Macro, health &amp; places</a></p>
 <article>
-<div class="head"><img src="/icons/drug-safety.svg" alt="" width="84" height="84"><div><h1>Drug Safety API: FDA adverse events, side effects, shortages</h1><span class="badge live">On Apify Store</span></div></div>
+<div class="head"><img src="/icons/drug-safety.svg" alt="" width="84" height="84"><div><h1>Drug Safety API: FDA adverse events, recalls, shortages</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead"><strong>Answers &quot;is this drug safe, and where does it stand with regulators?&quot; in one call</strong>: the FDA boxed warning and indications, the most reported FAERS adverse reactions (counts), US recalls and shortages, and EU authorisation, EPAR link and EU shortages, for one drug name, with a source link for every section. Built for <strong>AI agents</strong> and people in pharma, health tech, pharmacy, compliance and investing. A full dossier (the default) costs $0.02 (5 drug-queries); one section costs $0.004.</p>
+<p class="lead"><strong>Drug safety API for one drug name</strong>: the most reported <strong>FDA adverse events</strong> (FAERS side effects, as report counts), the boxed warning and indications from the FDA label, <strong>US drug recalls and shortages</strong>, and the drug&#x27;s <strong>EU authorisation</strong>, EPAR link and EU shortages from EMA, in one sourced JSON row. Built for <strong>AI agents</strong> and people in pharma, health tech, pharmacy, compliance and investing. A full dossier (the default) costs $0.02; one section costs $0.004.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.02 per dossier or $0.004 per single-section query</div><div class="fact"><b>Domain</b>Macro, health &amp; places</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.02 per <code>dossier</code> (all five sections), or $0.004 per <code>drug-query</code> for one section. Invalid input, unknown drugs, empty answers and partial answers (a source failed) cost nothing.</p>
+<p><strong>Pricing (pay per event):</strong> $0.02 per <code>dossier</code> (all five sections), or $0.004 per <code>drug-query</code> for one section (less on Apify&#x27;s Bronze, Silver and Gold discount tiers). Invalid input, unknown drugs, empty answers and partial answers (a source failed) add no dossier or query charge.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/drug-safety">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -161,6 +161,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li>&ldquo;Does semaglutide have a boxed warning, what are its most reported adverse reactions, and is it authorised in the EU? Cite the sources.&rdquo;</li><li><a href="/q/ozempic-most-reported-side-effects-faers.html">What are the most reported side effects of Ozempic in the FDA&#x27;s FAERS database?</a></li><li><a href="/q/adderall-shortage-status.html">Is there an Adderall shortage in the US right now?</a></li><li><a href="/q/metformin-fda-recalls.html">Has metformin been recalled? List the FDA drug recalls.</a></li><li><a href="/q/semaglutide-safety-dossier.html">Give me a safety overview of semaglutide: label warnings, side effects, recalls, shortages and EU status.</a></li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{ &quot;drug&quot;: &quot;semaglutide&quot; }</code></pre></div>
@@ -402,18 +403,30 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <h2>Input fields</h2>
 <div class="table"><table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>drug</code></td><td>string (required)</td><td>One drug: generic name, active ingredient or brand, e.g. &quot;semaglutide&quot;, &quot;metformin&quot; or &quot;Ozempic&quot;. Case does not matter. Brand names are resolved to the active ingredient for FAERS, recalls, shortages and EMA. An unknown or misspelled name ends the run in seconds with close names to try (nothing charged). Required.</td></tr>
-<tr><td><code>mode</code></td><td>string</td><td>&quot;dossier&quot; (default) fills all five sections in one call and costs $0.02 (one <code>dossier</code> event; on the API 5 drug-queries of $0.004). The other values fill one section only and cost one <code>drug-query</code> event ($0.004): &quot;label&quot;, &quot;adverse_events_top&quot;, &quot;recalls&quot;, &quot;shortages&quot; or &quot;eu_status&quot;. Sections not asked for are null. Empty = dossier.</td></tr>
+<tr><td><code>mode</code></td><td>string</td><td>&quot;dossier&quot; (default) fills all five sections in one call and costs $0.02 (one <code>dossier</code> event; less on Apify&#x27;s Bronze, Silver and Gold tiers). The other values fill one section only and cost one <code>drug-query</code> event ($0.004): &quot;label&quot;, &quot;adverse_events_top&quot;, &quot;recalls&quot;, &quot;shortages&quot; or &quot;eu_status&quot;. Sections not asked for are null. Empty = dossier.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>Cap on each list in the row: top FAERS reactions, recalls (newest first), US shortage records, EU products and EU shortages, e.g. 10. Default 10, maximum 50. Totals are always reported in full. Does not change the price.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>Is this medical advice?</strong> No. It is public regulatory data for research and reference. Do not use it to decide on treatment; ask a doctor or pharmacist. FDA itself says: &quot;Do not rely on openFDA to make decisions regarding medical care.&quot; The official label and EMA texts prevail.</p>
-<p><strong>What do the FAERS numbers mean?</strong> They count voluntary reports to FDA&#x27;s Adverse Event Reporting System that list the drug, as suspect or concomitant drug. A high count does not mean a reaction is common or that the drug caused it: popular drugs get more reports, and reports can be duplicated or incomplete. <code>share_of_reports</code> is the share of those reports, not an incidence rate. Reports are matched on the generic name (openFDA&#x27;s harmonised field) or the reported product name, so combination products that contain the drug are included.</p>
-<p><strong>Which label is shown?</strong> The newest FDA label (by effective date) for the generic name (the plain name or its salt form, never a biosimilar&#x27;s suffixed name such as <code>adalimumab-ryvk</code>), prescription labels first, or the brand&#x27;s own label when you give a brand name. Repackagers file their own copies, so <code>manufacturer</code> can be a repackager; <code>labels_matching</code> says how many labels matched. The full label is at <code>label_url</code> (DailyMed).</p>
-<p><strong>Which recalls are included?</strong> FDA enforcement reports (2004 onwards) whose generic name or product description names the drug, newest first; this includes compounded products, which is where most recent semaglutide recalls are. <code>total</code> counts all of them.</p>
-<p><strong>What does EU status cover?</strong> Medicines authorised centrally through EMA (one EU-wide licence), including withdrawn and refused ones, and EMA&#x27;s shortage catalogue. Medicines authorised only nationally by EU member states are not in EMA&#x27;s files, so an older generic can show <code>products_total: 0</code> while it is on sale in the EU.</p>
-<p><strong>How fresh is it?</strong> Live on every run. openFDA updates FAERS and recalls weekly and the shortage list daily (<code>data_last_updated</code>); EMA rebuilds its data files daily (<code>data_timestamp</code>).</p>
-<p><strong>What is left out?</strong> Individual FAERS case reports, medical device data (and FDA&#x27;s licensed GMDN device nomenclature), full label texts beyond the boxed warning and indications, contact phone numbers from the shortage list, and EMA documents themselves (follow <code>epar_url</code>).</p>
-<p><strong>Why did my run cost nothing?</strong> Unknown names, invalid input, sub-queries that find nothing (for example <code>recalls</code> for a drug that was never recalled) and partial answers (a source did not answer, see <code>failed_sections</code>) are not charged. The row is still saved so you can see the answer; run again later for a complete, charged one.</p>
+<h3>Is this medical advice?</h3>
+<p>No. It is public regulatory data for research and reference. Do not use it to decide on treatment; ask a doctor or pharmacist. FDA itself says: &quot;Do not rely on openFDA to make decisions regarding medical care.&quot; The official label and EMA texts prevail.</p>
+<h3>What do the FAERS adverse event numbers mean?</h3>
+<p>They count voluntary reports to FDA&#x27;s Adverse Event Reporting System that list the drug, as suspect or concomitant drug. A high count does not mean a side effect is common or that the drug caused it: popular drugs get more reports, and reports can be duplicated or incomplete. <code>share_of_reports</code> is the share of those reports, not an incidence rate. Reports are matched on the generic name (openFDA&#x27;s harmonised field) or the reported product name, so combination products that contain the drug are included.</p>
+<h3>Which FDA label is shown?</h3>
+<p>The newest FDA label (by effective date) for the generic name (the plain name or its salt form, never a biosimilar&#x27;s suffixed name such as <code>adalimumab-ryvk</code>), prescription labels first, or the brand&#x27;s own label when you give a brand name. Repackagers file their own copies, so <code>manufacturer</code> can be a repackager; <code>labels_matching</code> says how many labels matched. The full label is at <code>label_url</code> (DailyMed).</p>
+<h3>Which drug recalls are included?</h3>
+<p>FDA enforcement reports (2004 onwards) whose generic name or product description names the drug, newest first; this includes compounded products, which is where most recent semaglutide recalls are. <code>total</code> counts all of them.</p>
+<h3>What does EU status cover?</h3>
+<p>Medicines authorised centrally through EMA (one EU-wide licence), including withdrawn and refused ones, and EMA&#x27;s shortage catalogue. Medicines authorised only nationally by EU member states are not in EMA&#x27;s files, so an older generic can show <code>products_total: 0</code> while it is on sale in the EU.</p>
+<h3>How fresh is the data?</h3>
+<p>Live on every run. openFDA updates FAERS and recalls weekly and the shortage list daily (<code>data_last_updated</code>); EMA rebuilds its data files daily (<code>data_timestamp</code>).</p>
+<h3>What is left out?</h3>
+<p>Individual FAERS case reports, medical device data (and FDA&#x27;s licensed GMDN device nomenclature), full label texts beyond the boxed warning and indications, contact phone numbers from the shortage list, and EMA documents themselves (follow <code>epar_url</code>).</p>
+<h3>Can I call it from my own code or an AI agent?</h3>
+<p>Yes. Use the Apify API (see How to use), the Apify client libraries, or the Apify MCP server. One run returns one row in the default dataset, and the status message is a one-line summary of it.</p>
+<h3>Why did my run cost nothing?</h3>
+<p>Unknown names, invalid input, sub-queries that find nothing and partial answers (a source did not answer, see <code>failed_sections</code>) are not charged. Empty and partial answers are still saved as a row so you can see them; run again later for a complete, charged one.</p>
+<h3>Why did my run fail or stop?</h3>
+<p>If no source answers for the sections you asked for, the run fails with &quot;Sources unavailable&quot; and nothing is charged; try again in a few minutes. If the run&#x27;s maximum cost is below the price of one answer ($0.02 for a dossier, $0.004 for one section), the status message says the charge limit does not cover it; raise the limit and run again.</p>
 <p>US data from <a href="https://open.fda.gov">openFDA</a> (U.S. Food and Drug Administration). Under the <a href="https://open.fda.gov/terms/">openFDA terms</a> the drug data are public domain under CC0: &quot;You can copy, modify, distribute, and perform the work, even for commercial purposes, all without asking permission.&quot; Not endorsed by FDA. openFDA&#x27;s device data carry GMDN nomenclature that needs a licence from the GMDN Agency; this Actor reads only the drug endpoints, never device data.</p>
 <p>EU data from the European Medicines Agency&#x27;s public JSON data files (<a href="https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json">medicines</a>, <a href="https://www.ema.europa.eu/en/documents/report/shortages-output-json-report_en.json">shortages</a>). EMA&#x27;s <a href="https://www.ema.europa.eu/en/about-us/legal-notice">legal notice</a> allows reproduction &quot;for non-commercial and commercial purposes, provided that EMA is always acknowledged as the source of the material&quot;, and &quot;Such acknowledgement must be included in each copy of the material.&quot; Every row therefore carries an <code>attribution</code> that names EMA as the source with the URL and the month and year of access; keep it with any copy. EMA does not endorse Bosco Labs. Bosco Labs selects fields, shortens long texts (cut texts end with <code>[truncated]</code>) and returns FAERS as counts only.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/drug-safety">Run it on Apify Store &rarr;</a></div>

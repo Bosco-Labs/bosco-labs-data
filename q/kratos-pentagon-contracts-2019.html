@@ -33,7 +33,7 @@
  },
  "about": {
   "@type": "SoftwareApplication",
-  "name": "Pentagon / DoD Contract Awards API: winners, amounts, tickers",
+  "name": "Pentagon & DoD Defense Contract Awards: daily, with tickers",
   "url": "https://boscolabs.dev/dod-contract-awards.html"
  },
  "publisher": {
@@ -115,11 +115,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Bosco Labs</a>
 <nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/more.html">More data</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
 <main class="wrap" id="main">
-<p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/q/index.html">Questions</a> &rsaquo; <a href="/dod-contract-awards.html">Pentagon / DoD Contract Awards API</a></p>
+<p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/q/index.html">Questions</a> &rsaquo; <a href="/dod-contract-awards.html">Pentagon &amp; DoD Defense Contract Awards</a></p>
 <article class="prose">
 <h1 class="sub">Which Kratos contracts did the Pentagon award in 2019, and how large were they?</h1>
 <p class="lead">Department of Defense contract awards of $7.5 million or more to Kratos Defense (KTOS) in 2019, from USAspending.gov, with amount and service branch.</p>
-<div class="facts"><div class="fact"><b>Answered by</b><a href="/dod-contract-awards.html">Pentagon / DoD Contract Awards API: winners, amounts, tickers</a></div><div class="fact"><b>Price</b>$0.005 per award row</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
+<div class="facts"><div class="fact"><b>Answered by</b><a href="/dod-contract-awards.html">Pentagon &amp; DoD Defense Contract Awards: daily, with tickers</a></div><div class="fact"><b>Price</b>$0.005 per award row</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
 <p>tickers matches award recipients to the listed company (here Kratos Defense, KTOS) and its subsidiaries. For 2019 the rows come from USAspending.gov history, filtered to the Department of Defense and awards of at least $7.5 million (the defaults of agencies and minAmountUsd). Each row has award_id, action_date, amount_usd, awarding_sub_agency (Army, Navy, Air Force ...), naics_code, description and the matched ticker.</p>
 <h2>Tool input</h2>
 <pre><code>{
@@ -148,58 +148,56 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
   -d &#x27;{&quot;tickers&quot;: [&quot;KTOS&quot;], &quot;dateFrom&quot;: &quot;2019-01-01&quot;, &quot;dateTo&quot;: &quot;2019-12-31&quot;}&#x27;</code></pre>
 
 <h2>Example output</h2>
-<p class="muted">Snapshot taken 2026-11-10, source links in each row. First 1 of 2 rows (snapshot runs stop at 5 rows); long values shortened.</p>
+<p class="muted">Snapshot taken 2026-12-15, source links in each row. First 1 of 4 rows (snapshot runs stop at 5 rows); long values shortened.</p>
 <pre><code>[
   {
     &quot;schema_version&quot;: &quot;2&quot;,
-    &quot;award_id&quot;: &quot;N0001919C1024&quot;,
-    &quot;contract_number&quot;: &quot;N0001919C1024&quot;,
-    &quot;award_kind&quot;: &quot;new_contract&quot;,
+    &quot;award_id&quot;: &quot;FA880813C0002&quot;,
+    &quot;contract_number&quot;: &quot;FA880813C0002&quot;,
+    &quot;award_kind&quot;: &quot;option_exercise&quot;,
     &quot;pricing_type&quot;: null,
     &quot;amount_basis&quot;: &quot;obligated&quot;,
-    &quot;obligated_at_award_usd&quot;: 25413946,
+    &quot;obligated_at_award_usd&quot;: 15752543,
     &quot;shared_award&quot;: false,
     &quot;awardees_count&quot;: 1,
     &quot;co_awardees&quot;: [],
-    &quot;award_group_id&quot;: &quot;7e8b8400fdeff2fc&quot;,
-    &quot;classification_evidence&quot;: &quot;award type DEFINITIVE CONTRACT&quot;,
+    &quot;award_group_id&quot;: &quot;e4a22c553dd4140c&quot;,
+    &quot;classification_evidence&quot;: &quot;modification P00126 action type G (exercise an option)&quot;,
     &quot;completion_date&quot;: null,
     &quot;parent_award_id&quot;: null,
-    &quot;award_key&quot;: &quot;CONT_AWD_N0001919C1024_9700_-NONE-_-NONE-&quot;,
-    &quot;action_date&quot;: &quot;2019-05-28&quot;,
-    &quot;amount_usd&quot;: 25413946,
+    &quot;award_key&quot;: &quot;CONT_AWD_FA880813C0002_9700_-NONE-_-NONE-&quot;,
+    &quot;action_date&quot;: &quot;2019-12-17&quot;,
+    &quot;amount_usd&quot;: 15752543,
     &quot;action_count&quot;: 1,
     &quot;modification_numbers&quot;: [
-      &quot;0&quot;
+      &quot;P00126&quot;
     ],
-    &quot;new_award&quot;: true,
+    &quot;new_award&quot;: false,
     &quot;award_type&quot;: &quot;DEFINITIVE CONTRACT&quot;,
     &quot;awarding_agency&quot;: &quot;Department of Defense&quot;,
-    &quot;awarding_sub_agency&quot;: &quot;Department of the Navy&quot;,
-    &quot;recipient_name&quot;: &quot;KRATOS UNMANNED AERIAL SYSTEMS, INC&quot;,
-    &quot;recipient_uei&quot;: &quot;GURMFDFLENX4&quot;,
-    &quot;parent_name&quot;: &quot;KRATOS DEFENSE &amp; SECURITY SOLUTIONS, INC.&quot;,
-    &quot;parent_uei&quot;: &quot;H6BWMHGJ5AF5&quot;,
-    &quot;recipient_city&quot;: &quot;SACRAMENTO&quot;,
+    &quot;awarding_sub_agency&quot;: &quot;Department of the Air Force&quot;,
+    &quot;recipient_name&quot;: &quot;KRATOS TECHNOLOGY &amp; TRAINING SOLUTIONS, INC.&quot;,
+    &quot;recipient_uei&quot;: &quot;FLLRPTP8S7N4&quot;,
+    &quot;parent_name&quot;: &quot;KRATOS TECHNOLOGY &amp; TRAINING SOLUTIONS, INC.&quot;,
+    &quot;parent_uei&quot;: &quot;FLLRPTP8S7N4&quot;,
+    &quot;recipient_city&quot;: &quot;SAN DIEGO&quot;,
     &quot;recipient_state&quot;: &quot;CA&quot;,
     &quot;recipient_country&quot;: &quot;UNITED STATES&quot;,
     &quot;performance_state&quot;: &quot;CA&quot;,
     &quot;performance_country&quot;: &quot;UNITED STATES&quot;,
-    &quot;naics_code&quot;: &quot;336414&quot;,
-    &quot;naics_description&quot;: &quot;GUIDED MISSILE AND SPACE VEHICLE MANUFACTURING&quot;,
-    &quot;psc_code&quot;: &quot;1550&quot;,
-    &quot;psc_description&quot;: &quot;UNMANNED AIRCRAFT&quot;,
-    &quot;description&quot;: &quot;LOW RATE INITIAL PRODUCTION LOT 3 OF THE SUBSONIC AERIAL TARGET, BQM-177A.&quot;,
+    &quot;naics_code&quot;: &quot;334220&quot;,
+    &quot;naics_description&quot;: &quot;RADIO AND TELEVISION BROADCASTING AND WIRELESS COMMUNICATIONS EQUIPMENT MANUFACTURING&quot;,
+    &quot;psc_code&quot;: &quot;4960&quot;,
+    &quot;psc_description&quot;: &quot;SPACE VEHICLE MAINTENANCE, REPAIR, AND CHECKOUT SPECIALIZED EQUIPMENT&quot;,
+    &quot;description&quot;: &quot;COMMAND AND CONTROL SYSTEM CONSOLIDATED PRODUCTION AND SUSTAINMENT&quot;,
     &quot;ticker&quot;: &quot;KTOS&quot;,
-    &quot;matched_on&quot;: &quot;parent&quot;,
+    &quot;matched_on&quot;: &quot;recipient&quot;,
     &quot;sec_cik&quot;: 1069258,
     &quot;sec_company_name&quot;: &quot;KRATOS DEFENSE &amp; SECURITY SOLUTIONS, INC.&quot;,
     &quot;exchange&quot;: &quot;Nasdaq&quot;,
-    &quot;shares_outstanding&quot;: 105913292,
-    &quot;shares_as_of&quot;: &quot;2019-05-03&quot;,
-    &quot;usaspending_url&quot;: &quot;https://www.usaspending.gov/award/CONT_AWD_N0001919C1024_9700_-NONE-_-NONE-&quot;,
-    &quot;source_url&quot;: &quot;https://api.usaspending.gov/api/v2/awards/CONT_AWD_N0001919C1024_9700_-NONE-_-NONE-/&quot;,
-    &quot;...&quot;: &quot;5 more fields&quot;
+    &quot;shares_outstanding&quot;: 106269609,
+    &quot;shares_as_of&quot;: &quot;2019-11-01&quot;,
+    &quot;...&quot;: &quot;7 more fields&quot;
   }
 ]</code></pre>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/dod-contract-awards">Run it on Apify Store &rarr;</a><a class="btn ghost" href="/dod-contract-awards.html">All fields and limits</a></div>

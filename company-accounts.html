@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Company Accounts API: Companies House, Denmark, Norway</title>
-<meta name="description" content="Annual accounts of UK, Danish (by CVR) and Norwegian companies, private ones too: revenue, profit, equity, cash, employees and LEI from official filings.">
+<title>Company Accounts API: Companies House, Danish CVR, Norway</title>
+<meta name="description" content="Company financials API and lookup for UK (Companies House), Danish (CVR) and Norwegian firms: revenue, profit, equity, cash and LEI from official accounts.">
 <link rel="canonical" href="https://boscolabs.dev/company-accounts.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
 <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Bosco Labs blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
-<meta property="og:title" content="Company Accounts API: Companies House, Denmark, Norway">
-<meta property="og:description" content="Annual accounts of UK, Danish (by CVR) and Norwegian companies, private ones too: revenue, profit, equity, cash, employees and LEI from official filings.">
+<meta property="og:title" content="Company Accounts API: Companies House, Danish CVR, Norway">
+<meta property="og:description" content="Company financials API and lookup for UK (Companies House), Danish (CVR) and Norwegian firms: revenue, profit, equity, cash and LEI from official accounts.">
 <meta property="og:url" content="https://boscolabs.dev/company-accounts.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/company-accounts.png">
 <meta name="twitter:card" content="summary">
@@ -25,7 +25,7 @@
   {
    "@type": "SoftwareApplication",
    "name": "Company Financials API: UK, Denmark (CVR), Norway accounts",
-   "description": "Revenue, profit, equity, cash and employees per year from official annual reports, private companies too: Denmark by CVR number (all years), UK by Companies House number (all digital years), Norway by org number (3 years). LEI and a source per figure. $0.04 per company-year.",
+   "description": "Revenue, profit, equity, cash and employees per year from official annual reports of Danish, UK and Norwegian companies, private ones too. By CVR number (all years), Companies House number (all digital years) or org number (3 years). LEI and source per figure. $0.04 per company-year.",
    "url": "https://boscolabs.dev/company-accounts.html",
    "image": "https://boscolabs.dev/icons/company-accounts.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/company-accounts"
   },
   {
@@ -147,9 +147,9 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <article>
 <div class="head"><img src="/icons/company-accounts.svg" alt="" width="84" height="84"><div><h1>Company Financials API: UK, Denmark (CVR), Norway accounts</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead">Get <strong>normalized financials of UK, Danish and Norwegian companies, including private ones</strong>, straight from the official accounts they file with <strong>Companies House</strong> (UK), <strong>Erhvervsstyrelsen</strong> (Denmark) and the <strong>Brønnøysund Register of Company Accounts</strong> (Norway): revenue, gross profit, operating profit, net income, equity, net assets, current assets, cash, creditors and employees. Every number comes with <strong>the exact fact or field it was taken from</strong>, so you can audit any value. Each row also gets the company&#x27;s <strong>LEI</strong> from GLEIF when it has one. Look up companies by company number, CVR or organisation number, or get the newest filings. For credit checks, KYB, M&amp;A and lead research, and for AI agents.</p>
+<p class="lead">Get <strong>company financials of UK, Danish and Norwegian companies, including private ones</strong>, straight from the official annual accounts they file with <strong>Companies House</strong> (UK), <strong>Erhvervsstyrelsen</strong> (Denmark) and the <strong>Brønnøysund Register of Company Accounts</strong> (Norway): revenue, gross profit, operating profit, net income, equity, net assets, current assets, cash, creditors and employees. Every number comes with <strong>the exact fact or field it was taken from</strong>, so you can audit any value. Each row also gets the company&#x27;s <strong>LEI</strong> from GLEIF when it has one. Look up companies by UK company number, <strong>Danish CVR number</strong> or Norwegian organisation number, or get the newest filings. For credit checks, KYB, M&amp;A and lead research, and for AI agents.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.04 per company-year</div><div class="fact"><b>Domain</b>Companies</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402, Local MCP server</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.04 per company-year ($40 per 1,000 rows). Rows where the filing tags no figures at all (e.g. some dormant companies) are skipped and not charged. The Actor stops at your max charge limit.</p>
+<p><strong>Pricing (pay per event):</strong> $0.04 per company-year ($40 per 1,000 rows), less on Apify&#x27;s Bronze, Silver and Gold discount tiers. Rows where the filing tags no figures at all (e.g. some dormant companies) are skipped and not charged. The Actor stops at your max charge limit.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/company-accounts">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -162,6 +162,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li><a href="/q/novo-nordisk-danish-annual-report-figures.html">&ldquo;What were Novo Nordisk&#x27;s revenue and equity in its latest Danish annual report?&rdquo;</a></li><li><a href="/q/equinor-norwegian-accounts-3-years.html">&ldquo;Get the last three years of Equinor ASA&#x27;s own accounts from the Norwegian register.&rdquo;</a></li><li>&ldquo;What is the LEI and the latest net assets of UK company 03117531?&rdquo;</li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{ &quot;countries&quot;: [&quot;GB&quot;, &quot;DK&quot;, &quot;NO&quot;], &quot;companyNumbers&quot;: [&quot;03117531&quot;], &quot;cvrNumbers&quot;: [&quot;24256790&quot;], &quot;orgNumbers&quot;: [&quot;923609016&quot;], &quot;maxResults&quot;: 10 }</code></pre></div>
@@ -270,14 +271,28 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>maxResults</code></td><td>integer</td><td>Maximum company-years per country, newest filings first, e.g. 1 for a company&#x27;s latest accounts. Default 5. One row per company per fiscal year.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>Are the numbers in thousands?</strong> No. All values are in full currency units: the Actor applies each fact&#x27;s scale and sign as tagged.</p>
-<p><strong>Why is <code>revenue</code> empty?</strong> The company didn&#x27;t publish it (common for small UK and Danish companies, see above), or tagged it with a non-standard concept. <code>metrics_found</code> tells you how complete a row is.</p>
-<p><strong>Can I get older UK accounts?</strong> Yes, by company number: every year with digital (iXBRL) accounts. Older paper or PDF-only filings have no data to read and are skipped.</p>
-<p><strong>Why is <code>lei</code> null?</strong> The company has no LEI (most small companies don&#x27;t), or GLEIF has it under a different registration number. <code>lei_status</code> shows whether an LEI found is still <code>ISSUED</code> or e.g. <code>LAPSED</code> (not renewed).</p>
-<p><strong>Are Norwegian figures consolidated?</strong> No: rows hold the company&#x27;s own accounts. Equinor&#x27;s row, for example, is the parent company, not the group.</p>
-<p><strong>Is Belgium supported?</strong> Only when the Actor owner has configured access to the National Bank of Belgium&#x27;s web services; otherwise BE is skipped, the run&#x27;s status message says &quot;Belgium (enterpriseNumbers) is not available on this run&quot;, and it costs nothing.</p>
-<p><strong>Personal data?</strong> Rows contain company-level figures and the company name only. Names of directors, board members, auditors or meeting chairs, addresses and free-text notes are never output. Norwegian sole proprietorships are skipped.</p>
-<p><strong>Legal basis?</strong> The accounts are public register filings. See LEGAL.md in the source for the terms checked.</p>
+<h3>Where does the data come from, and is it legal to use?</h3>
+<p>The accounts are public register filings: Companies House (UK), Erhvervsstyrelsen (Denmark) and the Brønnøysund Register (Norway, under the NLOD licence), with LEIs from GLEIF. The Actor reads their official files and APIs; you need no login or key for them. See LEGAL.md in the source for the terms checked.</p>
+<h3>How fresh are the figures?</h3>
+<p>Each run reads the registers when you start it; <code>retrieved_at</code> says when. A company&#x27;s accounts appear once it has filed them: UK numbers return every digitally filed year, the newest-filings mode covers the last ~60 days of Companies House files, and Norway&#x27;s newest-filings mode lists accounts registered in the last 2 days.</p>
+<h3>Are the numbers in thousands?</h3>
+<p>No. All values are in full currency units: the Actor applies each fact&#x27;s scale and sign as tagged.</p>
+<h3>Why is <code>revenue</code> empty?</h3>
+<p>The company didn&#x27;t publish it (common for small UK and Danish companies, see above), or tagged it with a non-standard concept. <code>metrics_found</code> tells you how complete a row is.</p>
+<h3>Can I get older UK accounts?</h3>
+<p>Yes, by company number: every year with digital (iXBRL) accounts. Older paper or PDF-only filings have no data to read and are skipped.</p>
+<h3>Why is <code>lei</code> null?</h3>
+<p>The company has no LEI (most small companies don&#x27;t), or GLEIF has it under a different registration number. <code>lei_status</code> shows whether an LEI found is still <code>ISSUED</code> or e.g. <code>LAPSED</code> (not renewed).</p>
+<h3>Are Norwegian figures consolidated?</h3>
+<p>No: rows hold the company&#x27;s own accounts. Equinor&#x27;s row, for example, is the parent company, not the group.</p>
+<h3>Is Belgium supported?</h3>
+<p>Only when the Actor owner has configured access to the National Bank of Belgium&#x27;s web services; otherwise BE is skipped, the run&#x27;s status message says &quot;Belgium (enterpriseNumbers) is not available on this run&quot;, and it costs nothing.</p>
+<h3>Can I call it from my own app or an integration?</h3>
+<p>Yes. Use the Apify API (see &quot;How to get company financials&quot; above), the Apify client for Python or JavaScript, a schedule with a webhook, or the MCP server for AI agents. Every run returns the same row format.</p>
+<h3>The run found no accounts. What now?</h3>
+<p>The status message says why. &quot;No accounts with figures found&quot; means the numbers had no digitally tagged accounts: check the format (UK company number e.g. <code>03117531</code>, CVR e.g. <code>24256790</code>, org number e.g. <code>923609016</code>). If a register did not answer, the run fails with its name and nothing is charged: try again later. For EU listed companies the <a href="/esef-annual-reports.html">ESEF Actor</a> may have the figures.</p>
+<h3>Personal data?</h3>
+<p>Rows contain company-level figures and the company name only. Names of directors, board members, auditors or meeting chairs, addresses and free-text notes are never output. Norwegian sole proprietorships are skipped.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/company-accounts">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>

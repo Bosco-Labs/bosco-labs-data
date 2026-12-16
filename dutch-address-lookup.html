@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dutch Address Validation API: BAG postcode lookup</title>
-<meta name="description" content="Validate and geocode Dutch addresses against the official BAG register: postcode, BAG ids, WGS84 and RD coordinates, construction year, use and floor area.">
+<title>Dutch Address Validation &amp; Geocoding API: BAG postcode</title>
+<meta name="description" content="Dutch address validation API: geocode Netherlands addresses with the BAG. Postcode lookup, BAG ids, WGS84/RD coordinates, construction year, floor area.">
 <link rel="canonical" href="https://boscolabs.dev/dutch-address-lookup.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
 <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Bosco Labs blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
-<meta property="og:title" content="Dutch Address Validation API: BAG postcode lookup">
-<meta property="og:description" content="Validate and geocode Dutch addresses against the official BAG register: postcode, BAG ids, WGS84 and RD coordinates, construction year, use and floor area.">
+<meta property="og:title" content="Dutch Address Validation &amp; Geocoding API: BAG postcode">
+<meta property="og:description" content="Dutch address validation API: geocode Netherlands addresses with the BAG. Postcode lookup, BAG ids, WGS84/RD coordinates, construction year, floor area.">
 <meta property="og:url" content="https://boscolabs.dev/dutch-address-lookup.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/dutch-address-lookup.png">
 <meta name="twitter:card" content="summary">
@@ -24,8 +24,8 @@
  "@graph": [
   {
    "@type": "SoftwareApplication",
-   "name": "Dutch Address Lookup API: BAG postcode, geocode & building data",
-   "description": "Validates and geocodes Dutch addresses against the official BAG register (via PDOK): postcode, BAG ids, WGS84 + RD coordinates, construction year, use, floor area and building status. Free text, postcode + house number (or range) or BAG ids; up to 100 per run. Unmatched inputs are free.",
+   "name": "Dutch Address Lookup API: BAG postcode validation & geocoding",
+   "description": "Netherlands address validation and geocoding against the official BAG register (via PDOK): postcode, BAG ids, WGS84 + RD coordinates, construction year, use, floor area and building status. Input: free text, postcode + house number (or range) or BAG id; up to 100 per run. Unmatched inputs are free.",
    "url": "https://boscolabs.dev/dutch-address-lookup.html",
    "image": "https://boscolabs.dev/icons/dutch-address-lookup.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/dutch-address-lookup"
   },
   {
@@ -63,7 +63,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Dutch Address Lookup API: BAG postcode, geocode & building data",
+     "name": "Dutch Address Lookup API: BAG postcode validation & geocoding",
      "item": "https://boscolabs.dev/dutch-address-lookup.html"
     }
    ]
@@ -145,11 +145,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#macro-health-places">Macro, health &amp; places</a></p>
 <article>
-<div class="head"><img src="/icons/dutch-address-lookup.svg" alt="" width="84" height="84"><div><h1>Dutch Address Lookup API: BAG postcode, geocode &amp; building data</h1><span class="badge live">On Apify Store</span></div></div>
+<div class="head"><img src="/icons/dutch-address-lookup.svg" alt="" width="84" height="84"><div><h1>Dutch Address Lookup API: BAG postcode validation &amp; geocoding</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead"><strong>Checks and geocodes Dutch addresses against the BAG</strong>, the official Dutch register of addresses and buildings (Kadaster, served by PDOK). Each address comes back normalised with its postcode, BAG ids, WGS84 and RD coordinates, and building details: construction year, use, floor area, status and number of units. Built for <strong>AI agents</strong> doing real estate, logistics, KYC/KYB, insurance or local-business tasks, and for people cleaning address lists.</p>
+<p class="lead"><strong>Dutch address validation and geocoding</strong> against the BAG, the official register of addresses and buildings in the Netherlands (Kadaster, served by PDOK). Look up a free-text address, a <strong>postcode + house number</strong> or a BAG id and get the normalised address with its postcode, BAG ids, <strong>WGS84 and RD coordinates</strong> and building details: construction year, use, floor area, status and number of units. Built for <strong>AI agents</strong> doing real estate, logistics, KYC/KYB, insurance or local-business tasks, and for people cleaning address lists.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.002 per resolved address</div><div class="fact"><b>Domain</b>Macro, health &amp; places</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.002 per resolved address. Inputs that don&#x27;t resolve to one address (ambiguous, not found, invalid) are returned too, free of charge.</p>
+<p><strong>Pricing (pay per event):</strong> $0.002 per resolved address (from $0.0014 on higher Apify discount tiers). Inputs that don&#x27;t resolve to one address (ambiguous, not found, invalid) are returned too, free of charge.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/dutch-address-lookup">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -161,6 +161,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li>&ldquo;Is &#x27;Damrak 1 Amsterdam&#x27; a valid address? Give me its postcode, building year, use and floor area, with the source.&rdquo;</li><li><a href="/q/damrak-1-amsterdam-address-check.html">Is &#x27;Damrak 1 Amsterdam&#x27; a valid address? Give me its postcode, building year, use and floor area.</a></li><li><a href="/q/dutch-postcode-house-number-lookup.html">Which address and building are at postcode 3011AD, house number 40?</a></li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{ &quot;addresses&quot;: [&quot;Damrak 1 Amsterdam&quot;, &quot;Coolsingel 40, 3011AD Rotterdam&quot;, &quot;1012LG 1&quot;, &quot;Damrak 18-1 Amsterdam&quot;] }</code></pre></div>
@@ -263,16 +264,24 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>include</code></td><td>array</td><td>Which sections to fill: any of &quot;address&quot; (street, postcode, city, municipality, province), &quot;building&quot; (construction year, use purposes, floor area, status, units in the building), &quot;coordinates&quot; (WGS84 + RD New), e.g. [&quot;address&quot;, &quot;coordinates&quot;]. BAG ids are always returned. Default (or empty) = all three. Without &quot;building&quot; the run is faster; the price is the same.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>Where does the data come from?</strong> From the BAG (Basisregistratie Adressen en Gebouwen), kept by the municipalities and published by Kadaster. Addresses come from the PDOK Locatieserver and buildings from the PDOK BAG OGC API. Both are updated daily. Each row&#x27;s <code>source_url</code> points to the PDOK record it was read from.</p>
-<p><strong>What is not included?</strong> This lookup does not include:</p>
+<h3>Where does the Dutch address data come from?</h3>
+<p>From the BAG (Basisregistratie Adressen en Gebouwen), kept by the municipalities and published by Kadaster. Addresses come from the PDOK Locatieserver and buildings from the PDOK BAG OGC API. Both are updated daily, and every run reads them live. Each row&#x27;s <code>source_url</code> points to the PDOK record it was read from.</p>
+<h3>Is BAG data free to use? (licence and attribution)</h3>
+<p>BAG data: Kadaster, Public Domain Mark 1.0, served by PDOK. No key, account or login is used. No endorsement by Kadaster or PDOK is implied. See <code>LEGAL.md</code>.</p>
+<h3>What is not included?</h3>
+<p>This lookup does not include:</p>
 <ul><li>WOZ (tax) values, energy labels, prices or rents.</li><li>Owners, residents or any other personal data.</li><li>Cadastral parcels, building footprints/polygons, neighbourhood statistics.</li><li>Addresses outside the Netherlands.</li></ul>
 <p><code>floor_area_m2</code> is the BAG gebruiksoppervlakte of one unit. It is not the plot size and not the full building.</p>
-<p><strong>Why is a valid-looking address <code>ambiguous</code>?</strong> Usually the number has several units (5A, 5B, 18-1, 18-H) and no letter or addition was given, or the same street and number exist in several places and no city or postcode was given. Add it, or use a candidate&#x27;s <code>nummeraanduiding_id</code> in <code>bagIds</code>.</p>
-<p><strong>Why is <code>construction_year</code> odd sometimes?</strong> Construction years are as registered by the municipality. Very old buildings often carry an estimated year (e.g. 1600, 1850).</p>
-<p><strong>Are demolished buildings or withdrawn addresses returned?</strong> Address search covers current BAG addresses. A pand id of a demolished building still returns its record, with <code>building_status</code> &quot;Pand gesloopt&quot;.</p>
-<p><strong>Limits?</strong></p>
+<h3>Why is a valid-looking address <code>ambiguous</code>?</h3>
+<p>Usually the number has several units (5A, 5B, 18-1, 18-H) and no letter or addition was given, or the same street and number exist in several places and no city or postcode was given. Add it, or use a candidate&#x27;s <code>nummeraanduiding_id</code> in <code>bagIds</code>.</p>
+<h3>Why is an address <code>not_found</code>?</h3>
+<p>Street names are compared as written, so a typo (&quot;Damrk 1 Amsterdam&quot;) is not corrected, and an address outside the Netherlands is never found. The row lists the nearest BAG addresses in <code>candidates</code> when there are any; retry with one of them or its id in <code>bagIds</code>.</p>
+<h3>Why is <code>construction_year</code> odd sometimes?</h3>
+<p>Construction years are as registered by the municipality. Very old buildings often carry an estimated year (e.g. 1600, 1850).</p>
+<h3>Are demolished buildings or withdrawn addresses returned?</h3>
+<p>Address search covers current BAG addresses. A pand id of a demolished building still returns its record, with <code>building_status</code> &quot;Pand gesloopt&quot;.</p>
+<h3>What are the limits?</h3>
 <ul><li>100 addresses + BAG ids per run, and up to 100 addresses per postcode query. A larger postcode result says so in <code>warnings</code>; narrow the house number range.</li><li>PDOK is a free best-effort service. If it does not answer, rows are marked <code>source_error</code> and not charged. An address whose building details (asked for in <code>include</code>) the BAG OGC API did not send is returned free, with a warning.</li></ul>
-<p><strong>Licence and attribution.</strong> BAG data: Kadaster, Public Domain Mark 1.0, served by PDOK. No endorsement by Kadaster or PDOK is implied. See <code>LEGAL.md</code>.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/dutch-address-lookup">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EUR-Lex API: EU law article text and in-force status</title>
-<meta name="description" content="The text of an EU law article as in force today or on a date, in-force status and amending acts. Ask by name (GDPR, AI Act), CELEX or ELI. From EUR-Lex.">
+<title>EUR-Lex API: EU legislation, article text, in-force status</title>
+<meta name="description" content="EUR-Lex API for EU legislation: a GDPR or AI Act article&#x27;s text as in force today or on a date, in-force status and amending acts. By name, CELEX or ELI.">
 <link rel="canonical" href="https://boscolabs.dev/eu-law-lookup.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
 <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Bosco Labs blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
-<meta property="og:title" content="EUR-Lex API: EU law article text and in-force status">
-<meta property="og:description" content="The text of an EU law article as in force today or on a date, in-force status and amending acts. Ask by name (GDPR, AI Act), CELEX or ELI. From EUR-Lex.">
+<meta property="og:title" content="EUR-Lex API: EU legislation, article text, in-force status">
+<meta property="og:description" content="EUR-Lex API for EU legislation: a GDPR or AI Act article&#x27;s text as in force today or on a date, in-force status and amending acts. By name, CELEX or ELI.">
 <meta property="og:url" content="https://boscolabs.dev/eu-law-lookup.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/eu-law-lookup.png">
 <meta name="twitter:card" content="summary">
@@ -24,8 +24,8 @@
  "@graph": [
   {
    "@type": "SoftwareApplication",
-   "name": "EUR-Lex Scraper API: EU law article text, in force, amendments",
-   "description": "EU legal documents from EUR-Lex: the text of an article (e.g. GDPR Article 17) as in force today or on a date, whether the act is in force, what amended it, plus new Official Journal acts. Ask by name (GDPR, AI Act), citation, CELEX or ELI; 24 languages. Official Cellar data, a source link per row.",
+   "name": "EUR-Lex Scraper API: EU legislation, article text, amendments",
+   "description": "EU legislation from EUR-Lex: the text of any article (e.g. GDPR Article 17) as in force today or on a date, whether the act is in force, what amended it, plus new Official Journal acts. Ask by name (GDPR, AI Act), citation, CELEX or ELI; 24 languages. Official Cellar data, a source link per row.",
    "url": "https://boscolabs.dev/eu-law-lookup.html",
    "image": "https://boscolabs.dev/icons/eu-law-lookup.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/eu-law-lookup"
   },
   {
@@ -63,7 +63,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "EUR-Lex Scraper API: EU law article text, in force, amendments",
+     "name": "EUR-Lex Scraper API: EU legislation, article text, amendments",
      "item": "https://boscolabs.dev/eu-law-lookup.html"
     }
    ]
@@ -145,11 +145,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#compliance-law">Compliance &amp; law</a></p>
 <article>
-<div class="head"><img src="/icons/eu-law-lookup.svg" alt="" width="84" height="84"><div><h1>EUR-Lex Scraper API: EU law article text, in force, amendments</h1><span class="badge live">On Apify Store</span></div></div>
+<div class="head"><img src="/icons/eu-law-lookup.svg" alt="" width="84" height="84"><div><h1>EUR-Lex Scraper API: EU legislation, article text, amendments</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead"><strong>One call answers &quot;what does Article 50 of the AI Act say today, is it in force, and what amended it?&quot;</strong>: the article as plain text from the current consolidated version (or the one in force on any date), the act&#x27;s in-force status and dates, and the acts that amend, correct or repeal it. A second mode lists new acts in the Official Journal L series. Built for <strong>AI agents</strong> doing legal and compliance work, and for people who want a sourced answer without SPARQL.</p>
+<p class="lead"><strong>EUR-Lex API for EU legislation: one call answers &quot;what does Article 50 of the AI Act say today, is it in force, and what amended it?&quot;</strong> You get the article as plain text from the current consolidated version (or the one in force on any date), the act&#x27;s in-force status and dates, and the acts that amend, correct or repeal it. A second mode lists new acts in the Official Journal L series. Built for <strong>AI agents</strong> doing legal and compliance work, and for people who want a sourced answer without SPARQL.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.005 per act or article returned</div><div class="fact"><b>Domain</b>Compliance &amp; law</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.005 per act or article returned (<code>act-lookup</code>). A citation that can&#x27;t be read, or an article that doesn&#x27;t exist, ends the run in seconds with the reason and costs nothing.</p>
+<p><strong>Pricing (pay per event):</strong> $0.005 per act or article returned (<code>act-lookup</code>; $0.0035 to $0.0045 on Apify&#x27;s Bronze, Silver and Gold discount tiers) plus Apify&#x27;s $0.00005 start event per run. A citation that can&#x27;t be read, or an article that doesn&#x27;t exist, ends the run in seconds with the reason and no lookup charge.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/eu-law-lookup">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -161,6 +161,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li><a href="/q/ai-act-article-50-requirements.html">&ldquo;What does Article 50 of the AI Act require today, and has it been amended? Quote the text and link the source.&rdquo;</a></li><li><a href="/q/gdpr-article-17-right-to-erasure.html">What exactly does GDPR Article 17 (right to erasure) say?</a></li><li><a href="/q/nis2-article-21-security-measures.html">What cybersecurity measures does NIS2 Article 21 require?</a></li><li><a href="/q/eu-russia-sanctions-official-journal.html">Which EU acts on Russia were published in the Official Journal in the last month?</a></li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{ &quot;query&quot;: &quot;AI Act&quot;, &quot;article&quot;: &quot;50&quot;, &quot;language&quot;: &quot;EN&quot;, &quot;asOf&quot;: &quot;2026-11-05&quot; }</code></pre></div>
@@ -302,14 +303,26 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>maxResults</code></td><td>integer</td><td>OJ mode only: the most acts to return, newest first, e.g. 50 (default). One charge per act returned.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>Where does the data come from?</strong> Only from the Publications Office of the EU, the publisher of EUR-Lex: its Cellar repository (SPARQL endpoint for metadata and relations, REST content negotiation for texts). Nothing else is added, and the text is not rewritten or summarised.</p>
-<p><strong>Is the consolidated text the law?</strong> No. Consolidated versions are, in EUR-Lex&#x27;s own words, &quot;a documentation tool&quot; with no legal effect; only the texts published in the Official Journal are authentic. Every row with a consolidated text carries EUR-Lex&#x27;s disclaimer in <code>text_notice</code> and links the authentic act in <code>eur_lex_url</code>. Ask with an <code>asOf</code> before the first consolidated version to get the OJ text itself.</p>
-<p><strong>Is this legal advice?</strong> No. It returns official texts and metadata as published; it does not interpret them. EUR-Lex itself states its information is not professional or legal advice.</p>
-<p><strong>Which acts work?</strong> Any act with a CELEX number in EUR-Lex: regulations, directives and decisions, corrigenda and consolidated versions. Article extraction works on all current texts; for some old acts (before about 2000) only an HTML text without article markup exists, and the last article may then include trailing headings. Annexes are not split out (use <code>include: [&quot;text&quot;]</code>).</p>
-<p><strong>How current is it?</strong> Live: every call reads Cellar directly. New OJ acts appear the day they are published; consolidated versions follow when the Publications Office produces them (days to weeks), so <code>latest_consolidated_version_date</code> can lag behind <code>amended_by</code>. <code>in_force</code> can be <code>null</code> for acts published in the last few days, before EUR-Lex has set it.</p>
-<p><strong>Why is a title null?</strong> Some corrigenda have no title in Cellar, and very new acts may not yet have one in every language.</p>
-<p><strong>Points like 6(1)(a)?</strong> The paragraph is returned whole; points are lines inside it.</p>
-<p><strong>Personal data?</strong> None is requested or returned beyond what the published legal acts contain. Signatory names in the metadata are not output.</p>
+<h3>Where does the EUR-Lex data come from?</h3>
+<p>Only from the Publications Office of the EU, the publisher of EUR-Lex: its Cellar repository (SPARQL endpoint for metadata and relations, REST content negotiation for texts). Nothing else is added, and the text is not rewritten or summarised. EUR-Lex web pages themselves are not fetched; rows link to them.</p>
+<h3>Can I reuse EUR-Lex texts?</h3>
+<p>Yes, under the EU&#x27;s reuse rules: legal documents in EUR-Lex may be reused for commercial or non-commercial purposes, consolidated texts are under CC BY 4.0 and metadata is public domain. See Source and terms for the licence and what this Actor changes.</p>
+<h3>Is the consolidated text the law?</h3>
+<p>No. Consolidated versions are, in EUR-Lex&#x27;s own words, &quot;a documentation tool&quot; with no legal effect; only the texts published in the Official Journal are authentic. Every row with a consolidated text carries EUR-Lex&#x27;s disclaimer in <code>text_notice</code> and links the authentic act in <code>eur_lex_url</code>. Ask with an <code>asOf</code> before the first consolidated version to get the OJ text itself.</p>
+<h3>Is this legal advice?</h3>
+<p>No. It returns official texts and metadata as published; it does not interpret them. EUR-Lex itself states its information is not professional or legal advice.</p>
+<h3>Which EU acts are covered?</h3>
+<p>Any act with a CELEX number in EUR-Lex: regulations, directives and decisions, corrigenda and consolidated versions. Article extraction works on all current texts; for some old acts (before about 2000) only an HTML text without article markup exists, and the last article may then include trailing headings. Annexes are not split out (use <code>include: [&quot;text&quot;]</code>).</p>
+<h3>How current is the data?</h3>
+<p>Live: every call reads Cellar directly. New OJ acts appear the day they are published; consolidated versions follow when the Publications Office produces them (days to weeks), so <code>latest_consolidated_version_date</code> can lag behind <code>amended_by</code>. <code>in_force</code> can be <code>null</code> for acts published in the last few days, before EUR-Lex has set it.</p>
+<h3>Why is a title null?</h3>
+<p>Some corrigenda have no title in Cellar, and very new acts may not yet have one in every language.</p>
+<h3>Can I get a point like 6(1)(a)?</h3>
+<p>The paragraph is returned whole; points are lines inside it.</p>
+<h3>Why did my run return no rows?</h3>
+<p>Read the run&#x27;s status message. Input that can&#x27;t be read (an unknown citation, a missing article, a bad date, both <code>query</code> and <code>ojSince</code> given) ends the run in seconds with the reason and examples, without a lookup charge. An Official Journal query with no matches says so and suggests a wider <code>ojSince</code> or fewer keywords. If EUR-Lex&#x27;s Cellar is down or answers unexpectedly, the run fails with a message naming it; try again a minute later.</p>
+<h3>Does it return personal data?</h3>
+<p>None is requested or returned beyond what the published legal acts contain. Signatory names in the metadata are not output.</p>
 <p>Content: © European Union, https://eur-lex.europa.eu (reuse under Commission Decision 2011/833/EU; consolidated texts and editorial content under CC BY 4.0; metadata CC0). Text is converted from XHTML to plain text and long texts are cut where <code>maxTextChars</code> says; nothing else is changed.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/eu-law-lookup">Run it on Apify Store &rarr;</a></div>
 </div>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EU VAT Number Validation (VIES) &amp; IBAN Validator API</title>
-<meta name="description" content="Check EU VAT numbers live in VIES (valid, registered name, address, name match) and validate IBANs (check digits, length, bank code). Pay per answer.">
+<title>VAT Number Checker (EU VIES) &amp; IBAN Validator API</title>
+<meta name="description" content="VAT number checker API: live EU VIES validation (valid, registered name, address, name match) plus IBAN validation (check digits, length, bank code).">
 <link rel="canonical" href="https://boscolabs.dev/vat-iban-check.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
 <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Bosco Labs blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
-<meta property="og:title" content="EU VAT Number Validation (VIES) &amp; IBAN Validator API">
-<meta property="og:description" content="Check EU VAT numbers live in VIES (valid, registered name, address, name match) and validate IBANs (check digits, length, bank code). Pay per answer.">
+<meta property="og:title" content="VAT Number Checker (EU VIES) &amp; IBAN Validator API">
+<meta property="og:description" content="VAT number checker API: live EU VIES validation (valid, registered name, address, name match) plus IBAN validation (check digits, length, bank code).">
 <meta property="og:url" content="https://boscolabs.dev/vat-iban-check.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/vat-iban-check.png">
 <meta name="twitter:card" content="summary">
@@ -25,7 +25,7 @@
   {
    "@type": "SoftwareApplication",
    "name": "EU VAT Number Validation (VIES) & IBAN Validator API",
-   "description": "EU VAT number validation live in the official VIES service (valid or not, registered name, address, name match) and an IBAN validator (ISO 13616 check digits, length, bank code, country match). Pass, fail or unverified per check, with the source; unverified and malformed input are free.",
+   "description": "EU VAT number checker with live validation in the official VIES service (valid or not, registered name, address, name match), plus an IBAN validator (ISO 13616 check digits, length, bank code, country match). Pass, fail or unverified per check, with source; malformed and unverified input are free.",
    "url": "https://boscolabs.dev/vat-iban-check.html",
    "image": "https://boscolabs.dev/icons/vat-iban-check.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-29",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/vat-iban-check"
   },
   {
@@ -147,9 +147,9 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <article>
 <div class="head"><img src="/icons/vat-iban-check.svg" alt="" width="84" height="84"><div><h1>EU VAT Number Validation (VIES) &amp; IBAN Validator API</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead"><strong>Answers &quot;is this EU VAT number registered, to whom, and is this IBAN real?&quot;</strong> One row per VAT number, checked live against the European Commission&#x27;s VIES service (valid, registered name and address, a name match against the company you expect), and one row per IBAN, checked against ISO 13616 (check digits, length and layout per country, bank code, country match). Built for <strong>AI agents</strong> doing supplier onboarding, invoice checks and KYB, and for finance teams who want one sourced answer per number.</p>
+<p class="lead"><strong>EU VAT number validation and IBAN validation in one call.</strong> This <strong>VAT number checker</strong> asks the European Commission&#x27;s <strong>VIES</strong> service live whether a VAT number is valid, and returns the registered name and address and a name match against the company you expect; the <strong>IBAN validator</strong> checks each IBAN against ISO 13616 (check digits, length and layout per country, bank code, country match). Built for <strong>AI agents</strong> doing supplier onboarding, invoice checks and KYB, and for finance teams who want one sourced answer per number.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.002 per check with a definite answer</div><div class="fact"><b>Domain</b>Companies</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.002 per check with a definite answer (<code>check</code>): a VAT number VIES answered valid or not valid, or a valid IBAN. Malformed numbers and anything VIES could not answer (&quot;unverified&quot;) cost nothing.</p>
+<p><strong>Pricing (pay per event):</strong> $0.002 per check with a definite answer (<code>check</code>; $0.0018, $0.0016 and $0.0014 on Apify&#x27;s Bronze, Silver and Gold discount tiers): a VAT number VIES answered valid or not valid, or a valid IBAN. Malformed numbers, invalid IBANs and anything VIES could not answer (&quot;unverified&quot;) cost nothing.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/vat-iban-check">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -161,6 +161,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li>&ldquo;Check that supplier VAT number IE6388047V belongs to Google Ireland and that IBAN NL91ABNA0417164300 is valid.&rdquo;</li><li><a href="/q/supplier-vat-number-and-iban-check.html">A new supplier sent VAT number IE6388047V and IBAN NL91ABNA0417164300 for Google Ireland. Are both real, and does the VAT number belong to them?</a></li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{
@@ -281,13 +282,26 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>requesterVatNumber</code></td><td>string</td><td>Your own EU VAT number, e.g. &quot;NL123456789B01&quot;. VIES then returns a consultation number (consultation_number) that proves to a tax authority that you checked a number at a given time. Empty = no consultation number.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>Where does the VAT answer come from?</strong> VIES, the European Commission&#x27;s VAT Information Exchange System, which asks the tax administration of the member state in real time. The Commission accepts no responsibility for the data, which comes from national databases. A VIES answer is not legal or tax advice and does not by itself give a right to a VAT exemption.</p>
-<p><strong>What does &quot;unverified&quot; mean?</strong> VIES or that member state&#x27;s database did not answer (maintenance, outage or a request limit). It is not &quot;invalid&quot; and costs nothing; check again later. The Actor never retries more than once and never sends numbers in parallel.</p>
-<p><strong>Why is a real VAT number &quot;fail&quot;?</strong> Some member states only list numbers registered for intra-EU trade in VIES. &quot;Not valid&quot; means not valid <em>in VIES</em>; the company can ask its tax administration to update VIES.</p>
-<p><strong>Does a valid IBAN mean the account exists?</strong> No. It means the number is well-formed for its country and the check digits are right, which catches typos and invented numbers. Whether the account is open and whose it is only the bank knows. <code>bank_code</code> is the bank identifier at the position the SWIFT IBAN Registry gives for that country.</p>
-<p><strong>Do you store the numbers or answers?</strong> No. VIES answers are returned to you only, not cached or reused, and numbers are not logged.</p>
-<p><strong>Which countries?</strong> VAT: the 27 EU member states and Northern Ireland (XI); not the UK (GB), Norway or Switzerland, which VIES does not cover. IBAN: all 89 countries in the SWIFT IBAN Registry.</p>
-<p><strong>Limits:</strong> 10 VAT numbers and 50 IBANs per run; about 1-3 seconds per VAT number.</p>
+<h3>Where does the VAT answer come from?</h3>
+<p>VIES, the European Commission&#x27;s VAT Information Exchange System, which asks the tax administration of the member state in real time. The Commission accepts no responsibility for the data, which comes from national databases. A VIES answer is not legal or tax advice and does not by itself give a right to a VAT exemption.</p>
+<h3>How does the Actor respect the VIES terms?</h3>
+<p>It sends one VAT number at a time with a pause between requests, never in parallel or in batches, and retries at most once. Each answer goes back only to you: VIES answers are not cached or reused, and every VAT number row names VIES as its source.</p>
+<h3>How fresh are the answers?</h3>
+<p>Every VAT number is sent to VIES when you run the Actor, so the answer is the member state&#x27;s current record; <code>request_date</code> is the time of the VIES answer. IBAN formats come from the SWIFT IBAN Registry built into the Actor.</p>
+<h3>What does &quot;unverified&quot; mean?</h3>
+<p>VIES or that member state&#x27;s database did not answer (maintenance, outage or a request limit). It is not &quot;invalid&quot; and costs nothing; check again later. The Actor never retries more than once and never sends numbers in parallel. If VIES answered none of the VAT numbers and nothing else in the run had a definite answer, the run ends as failed with that message; the rows are still in the dataset and nothing is charged.</p>
+<h3>Why is a real VAT number &quot;fail&quot;?</h3>
+<p>Some member states only list numbers registered for intra-EU trade in VIES. &quot;Not valid&quot; means not valid <em>in VIES</em>; the company can ask its tax administration to update VIES.</p>
+<h3>Does a valid IBAN mean the bank account exists?</h3>
+<p>No. It means the number is well-formed for its country and the check digits are right, which catches typos and invented numbers. Whether the account is open and whose it is only the bank knows. <code>bank_code</code> is the bank identifier at the position the SWIFT IBAN Registry gives for that country.</p>
+<h3>Do you store the numbers or answers?</h3>
+<p>No. VIES answers are returned to you only, not cached or reused, and numbers are not logged.</p>
+<h3>Which countries are covered?</h3>
+<p>VAT: the 27 EU member states and Northern Ireland (XI); not the UK (GB), Norway or Switzerland, which VIES does not cover. IBAN: all 89 countries in the SWIFT IBAN Registry.</p>
+<h3>Can I use it from my own code or a workflow tool?</h3>
+<p>Yes: through the Apify API (see the <code>curl</code> call above), Apify&#x27;s integrations and webhooks, the MCP server for AI agents, or the Bosco Labs API.</p>
+<h3>What are the limits?</h3>
+<p>10 VAT numbers and 50 IBANs per run; about 1-3 seconds per VAT number. VAT numbers are sent to VIES within a 25-second window per run; when VIES is slow, numbers not sent in time come back <code>unverified</code> (free) and can be checked again. Split longer lists over several runs.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/vat-iban-check">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>

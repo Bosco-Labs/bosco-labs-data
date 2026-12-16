@@ -33,7 +33,7 @@
  },
  "about": {
   "@type": "SoftwareApplication",
-  "name": "Company Jobs Scraper API: Greenhouse, Lever, Ashby job postings",
+  "name": "Company Jobs Scraper API: Greenhouse, Lever, Ashby job listings",
   "url": "https://boscolabs.dev/company-hiring-signals.html"
  },
  "publisher": {
@@ -119,7 +119,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <article class="prose">
 <h1 class="sub">Which sales roles has Cloudflare posted in the last 30 days?</h1>
 <p class="lead">Sales roles Cloudflare posted on its Greenhouse job board in the last 30 days, with title, location, workplace type, date and a link to each.</p>
-<div class="facts"><div class="fact"><b>Answered by</b><a href="/company-hiring-signals.html">Company Jobs Scraper API: Greenhouse, Lever, Ashby job postings</a></div><div class="fact"><b>Price</b>$0.005 per company found plus $0.001 per job row</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
+<div class="facts"><div class="fact"><b>Answered by</b><a href="/company-hiring-signals.html">Company Jobs Scraper API: Greenhouse, Lever, Ashby job listings</a></div><div class="fact"><b>Price</b>$0.005 per company found plus $0.001 per job row</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
 <p>Cloudflare&#x27;s Greenhouse job board lists its open roles; filtering on the Sales department and postedSince 30d returns the summary (open roles, matching roles, posted in the last 30 days) plus one row per sales job with title, location, workplace type, posted_at and a link to the posting.</p>
 <h2>Tool input</h2>
 <pre><code>{
@@ -151,7 +151,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
   -d &#x27;{&quot;companies&quot;: [&quot;cloudflare.com&quot;], &quot;departments&quot;: [&quot;sales&quot;], &quot;postedSince&quot;: &quot;30d&quot;, &quot;maxJobsPerCompany&quot;: 20}&#x27;</code></pre>
 
 <h2>Example output</h2>
-<p class="muted">Snapshot taken 2026-11-06, source links in each row. First 1 of 5 rows (snapshot runs stop at 5 rows); long values shortened.</p>
+<p class="muted">Snapshot taken 2026-12-15, source links in each row. First 1 of 5 rows (snapshot runs stop at 5 rows); long values shortened.</p>
 <pre><code>[
   {
     &quot;schema_version&quot;: &quot;1&quot;,
@@ -162,51 +162,58 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
     &quot;board_token&quot;: &quot;cloudflare&quot;,
     &quot;board_url&quot;: &quot;https://job-boards.greenhouse.io/cloudflare&quot;,
     &quot;source_url&quot;: &quot;https://boards-api.greenhouse.io/v1/boards/cloudflare/departments&quot;,
-    &quot;total_open_roles&quot;: 462,
-    &quot;matching_roles&quot;: 76,
+    &quot;provided_by&quot;: &quot;Bosco Labs (boscolabs.dev)&quot;,
+    &quot;total_open_roles&quot;: 556,
+    &quot;matching_roles&quot;: 126,
     &quot;filters&quot;: {
       &quot;departments&quot;: [
         &quot;sales&quot;
       ],
-      &quot;posted_since&quot;: &quot;2026-10-07T00:00:00Z&quot;
+      &quot;posted_since&quot;: &quot;2026-11-15T00:00:00Z&quot;
     },
     &quot;by_department&quot;: [
       {
         &quot;name&quot;: &quot;Sales&quot;,
-        &quot;count&quot;: 76
+        &quot;count&quot;: 126
       }
     ],
     &quot;by_location&quot;: [
       {
         &quot;name&quot;: &quot;Hybrid&quot;,
-        &quot;count&quot;: 59
+        &quot;count&quot;: 85
       },
       {
         &quot;name&quot;: &quot;Distributed&quot;,
-        &quot;count&quot;: 15
+        &quot;count&quot;: 35
       },
       {
-        &quot;name&quot;: &quot;Distributed; Hybrid&quot;,
-        &quot;count&quot;: 2
+        &quot;name&quot;: &quot;In-Office&quot;,
+        &quot;count&quot;: 3
+      },
+      &quot;... 3 more&quot;
+    ],
+    &quot;by_country&quot;: [
+      {
+        &quot;name&quot;: &quot;Mexico&quot;,
+        &quot;count&quot;: 1
       }
     ],
-    &quot;by_country&quot;: [],
-    &quot;remote_share&quot;: 0.0,
-    &quot;posted_last_30_days&quot;: 73,
-    &quot;newest_posted_at&quot;: &quot;2026-11-06T20:30:57Z&quot;,
-    &quot;oldest_posted_at&quot;: &quot;2026-10-07T03:49:52Z&quot;,
+    &quot;remote_share&quot;: 0.016,
+    &quot;posted_last_30_days&quot;: 126,
+    &quot;newest_posted_at&quot;: &quot;2026-12-14T20:33:12Z&quot;,
+    &quot;oldest_posted_at&quot;: &quot;2026-11-17T11:18:52Z&quot;,
     &quot;top_titles&quot;: [
       {
-        &quot;title&quot;: &quot;Senior Account Executive, Startups (Southeast)&quot;,
+        &quot;title&quot;: &quot;Enterprise Account Executive&quot;,
+        &quot;count&quot;: 7
+      },
+      {
+        &quot;title&quot;: &quot;Strategic Account Director, Developer Platform&quot;,
         &quot;count&quot;: 2
       },
       {
-        &quot;title&quot;: &quot;Business Development Representative - Korea&quot;,
-        &quot;count&quot;: 1
-      },
-      {
-        &quot;title&quot;: &quot;Business Development Representative&quot;,
-        &quot;count&quot;: 1
+        &quot;title&quot;: &quot;Events Manager, Developer Platform&quot;,
+        &quot;count&quot;: 2
       },
       &quot;... 7 more&quot;
     ],
@@ -215,7 +222,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
     &quot;other_boards&quot;: [],
     &quot;not_found_reason&quot;: null,
     &quot;warnings&quot;: [],
-    &quot;retrieved_at&quot;: &quot;2026-11-06T22:51:59Z&quot;
+    &quot;retrieved_at&quot;: &quot;2026-12-15T02:56:35Z&quot;
   }
 ]</code></pre>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/company-hiring-signals">Run it on Apify Store &rarr;</a><a class="btn ghost" href="/company-hiring-signals.html">All fields and limits</a></div>

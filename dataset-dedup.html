@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deduplicate Apify Datasets: remove duplicate items</title>
-<meta name="description" content="Remove duplicate items from one or more Apify datasets by any fields or the whole item, keep first or last. Streams millions of items, constant memory.">
+<title>Merge &amp; Deduplicate Apify Datasets: Remove Duplicates</title>
+<meta name="description" content="Merge Apify datasets and remove duplicate items by any field (url, email, SKU) or the whole item. Keep first or last occurrence; duplicates are free.">
 <link rel="canonical" href="https://boscolabs.dev/dataset-dedup.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
 <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Bosco Labs blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
-<meta property="og:title" content="Deduplicate Apify Datasets: remove duplicate items">
-<meta property="og:description" content="Remove duplicate items from one or more Apify datasets by any fields or the whole item, keep first or last. Streams millions of items, constant memory.">
+<meta property="og:title" content="Merge &amp; Deduplicate Apify Datasets: Remove Duplicates">
+<meta property="og:description" content="Merge Apify datasets and remove duplicate items by any field (url, email, SKU) or the whole item. Keep first or last occurrence; duplicates are free.">
 <meta property="og:url" content="https://boscolabs.dev/dataset-dedup.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/dataset-dedup.png">
 <meta name="twitter:card" content="summary">
@@ -24,8 +24,8 @@
  "@graph": [
   {
    "@type": "SoftwareApplication",
-   "name": "Deduplicate & Merge Apify Datasets: remove duplicate items",
-   "description": "Deduplicate and merge one or more Apify datasets (or a pasted JSON array): removes duplicate items by any fields (dot paths allowed) or by the whole item, keeping the first or last occurrence. Streams millions of items with constant memory. Use to clean repeated scraper runs before export.",
+   "name": "Merge & Deduplicate Datasets: remove duplicate items",
+   "description": "Dataset deduplication for Apify: merges one or more datasets (or a pasted JSON array) and removes duplicate items (rows) by any fields, dot paths allowed, or by the whole item, keeping the first or last occurrence. Streams millions of items with low memory. For repeated scraper runs.",
    "url": "https://boscolabs.dev/dataset-dedup.html",
    "image": "https://boscolabs.dev/icons/dataset-dedup.png",
    "applicationCategory": "DeveloperApplication",
@@ -33,7 +33,7 @@
    "offers": {
     "@type": "Offer",
     "priceCurrency": "USD",
-    "description": "$0.00015 per unique item written (duplicates are free)",
+    "description": "$0.00015 per unique item written (duplicates are free) plus $0.00005 per run",
     "price": "0.00015",
     "url": "https://apify.com/bosco_labs/dataset-dedup"
    },
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/dataset-dedup"
   },
   {
@@ -63,7 +63,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Deduplicate & Merge Apify Datasets: remove duplicate items",
+     "name": "Merge & Deduplicate Datasets: remove duplicate items",
      "item": "https://boscolabs.dev/dataset-dedup.html"
     }
    ]
@@ -145,19 +145,20 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#data-tools">Data tools</a></p>
 <article>
-<div class="head"><img src="/icons/dataset-dedup.svg" alt="" width="84" height="84"><div><h1>Deduplicate &amp; Merge Apify Datasets: remove duplicate items</h1><span class="badge live">On Apify Store</span></div></div>
+<div class="head"><img src="/icons/dataset-dedup.svg" alt="" width="84" height="84"><div><h1>Merge &amp; Deduplicate Datasets: remove duplicate items</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead"><strong>Deduplicate and merge one or more Apify datasets into one</strong>, removing duplicate items by any fields you choose (for example <code>url</code>, <code>email</code> or <code>address.city</code>), or by the whole item. Built for people who run the same scraper many times, or several scrapers, and need one clean list. It streams the data, so millions of items run with constant memory.</p>
-<div class="facts"><div class="fact"><b>Price</b>$0.00015 per unique item written (duplicates are free)</div><div class="fact"><b>Domain</b>Data tools</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.00015 per unique item written ($0.15 per 1,000). Duplicates are free, reading is free, there is no start fee, and the run stops at your max charge limit.</p>
+<p class="lead"><strong>Merge and deduplicate Apify datasets</strong>: this Actor combines one or more datasets (or a pasted JSON array) into one clean list and <strong>removes duplicate items</strong> (rows) by any fields you choose, for example <code>url</code>, <code>email</code> or <code>address.city</code>, or by the whole item. Built for people who run the same scraper many times, or several scrapers, and need one list without repeats. It streams the data, so millions of items run with little memory.</p>
+<div class="facts"><div class="fact"><b>Price</b>$0.00015 per unique item written (duplicates are free) plus $0.00005 per run</div><div class="fact"><b>Domain</b>Data tools</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store</a></div></div>
+<p><strong>Pricing (pay per event):</strong> $0.00015 per unique item written ($0.15 per 1,000), plus an Actor start charge of $0.00005 per run. Duplicates and reading are free, and the run stops at your max charge limit.</p>
 <div class="actions"><a class="btn" href="https://apify.com/bosco_labs/dataset-dedup">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
 <div class="table"><table><thead><tr><th>Channel</th><th>How</th><th>Pay</th></tr></thead><tbody>
-<tr><td>Apify Store</td><td><a href="https://apify.com/bosco_labs/dataset-dedup">apify.com/bosco_labs/dataset-dedup</a>: run it in the Apify Console, by the Apify API or from Apify's MCP server (<code>https://mcp.apify.com?tools=bosco_labs/dataset-dedup</code>)</td><td>$0.00015 per unique item written (duplicates are free), billed to your Apify account</td></tr>
+<tr><td>Apify Store</td><td><a href="https://apify.com/bosco_labs/dataset-dedup">apify.com/bosco_labs/dataset-dedup</a>: run it in the Apify Console, by the Apify API or from Apify's MCP server (<code>https://mcp.apify.com?tools=bosco_labs/dataset-dedup</code>)</td><td>$0.00015 per unique item written (duplicates are free) plus $0.00005 per run, billed to your Apify account</td></tr>
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li>&ldquo;Merge the results of my last three Google Maps runs and remove duplicate places by placeId.&rdquo;</li><li>&ldquo;Deduplicate this list of leads by email and keep only name, email and website.&rdquo;</li><li>&ldquo;Keep only the latest price per SKU from these two product datasets.&rdquo;</li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{
@@ -179,7 +180,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p>For &ldquo;Merge the results of my last three Google Maps runs and remove duplicate places by placeId.&rdquo; the agent passes:</p>
 <pre><code>{&quot;datasetIds&quot;: [&quot;&lt;dataset ID 1&gt;&quot;, &quot;&lt;dataset ID 2&gt;&quot;, &quot;&lt;dataset ID 3&gt;&quot;], &quot;fields&quot;: [&quot;placeId&quot;]}</code></pre>
 <p>the unique items, unchanged and in input order, in the run&#x27;s default dataset. The Actor adds no fields of its own (no <code>schema_version</code> or source link), since the items are your data; the run log ends with <code>read</code>, <code>duplicates</code> and <code>written</code> counts.</p>
-<p>Or call the Apify API: <code>POST https://api.apify.com/v2/acts/bosco_labs~dataset-dedup/run-sync-get-dataset-items</code> with the input as JSON body. <strong>Cost:</strong> $0.00015 per unique item written (duplicates are free).</p>
+<p>Or call the Apify API: <code>POST https://api.apify.com/v2/acts/bosco_labs~dataset-dedup/run-sync-get-dataset-items</code> with the input as JSON body. <strong>Cost:</strong> $0.00015 per unique item written (duplicates are free) plus $0.00005 per run.</p>
 <p>An empty result (<code>[]</code>) comes with the reason in the run&rsquo;s <code>statusMessage</code>: a refused input (e.g. an unknown name or a bad date) ends the run SUCCEEDED with no result rows (at most one free item naming the problem) and nothing charged, a source that is down ends it FAILED. The sync endpoint returns only the items of a run that succeeded (a FAILED run makes it answer with an HTTP error naming the run ID, not <code>[]</code>); to read the reason, start the run with <code>POST https://api.apify.com/v2/acts/bosco_labs~dataset-dedup/runs?waitForFinish=60</code>, read <code>status</code> and <code>statusMessage</code> from <code>GET https://api.apify.com/v2/actor-runs/&lt;runId&gt;</code>, then the rows from its <code>defaultDatasetId</code> (<a href="https://docs.apify.com/academy/api/run-actor-and-retrieve-data-via-api">Apify docs</a>).</p>
 
 <h2>Input fields</h2>
@@ -191,12 +192,24 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>outputFields</code></td><td>array</td><td>Top-level fields to keep in the output, e.g. [&quot;url&quot;, &quot;title&quot;]. Empty = keep every field.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>How big can the datasets be?</strong> For every distinct key the Actor keeps a 16-byte hash in memory, never the items. 10 million distinct keys need roughly 1-2 GB, so most runs fit in the default memory.</p>
-<p><strong>Is <code>keep: last</code> slower?</strong> It reads the input datasets twice (once to find the last occurrence of each key, once to write), still without holding the items in memory.</p>
-<p><strong>What about items that don&#x27;t have the dedupe field?</strong> They are always kept, never merged with each other, and counted as <code>kept_without_key</code> in the log. A field that is <code>null</code> counts as missing.</p>
-<p><strong>Are <code>1</code> and <code>&quot;1&quot;</code> the same?</strong> No. Values are compared exactly as stored (type included). Whole-item comparison ignores the order of keys.</p>
-<p><strong>Which datasets can it read?</strong> Only the ones you pick in the input. The Actor runs with limited permissions, so it can&#x27;t see any other storage in your account.</p>
-<p><strong>What if the run is restarted by the platform?</strong> It starts over, skips the items it already wrote, and doesn&#x27;t charge them again.</p>
+<h3>Where does the data come from?</h3>
+<p>From you: the Actor reads only the Apify datasets you pick and the items you paste, and writes the unique ones to its own dataset. It fetches nothing from the web. The Actor runs with limited permissions, so it can&#x27;t see any other storage in your account.</p>
+<h3>How fresh is the result?</h3>
+<p>Each run reads the datasets as they are at that moment. With <code>keep: last</code> the data is read twice; items added to a dataset after the first pass are ignored, so both passes see the same items.</p>
+<h3>How big can the datasets be?</h3>
+<p>For every distinct key the Actor keeps a 16-byte hash in memory, never the items. 10 million distinct keys need roughly 1-2 GB, so most runs fit in the default memory.</p>
+<h3>Is <code>keep: last</code> slower?</h3>
+<p>It reads the input datasets twice (once to find the last occurrence of each key, once to write), still without holding the items in memory.</p>
+<h3>What about items that don&#x27;t have the dedupe field?</h3>
+<p>They are always kept, never merged with each other, and counted as <code>kept_without_key</code> in the log. A field that is <code>null</code> counts as missing.</p>
+<h3>Are <code>1</code> and <code>&quot;1&quot;</code> the same?</h3>
+<p>No. Values are compared exactly as stored (type included). Whole-item comparison ignores the order of keys.</p>
+<h3>Can I run it from code or another tool?</h3>
+<p>Yes. Start it through the Apify API or the Python and JavaScript clients, call it from an MCP client (see above), or put a saved task on a schedule. The result is a normal Apify dataset, so any tool that reads Apify datasets can use it.</p>
+<h3>Why does my run end without output?</h3>
+<p>The status message says why. &quot;Dataset ... not found or not accessible&quot; means a dataset ID is wrong or not readable; &quot;Give dataset IDs or items&quot; means the input had neither; an &quot;Invalid input&quot; message names the field with the wrong type. None of these charge any items. If the <strong>Overview</strong> tab looks empty, your items may have no <code>url</code> or <code>name</code> field: open <strong>All fields</strong>.</p>
+<h3>What if the run is restarted by the platform?</h3>
+<p>It starts over, skips the items it already wrote, and doesn&#x27;t charge them again.</p>
 <div class="actions"><a class="btn" href="https://apify.com/bosco_labs/dataset-dedup">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>

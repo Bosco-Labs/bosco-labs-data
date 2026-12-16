@@ -33,7 +33,7 @@
  },
  "about": {
   "@type": "SoftwareApplication",
-  "name": "US Stock Screener API: SEC financial data, revenue, net margin",
+  "name": "US Stock Screener API: SEC EDGAR financial data, net margin",
   "url": "https://boscolabs.dev/sec-company-screen.html"
  },
  "publisher": {
@@ -119,7 +119,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <article class="prose">
 <h1 class="sub">Which US companies had revenue over $10B and a net margin above 20% in fiscal 2025?</h1>
 <p class="lead">A screen of SEC XBRL data for fiscal 2025: listed US companies with revenue above $10 billion and a net margin above 20%, with links to the facts.</p>
-<div class="facts"><div class="fact"><b>Answered by</b><a href="/sec-company-screen.html">US Stock Screener API: SEC financial data, revenue, net margin</a></div><div class="fact"><b>Price</b>$0.002 per company returned</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
+<div class="facts"><div class="fact"><b>Answered by</b><a href="/sec-company-screen.html">US Stock Screener API: SEC EDGAR financial data, net margin</a></div><div class="fact"><b>Price</b>$0.002 per company returned</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
 <p>The screen runs over the SEC&#x27;s XBRL frames: one value per company for calendar period CY2025 (the annual period that best matches calendar 2025). Each filter is {metric, min, max} with money in full USD and ratios as fractions, so 0.2 is 20%. tickersOnly drops filers without a listed ticker. Each row is one company with the screened metrics and links to the facts it came from.</p>
 <h2>Tool input</h2>
 <pre><code>{
@@ -157,7 +157,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
   -d &#x27;{&quot;period&quot;: &quot;CY2025&quot;, &quot;filters&quot;: [{&quot;metric&quot;: &quot;revenue&quot;, &quot;min&quot;: 10000000000}, {&quot;metric&quot;: &quot;net_margin&quot;, &quot;min&quot;: 0.2}], &quot;sortBy&quot;: &quot;net_margin&quot;, &quot;maxResults&quot;: 50, &quot;tickersOnly&quot;: true}&#x27;</code></pre>
 
 <h2>Example output</h2>
-<p class="muted">Snapshot taken 2026-11-10, source links in each row. First 1 of 5 rows (snapshot runs stop at 5 rows); long values shortened.</p>
+<p class="muted">Snapshot taken 2026-12-15, source links in each row. First 1 of 5 rows (snapshot runs stop at 5 rows); long values shortened.</p>
 <pre><code>[
   {
     &quot;schema_version&quot;: &quot;1&quot;,
@@ -171,6 +171,8 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
     &quot;net_margin&quot;: 0.556,
     &quot;revenue&quot;: 215938000000,
     &quot;net_income&quot;: 120067000000,
+    &quot;source_url&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.htm&quot;,
+    &quot;provided_by&quot;: &quot;Bosco Labs (boscolabs.dev)&quot;,
     &quot;sources&quot;: {
       &quot;net_income&quot;: {
         &quot;tag&quot;: &quot;us-gaap:NetIncomeLoss&quot;,
@@ -187,8 +189,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
       }
     },
     &quot;warnings&quot;: [],
-    &quot;retrieved_at&quot;: &quot;2026-11-10T15:15:34+00:00&quot;,
-    &quot;provided_by&quot;: &quot;Bosco Labs (boscolabs.dev)&quot;
+    &quot;retrieved_at&quot;: &quot;2026-12-15T02:46:49+00:00&quot;
   }
 ]</code></pre>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/sec-company-screen">Run it on Apify Store &rarr;</a><a class="btn ghost" href="/sec-company-screen.html">All fields and limits</a></div>

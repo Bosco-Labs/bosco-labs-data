@@ -33,7 +33,7 @@
  },
  "about": {
   "@type": "SoftwareApplication",
-  "name": "Pentagon / DoD Contract Awards API: winners, amounts, tickers",
+  "name": "Pentagon & DoD Defense Contract Awards: daily, with tickers",
   "url": "https://boscolabs.dev/dod-contract-awards.html"
  },
  "publisher": {
@@ -115,11 +115,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Bosco Labs</a>
 <nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/more.html">More data</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
 <main class="wrap" id="main">
-<p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/q/index.html">Questions</a> &rsaquo; <a href="/dod-contract-awards.html">Pentagon / DoD Contract Awards API</a></p>
+<p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/q/index.html">Questions</a> &rsaquo; <a href="/dod-contract-awards.html">Pentagon &amp; DoD Defense Contract Awards</a></p>
 <article class="prose">
 <h1 class="sub">Which Lockheed Martin contracts over $100 million did the DoD sign in 2025?</h1>
 <p class="lead">Department of Defense awards and modifications over $100 million to Lockheed Martin (LMT) in 2025, from USAspending.gov, newest first.</p>
-<div class="facts"><div class="fact"><b>Answered by</b><a href="/dod-contract-awards.html">Pentagon / DoD Contract Awards API: winners, amounts, tickers</a></div><div class="fact"><b>Price</b>$0.005 per award row</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
+<div class="facts"><div class="fact"><b>Answered by</b><a href="/dod-contract-awards.html">Pentagon &amp; DoD Defense Contract Awards: daily, with tickers</a></div><div class="fact"><b>Price</b>$0.005 per award row</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
 <p>USAspending.gov contract data matched to ticker LMT gives every DoD award or modification to Lockheed Martin over $100 million in 2025: contract number, award kind, service branch, action_date, amount_usd, whether it is a new award, and a link to USAspending. The newest awards come first.</p>
 <h2>Tool input</h2>
 <pre><code>{
@@ -151,7 +151,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
   -d &#x27;{&quot;tickers&quot;: [&quot;LMT&quot;], &quot;dateFrom&quot;: &quot;2025-01-01&quot;, &quot;dateTo&quot;: &quot;2025-12-31&quot;, &quot;minAmountUsd&quot;: 100000000, &quot;source&quot;: &quot;history&quot;, &quot;maxResults&quot;: 50}&#x27;</code></pre>
 
 <h2>Example output</h2>
-<p class="muted">Snapshot taken 2026-11-10, source links in each row. First 1 of 5 rows (snapshot runs stop at 5 rows); long values shortened.</p>
+<p class="muted">Snapshot taken 2026-12-15, source links in each row. First 1 of 5 rows (snapshot runs stop at 5 rows); long values shortened.</p>
 <pre><code>[
   {
     &quot;schema_version&quot;: &quot;2&quot;,

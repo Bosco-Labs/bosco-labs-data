@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weather Forecast API: hourly and daily, any city or lat/lon</title>
-<meta name="description" content="Hourly and 10-day weather forecasts for any city or coordinates: temperature, rain, wind, gusts, clouds, humidity, from MET Norway, sourced.">
+<title>Hourly Weather Forecast API by City or Coordinates</title>
+<meta name="description" content="Hourly and daily weather forecast API by city or lat/lon, up to 10 days ahead: temperature, rain, wind, clouds, humidity, pressure. Source: MET Norway.">
 <link rel="canonical" href="https://boscolabs.dev/weather-forecast.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
 <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Bosco Labs blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
-<meta property="og:title" content="Weather Forecast API: hourly and daily, any city or lat/lon">
-<meta property="og:description" content="Hourly and 10-day weather forecasts for any city or coordinates: temperature, rain, wind, gusts, clouds, humidity, from MET Norway, sourced.">
+<meta property="og:title" content="Hourly Weather Forecast API by City or Coordinates">
+<meta property="og:description" content="Hourly and daily weather forecast API by city or lat/lon, up to 10 days ahead: temperature, rain, wind, clouds, humidity, pressure. Source: MET Norway.">
 <meta property="og:url" content="https://boscolabs.dev/weather-forecast.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/weather-forecast.png">
 <meta name="twitter:card" content="summary">
@@ -24,8 +24,8 @@
  "@graph": [
   {
    "@type": "SoftwareApplication",
-   "name": "Weather Forecast API: hourly + daily by city or lat/lon",
-   "description": "Weather forecast for up to 50 places or coordinates, up to 10 days: hourly temperature, rain, wind, gusts, clouds and humidity plus a daily summary in local time. Source MET Norway (CC BY 4.0), cached per its terms. Unknown places are free.",
+   "name": "Hourly Weather Forecast API: by city or lat/lon + daily",
+   "description": "Hourly weather forecast for up to 50 cities, towns or lat/lon coordinates, up to 10 days ahead: temperature, rain, wind, clouds, humidity and pressure, plus a daily summary in local time. Source MET Norway (CC BY 4.0), cached per its terms. Unknown places and MET Norway outages are free.",
    "url": "https://boscolabs.dev/weather-forecast.html",
    "image": "https://boscolabs.dev/icons/weather-forecast.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/weather-forecast"
   },
   {
@@ -63,7 +63,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Weather Forecast API: hourly + daily by city or lat/lon",
+     "name": "Hourly Weather Forecast API: by city or lat/lon + daily",
      "item": "https://boscolabs.dev/weather-forecast.html"
     }
    ]
@@ -145,11 +145,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#macro-health-places">Macro, health &amp; places</a></p>
 <article>
-<div class="head"><img src="/icons/weather-forecast.svg" alt="" width="84" height="84"><div><h1>Weather Forecast API: hourly + daily by city or lat/lon</h1><span class="badge live">On Apify Store</span></div></div>
+<div class="head"><img src="/icons/weather-forecast.svg" alt="" width="84" height="84"><div><h1>Hourly Weather Forecast API: by city or lat/lon + daily</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead"><strong>Weather forecasts for place names or coordinates, up to 10 days ahead</strong>: hourly temperature, precipitation, wind speed, direction and gusts, cloud cover, humidity and pressure, plus a daily summary in local time. The data come from MET Norway, the Norwegian national weather service (the forecasts behind yr.no), which covers the whole world. Built for <strong>AI agents</strong> planning travel, logistics, events, farming or energy work, and for people who need a clean forecast table.</p>
+<p class="lead"><strong>Hourly weather forecast API for place names or coordinates, up to 10 days ahead</strong>: temperature, precipitation, wind speed, direction and gusts, cloud cover, humidity and pressure, plus a <strong>daily summary</strong> in local time. The data come from <strong>MET Norway</strong>, the Norwegian national weather service (the forecasts behind yr.no), which covers the whole world. Built for <strong>AI agents</strong> planning travel, logistics, events, farming or energy work, and for people who need a clean forecast table.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.0015 per location forecast</div><div class="fact"><b>Domain</b>Macro, health &amp; places</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.0015 per location forecast. Unknown places and invalid coordinates are returned too, free of charge.</p>
+<p><strong>Pricing (pay per event):</strong> $0.0015 per location forecast ($1.50 per 1,000; $0.00105 to $0.00135 on Apify&#x27;s Bronze, Silver and Gold discount tiers), plus Apify&#x27;s $0.00005 start event per run. Unknown places, invalid coordinates and locations MET Norway does not answer for are returned too, free of charge.</p>
 <div class="actions"><a class="btn" href="https://apify.com/bosco_labs/weather-forecast">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -158,6 +158,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li>&ldquo;Will it rain in Amsterdam tomorrow afternoon?&rdquo;</li><li>&ldquo;Wind speed forecast for these 5 wind farm coordinates, next 48 hours.&rdquo;</li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{ &quot;locations&quot;: [&quot;Rotterdam&quot;, &quot;Paris, FR&quot;, &quot;Portland, Oregon&quot;, &quot;52.3676,4.9041&quot;], &quot;hours&quot;: 48 }</code></pre></div>
@@ -236,18 +237,25 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>summary</code></td><td>boolean</td><td>true (default) = a daily summary for every day in <code>hours</code> plus only the next 12 hourly steps (about 7 KB per location). false = the daily summary plus every forecast step in <code>hours</code> (about 18 KB per location for 48 hours, 33 KB for 240). The price is the same.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>Where does the data come from?</strong></p>
+<h3>Where does the weather data come from?</h3>
 <ul><li><strong>Forecast:</strong> MET Norway&#x27;s Locationforecast 2.0 (api.met.no). Outside the Nordic region it is based on the ECMWF global model. In the Nordic region MET uses its own high-resolution model, post-processed with local observations.</li><li><strong>Place names:</strong> GeoNames.</li><li><strong>Sources per row:</strong> <code>source_url</code> is the exact MET request; <code>place_source_url</code> is the GeoNames record.</li></ul>
-<p><strong>How fresh is it?</strong> MET Norway updates Nordic forecasts every hour and the rest of the world every 6 hours. Their terms forbid asking for the same point again within 30 minutes (Nordic) or 3 hours (elsewhere), and before the response&#x27;s <code>Expires</code> time. So this Actor keeps each forecast in a key-value store named <code>weather-forecast-cache</code> in your Apify account, and serves it from there until it may be refreshed. <code>fetched_at</code> shows when it was fetched.</p>
-<p><strong>What is not included?</strong></p>
-<ul><li>Past weather or observations; only current forecasts.</li><li>Weather warnings and alerts.</li><li>Air quality, marine and aviation (above-ground) forecasts.</li><li>Wind at hub height. <code>wind_speed</code> is at 10 m above ground; for turbines, scale it up yourself.</li><li>Gusts and precipitation probability outside the Nordic region.</li><li>Forecasts beyond about 9.5 days. MET&#x27;s forecast ends there, even with <code>hours: 240</code>.</li></ul>
-<p><strong>Why is the daily precipitation off by a little at midnight?</strong> After the first ~2.5 days, steps are 6 hours long. A 6-hour period counts toward the local day it starts in, so in timezones that are not a multiple of 6 hours from UTC some rain can land on the neighbouring day.</p>
-<p><strong>My town isn&#x27;t found.</strong> The built-in list holds places with 15,000+ people and capitals. Give the coordinates instead (<code>&quot;lat,lon&quot;</code>). Unknown places are free.</p>
-<p><strong>Limits?</strong></p>
-<ul><li>50 locations per run.</li><li>MET Norway is a free public service without an SLA. If it does not answer, the row is marked <code>source_error</code> and not charged. If a recent cached forecast exists (under 12 hours old), it is served with a warning instead.</li></ul>
-<p><strong>Licence and attribution.</strong></p>
+<h3>Can I use and republish the forecasts?</h3>
 <ul><li>Forecast: &quot;Data from MET Norway&quot;, CC BY 4.0. Daily summaries and local times are derived by Bosco Labs and are not MET Norway&#x27;s responsibility.</li><li>Place names: GeoNames, CC BY 4.0.</li></ul>
 <p>If you republish the data, keep the <code>attribution</code> field. This Actor is not made or endorsed by MET Norway or Yr. See <code>LEGAL.md</code>.</p>
+<h3>How fresh is the forecast?</h3>
+<p>MET Norway updates Nordic forecasts every hour and the rest of the world every 6 hours. Their terms forbid asking for the same point again within 30 minutes (Nordic) or 3 hours (elsewhere), and before the response&#x27;s <code>Expires</code> time. So this Actor keeps each forecast in a key-value store named <code>weather-forecast-cache</code> in your Apify account, and serves it from there until it may be refreshed. <code>fetched_at</code> shows when it was fetched. If the run cannot open that store, it asks MET Norway directly.</p>
+<h3>What is not included?</h3>
+<ul><li>Past weather or observations; only current forecasts.</li><li>Weather warnings and alerts.</li><li>Air quality, marine and aviation (above-ground) forecasts.</li><li>Wind at hub height. <code>wind_speed</code> is at 10 m above ground; for turbines, scale it up yourself.</li><li>Gusts and precipitation probability outside the Nordic region.</li><li>Forecasts beyond about 9.5 days. MET&#x27;s forecast ends there, even with <code>hours: 240</code>.</li></ul>
+<h3>Why is the daily precipitation off by a little at midnight?</h3>
+<p>After the first ~2.5 days, steps are 6 hours long. A 6-hour period counts toward the local day it starts in, so in timezones that are not a multiple of 6 hours from UTC some rain can land on the neighbouring day.</p>
+<h3>My town isn&#x27;t found. What now?</h3>
+<p>The built-in list holds places with 15,000+ people and capitals. Give the coordinates instead (<code>&quot;lat,lon&quot;</code>). Unknown places are free.</p>
+<h3>What are the limits?</h3>
+<ul><li>50 locations per run.</li><li>MET Norway is a free public service without an SLA. If it does not answer, the row is marked <code>source_error</code> and not charged. If a recent cached forecast exists (under 12 hours old), it is served with a warning instead.</li></ul>
+<h3>Can I call it from code, Make, Zapier or n8n?</h3>
+<p>Yes. It is a regular Apify Actor: the Apify API (see the <code>curl</code> call above), the Apify Python and JavaScript clients and Apify&#x27;s Make, Zapier and n8n integrations all take the same JSON input, and each run returns one dataset row per location.</p>
+<h3>Why did my run end without a forecast?</h3>
+<p>The run&#x27;s status message says why. Input the Actor refuses (more than 50 locations, a bad <code>hours</code> value, an unknown timezone) ends the run at once with the reason. Rows with <code>not_found</code>, <code>invalid_input</code> or <code>source_error</code> explain themselves in <code>warnings</code>. When MET Norway does not answer for any location, the run fails with &quot;Try again later&quot;. If your maximum charge per run is below the price of one forecast, raise the limit.</p>
 <div class="actions"><a class="btn" href="https://apify.com/bosco_labs/weather-forecast">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>

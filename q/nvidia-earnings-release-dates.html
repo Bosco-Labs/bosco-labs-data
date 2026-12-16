@@ -119,7 +119,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <article class="prose">
 <h1 class="sub">When did Nvidia release its last four quarterly results, and was it before or after the market closed?</h1>
 <p class="lead">Nvidia&#x27;s last four earnings releases (8-K Item 2.02) with the SEC acceptance time and whether each came before the open, during trading or after the close.</p>
-<div class="facts"><div class="fact"><b>Answered by</b><a href="/sec-filings-feed.html">SEC EDGAR Filings Scraper &amp; API: 8-K, 10-K, 10-Q since 1994</a></div><div class="fact"><b>Price</b>$0.001 per filing</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
+<div class="facts"><div class="fact"><b>Answered by</b><a href="/sec-filings-feed.html">SEC EDGAR Filings Scraper &amp; API: 8-K, 10-K, 10-Q since 1994</a></div><div class="fact"><b>Price</b>$0.001 per filing plus Apify&#x27;s $0.00005 start event per run</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
 <p>earningsReleasesOnly keeps the 8-K filings with Item 2.02 (results of operations), which is how US companies file their earnings release. accepted_at is the SEC acceptance time and market_timing says whether that was before the open, during the session or after the close in New York. Each row links the filing index and its primary document (filing_index_url, primary_document_url), not the text itself.</p>
 <h2>Tool input</h2>
 <pre><code>{
@@ -135,7 +135,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p>Then ask:</p>
 <pre><code>Use the bosco_labs/sec-filings-feed tool to answer: When did Nvidia release its last four quarterly results, and was it before or after the market closed?</code></pre>
 <h2>Call the Apify API</h2>
-<p>Runs the Actor and returns the rows in one request, billed to your Apify account ($0.001 per filing).</p>
+<p>Runs the Actor and returns the rows in one request, billed to your Apify account ($0.001 per filing plus Apify&#x27;s $0.00005 start event per run).</p>
 <pre><code>curl https://api.apify.com/v2/acts/bosco_labs~sec-filings-feed/run-sync-get-dataset-items \
   -H &quot;Authorization: Bearer $APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
@@ -148,8 +148,35 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
   -d &#x27;{&quot;tickers&quot;: [&quot;NVDA&quot;], &quot;earningsReleasesOnly&quot;: true, &quot;maxResults&quot;: 4}&#x27;</code></pre>
 
 <h2>Example output</h2>
-<p class="muted">Snapshot taken 2026-11-10, source links in each row. First 2 of 4 rows (snapshot runs stop at 5 rows); long values shortened.</p>
+<p class="muted">Snapshot taken 2026-12-15, source links in each row. First 2 of 4 rows (snapshot runs stop at 5 rows); long values shortened.</p>
 <pre><code>[
+  {
+    &quot;schema_version&quot;: &quot;1&quot;,
+    &quot;accession_number&quot;: &quot;0001045810-26-000088&quot;,
+    &quot;form&quot;: &quot;8-K&quot;,
+    &quot;company_name&quot;: &quot;NVIDIA CORP&quot;,
+    &quot;cik&quot;: &quot;0001045810&quot;,
+    &quot;ticker&quot;: &quot;NVDA&quot;,
+    &quot;filing_date&quot;: &quot;2026-11-17&quot;,
+    &quot;accepted_at&quot;: &quot;2026-11-17T16:20:51-05:00&quot;,
+    &quot;market_timing&quot;: &quot;after_close&quot;,
+    &quot;report_date&quot;: &quot;2026-11-17&quot;,
+    &quot;items&quot;: [
+      &quot;2.02&quot;,
+      &quot;9.01&quot;
+    ],
+    &quot;item_descriptions&quot;: [
+      &quot;Results of Operations and Financial Condition&quot;,
+      &quot;Financial Statements and Exhibits&quot;
+    ],
+    &quot;parties&quot;: null,
+    &quot;filing_index_url&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm&quot;,
+    &quot;primary_document_url&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm&quot;,
+    &quot;source&quot;: &quot;submissions-api&quot;,
+    &quot;source_url&quot;: &quot;https://data.sec.gov/submissions/CIK0001045810.json&quot;,
+    &quot;provided_by&quot;: &quot;Bosco Labs (boscolabs.dev)&quot;,
+    &quot;retrieved_at&quot;: &quot;2026-12-15T02:43:52+00:00&quot;
+  },
   {
     &quot;schema_version&quot;: &quot;1&quot;,
     &quot;accession_number&quot;: &quot;0001045810-26-000073&quot;,
@@ -175,34 +202,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
     &quot;source&quot;: &quot;submissions-api&quot;,
     &quot;source_url&quot;: &quot;https://data.sec.gov/submissions/CIK0001045810.json&quot;,
     &quot;provided_by&quot;: &quot;Bosco Labs (boscolabs.dev)&quot;,
-    &quot;retrieved_at&quot;: &quot;2026-11-10T15:13:02+00:00&quot;
-  },
-  {
-    &quot;schema_version&quot;: &quot;1&quot;,
-    &quot;accession_number&quot;: &quot;0001045810-26-000051&quot;,
-    &quot;form&quot;: &quot;8-K&quot;,
-    &quot;company_name&quot;: &quot;NVIDIA CORP&quot;,
-    &quot;cik&quot;: &quot;0001045810&quot;,
-    &quot;ticker&quot;: &quot;NVDA&quot;,
-    &quot;filing_date&quot;: &quot;2026-05-20&quot;,
-    &quot;accepted_at&quot;: &quot;2026-05-20T16:21:19-04:00&quot;,
-    &quot;market_timing&quot;: &quot;after_close&quot;,
-    &quot;report_date&quot;: &quot;2026-05-20&quot;,
-    &quot;items&quot;: [
-      &quot;2.02&quot;,
-      &quot;9.01&quot;
-    ],
-    &quot;item_descriptions&quot;: [
-      &quot;Results of Operations and Financial Condition&quot;,
-      &quot;Financial Statements and Exhibits&quot;
-    ],
-    &quot;parties&quot;: null,
-    &quot;filing_index_url&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051-index.htm&quot;,
-    &quot;primary_document_url&quot;: &quot;https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/nvda-20260520.htm&quot;,
-    &quot;source&quot;: &quot;submissions-api&quot;,
-    &quot;source_url&quot;: &quot;https://data.sec.gov/submissions/CIK0001045810.json&quot;,
-    &quot;provided_by&quot;: &quot;Bosco Labs (boscolabs.dev)&quot;,
-    &quot;retrieved_at&quot;: &quot;2026-11-10T15:13:02+00:00&quot;
+    &quot;retrieved_at&quot;: &quot;2026-12-15T02:43:52+00:00&quot;
   }
 ]</code></pre>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/sec-filings-feed">Run it on Apify Store &rarr;</a><a class="btn ghost" href="/sec-filings-feed.html">All fields and limits</a></div>

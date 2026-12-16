@@ -33,7 +33,7 @@
  },
  "about": {
   "@type": "SoftwareApplication",
-  "name": "Federal Register & eCFR API: CFR text as of a date, changes",
+  "name": "eCFR Code of Federal Regulations & Federal Register API",
   "url": "https://boscolabs.dev/us-federal-rules.html"
  },
  "publisher": {
@@ -115,11 +115,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Bosco Labs</a>
 <nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/more.html">More data</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
 <main class="wrap" id="main">
-<p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/q/index.html">Questions</a> &rsaquo; <a href="/us-federal-rules.html">Federal Register &amp; eCFR API</a></p>
+<p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/q/index.html">Questions</a> &rsaquo; <a href="/us-federal-rules.html">eCFR Code of Federal Regulations &amp; Federal Register API</a></p>
 <article class="prose">
 <h1 class="sub">Which Entity List rules did BIS publish in the Federal Register in 2026?</h1>
 <p class="lead">Federal Register rules from BIS in 2026 that add or remove Entity List parties (15 CFR 744 Supp. 4), with effective dates and links to the PDFs.</p>
-<div class="facts"><div class="fact"><b>Answered by</b><a href="/us-federal-rules.html">Federal Register &amp; eCFR API: CFR text as of a date, changes</a></div><div class="fact"><b>Price</b>$0.005 per section, $0.002 per document</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
+<div class="facts"><div class="fact"><b>Answered by</b><a href="/us-federal-rules.html">eCFR Code of Federal Regulations &amp; Federal Register API</a></div><div class="fact"><b>Price</b>$0.005 per section, $0.002 per document</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
 <p>BIS adds and removes Entity List parties through final rules in the Federal Register that amend 15 CFR 744 Supplement No. 4. This search returns those rules, newest first, with title (Revisions to / Removal From the Entity List), effective date, docket and RIN, and links to federalregister.gov and the PDF that names the parties.</p>
 <h2>Tool input</h2>
 <pre><code>{
@@ -148,50 +148,50 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
   -d &#x27;{&quot;search&quot;: &quot;entity list&quot;, &quot;agency&quot;: &quot;BIS&quot;, &quot;documentType&quot;: &quot;RULE&quot;, &quot;since&quot;: &quot;2026-01-01&quot;, &quot;maxResults&quot;: 20}&#x27;</code></pre>
 
 <h2>Example output</h2>
-<p class="muted">Snapshot taken 2026-11-10, source links in each row. First 1 of 5 rows (snapshot runs stop at 5 rows); long values shortened.</p>
+<p class="muted">Snapshot taken 2026-12-15, source links in each row. First 1 of 5 rows (snapshot runs stop at 5 rows); long values shortened.</p>
 <pre><code>[
   {
     &quot;schema_version&quot;: &quot;1&quot;,
     &quot;record_type&quot;: &quot;fr_document&quot;,
     &quot;query&quot;: &quot;matching &#x27;entity list&#x27;, from Industry and Security Bureau, of type Rule, published since 2026-01-01&quot;,
-    &quot;document_number&quot;: &quot;2026-22793&quot;,
-    &quot;citation&quot;: &quot;91 FR 70789&quot;,
-    &quot;title&quot;: &quot;Extension of the Suspension of Expansion of End-User Controls for Affiliates of Certain Listed Entities&quot;,
+    &quot;document_number&quot;: &quot;2026-25027&quot;,
+    &quot;citation&quot;: &quot;91 FR 80862&quot;,
+    &quot;title&quot;: &quot;Revisions to Syria&#x27;s Country Group Status Under the Export Administration Regulations&quot;,
     &quot;type&quot;: &quot;Rule&quot;,
-    &quot;action&quot;: &quot;Final rule; stay.&quot;,
-    &quot;abstract&quot;: &quot;The Bureau of Industry and Security (BIS) is extending the suspension of the interim final rule (IFR), \&quot;Expansion of End-User Controls to Cover Affiliates of...&quot;,
-    &quot;dates&quot;: &quot;Effective November 9, 2026, the amendments to 15 CFR parts 732, 734, 736, 744, and 748 in the interim final rule published at 90 FR 47201, on September 30, 2...&quot;,
+    &quot;action&quot;: &quot;Final rule.&quot;,
+    &quot;abstract&quot;: &quot;In recognition of changes in the relationship between the United States and Syria, and to facilitate increased U.S. commercial engagement with Syria in suppo...&quot;,
+    &quot;dates&quot;: &quot;This rule is effective December 8, 2026.&quot;,
     &quot;agencies&quot;: [
       &quot;Commerce Department&quot;,
       &quot;Industry and Security Bureau&quot;
     ],
-    &quot;publication_date&quot;: &quot;2026-11-09&quot;,
-    &quot;effective_on&quot;: &quot;2026-11-09&quot;,
+    &quot;publication_date&quot;: &quot;2026-12-10&quot;,
+    &quot;effective_on&quot;: &quot;2026-12-08&quot;,
     &quot;comments_close_on&quot;: null,
     &quot;cfr_references&quot;: [
       &quot;15 CFR 732&quot;,
       &quot;15 CFR 734&quot;,
-      &quot;15 CFR 736&quot;,
-      &quot;... 2 more&quot;
+      &quot;15 CFR 738&quot;,
+      &quot;... 8 more&quot;
     ],
     &quot;docket_ids&quot;: [
-      &quot;Docket No. 261027-0002&quot;
+      &quot;Docket No. 261204-0003&quot;
     ],
     &quot;regulation_id_numbers&quot;: [
-      &quot;0694-AK34&quot;
+      &quot;0694-AK55&quot;
     ],
-    &quot;start_page&quot;: 70789,
-    &quot;end_page&quot;: 70790,
+    &quot;start_page&quot;: 80862,
+    &quot;end_page&quot;: 80875,
     &quot;significant&quot;: null,
-    &quot;source_url&quot;: &quot;https://www.federalregister.gov/documents/2026/11/09/2026-22793/extension-of-the-suspension-of-expansion-of-end-user-controls-for-affiliates-of-certain-listed&quot;,
+    &quot;source_url&quot;: &quot;https://www.federalregister.gov/documents/2026/12/10/2026-25027/revisions-to-syrias-country-group-status-under-the-export-administration-regulations&quot;,
     &quot;provided_by&quot;: &quot;Bosco Labs (boscolabs.dev)&quot;,
-    &quot;pdf_url&quot;: &quot;https://www.govinfo.gov/content/pkg/FR-2026-11-09/pdf/2026-22793.pdf&quot;,
-    &quot;raw_text_url&quot;: &quot;https://www.federalregister.gov/documents/full_text/text/2026/11/09/2026-22793.txt&quot;,
+    &quot;pdf_url&quot;: &quot;https://www.govinfo.gov/content/pkg/FR-2026-12-10/pdf/2026-25027.pdf&quot;,
+    &quot;raw_text_url&quot;: &quot;https://www.federalregister.gov/documents/full_text/text/2026/12/10/2026-25027.txt&quot;,
     &quot;warnings&quot;: [
-      &quot;9 documents match; the newest 5 are returned. Narrow with since, agency, documentType or citation, or raise maxResults (max 100).&quot;
+      &quot;12 documents match; the newest 5 are returned. Narrow with since, agency, documentType or citation, or raise maxResults (max 100).&quot;
     ],
-    &quot;retrieved_at&quot;: &quot;2026-11-10T15:17:16+00:00&quot;,
-    &quot;duration_seconds&quot;: 0.28
+    &quot;retrieved_at&quot;: &quot;2026-12-15T02:53:27+00:00&quot;,
+    &quot;duration_seconds&quot;: 0.08
   }
 ]</code></pre>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/us-federal-rules">Run it on Apify Store &rarr;</a><a class="btn ghost" href="/us-federal-rules.html">All fields and limits</a></div>

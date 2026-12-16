@@ -33,7 +33,7 @@
  },
  "about": {
   "@type": "SoftwareApplication",
-  "name": "UK & Dutch Law Lookup API: article text by date, in force",
+  "name": "UK Legislation Scraper & Dutch Law API: section text by date",
   "url": "https://boscolabs.dev/national-law-lookup.html"
  },
  "publisher": {
@@ -115,11 +115,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Bosco Labs</a>
 <nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/more.html">More data</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
 <main class="wrap" id="main">
-<p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/q/index.html">Questions</a> &rsaquo; <a href="/national-law-lookup.html">UK &amp; Dutch Law Lookup API</a></p>
+<p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/q/index.html">Questions</a> &rsaquo; <a href="/national-law-lookup.html">UK Legislation Scraper &amp; Dutch Law API</a></p>
 <article class="prose">
 <h1 class="sub">What does article 7:658 of the Dutch Civil Code say about employer liability?</h1>
 <p class="lead">Under article 7:658 BW the employer is liable for damage at work, unless it met its duty of care or the employee caused it by intent or recklessness.</p>
-<div class="facts"><div class="fact"><b>Answered by</b><a href="/national-law-lookup.html">UK &amp; Dutch Law Lookup API: article text by date, in force</a></div><div class="fact"><b>Price</b>$0.01 per article or act returned</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
+<div class="facts"><div class="fact"><b>Answered by</b><a href="/national-law-lookup.html">UK Legislation Scraper &amp; Dutch Law API: section text by date</a></div><div class="fact"><b>Price</b>$0.005 per article or act returned</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
 <p>Article 7:658 BW makes the employer liable for damage an employee suffers at work, unless the employer shows it met its duty of care or the damage was largely caused by the employee&#x27;s intent or deliberate recklessness. The row quotes the current consolidated text from wetten.overheid.nl, in Dutch, with the version date and link.</p>
 <h2>Tool input</h2>
 <pre><code>{
@@ -131,7 +131,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p>Then ask:</p>
 <pre><code>Use the bosco_labs/national-law-lookup tool to answer: What does article 7:658 of the Dutch Civil Code say about employer liability?</code></pre>
 <h2>Call the Apify API</h2>
-<p>Runs the Actor and returns the rows in one request, billed to your Apify account ($0.01 per article or act returned).</p>
+<p>Runs the Actor and returns the rows in one request, billed to your Apify account ($0.005 per article or act returned).</p>
 <pre><code>curl https://api.apify.com/v2/acts/bosco_labs~national-law-lookup/run-sync-get-dataset-items \
   -H &quot;Authorization: Bearer $APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \

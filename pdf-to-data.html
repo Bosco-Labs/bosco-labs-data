@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PDF Table Extractor API: PDF tables and text to JSON</title>
-<meta name="description" content="Turn public PDF links into JSON: text per page in reading order, tables as rows, title, author and dates. Never stored. $0.50 per 1,000 pages.">
+<meta name="description" content="Extract tables and text from PDF URLs as JSON: tables as rows, text per page in reading order, title, author, dates. Never stored. $0.50 per 1,000 pages.">
 <link rel="canonical" href="https://boscolabs.dev/pdf-to-data.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
 <meta property="og:title" content="PDF Table Extractor API: PDF tables and text to JSON">
-<meta property="og:description" content="Turn public PDF links into JSON: text per page in reading order, tables as rows, title, author and dates. Never stored. $0.50 per 1,000 pages.">
+<meta property="og:description" content="Extract tables and text from PDF URLs as JSON: tables as rows, text per page in reading order, title, author, dates. Never stored. $0.50 per 1,000 pages.">
 <meta property="og:url" content="https://boscolabs.dev/pdf-to-data.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/pdf-to-data.png">
 <meta name="twitter:card" content="summary">
@@ -25,7 +25,7 @@
   {
    "@type": "SoftwareApplication",
    "name": "PDF Table Extractor & PDF to JSON API: text, tables, metadata",
-   "description": "PDF table extractor and text parser: tables as JSON rows with a header guess, per-page markdown text in reading order, title, author and dates, from 1-20 public PDF URLs or a base64 file. Processed in memory, never stored. $0.0005 per page with text; scanned pages are flagged and free.",
+   "description": "PDF table extractor and text parser: extract tables from 1-20 public PDF URLs (or a base64 file) as JSON rows with a header guess, plus per-page markdown text in reading order, title, author and dates. Processed in memory, never stored. $0.0005 per page with text; scanned pages are free.",
    "url": "https://boscolabs.dev/pdf-to-data.html",
    "image": "https://boscolabs.dev/icons/pdf-to-data.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/pdf-to-data"
   },
   {
@@ -147,9 +147,9 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <article>
 <div class="head"><img src="/icons/pdf-to-data.svg" alt="" width="84" height="84"><div><h1>PDF Table Extractor &amp; PDF to JSON API: text, tables, metadata</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead">Turn <strong>any public PDF link (annual report, invoice, government notice, price list) into clean JSON</strong>: text per page in reading order (markdown headings and tables), tables as rows with a header guess, and title, author and dates. Built for AI agents that meet a PDF mid-task and for anyone who needs PDF data in a pipeline. <strong>Pricing: $0.50 per 1,000 pages ($0.0005 per page with text), no start fee.</strong> Failed files and scanned pages without text are free.</p>
+<p class="lead"><strong>Extract tables and text from any public PDF link</strong> (annual report, invoice, government notice, price list) <strong>as clean JSON</strong>: text per page in reading order (markdown headings and tables), tables as rows with a header guess, and title, author and dates. Built for AI agents that meet a PDF mid-task and for anyone who needs PDF data in a pipeline. <strong>Pricing: $0.50 per 1,000 pages ($0.0005 per page with text), no custom start fee.</strong> Failed files and scanned pages without text are free.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.0005 per page with text</div><div class="fact"><b>Domain</b>Data tools</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store</a></div></div>
-<p><strong>Pricing: $0.50 per 1,000 pages ($0.0005 per page with text), no start fee.</strong> Failed files and scanned pages without text are free.</p>
+<p><strong>Pricing: $0.50 per 1,000 pages ($0.0005 per page with text), no custom start fee.</strong> Failed files and scanned pages without text are free.</p>
 <div class="actions"><a class="btn" href="https://apify.com/bosco_labs/pdf-to-data">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -158,6 +158,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li>&ldquo;Get the wage bracket table on page 14 of https://www.irs.gov/pub/irs-pdf/p15t.pdf as rows.&rdquo;</li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{ &quot;urls&quot;: [&quot;https://www.sec.gov/files/form10-k.pdf&quot;], &quot;pages&quot;: &quot;1-5,10&quot;, &quot;extract&quot;: [&quot;text&quot;, &quot;tables&quot;] }</code></pre></div>
@@ -239,14 +240,30 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>timeoutSecs</code></td><td>integer</td><td>Most seconds spent parsing one PDF, e.g. 60. Default 120. Pages are read until 3/4 of this time (later pages get a warning and are not charged); a PDF still parsing at the limit is stopped and returns an error row, not charged. Empty = 120.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>Scanned PDFs?</strong> Pages that are only an image (scans, photos) have no text layer. They come back with <code>text: null</code> and a warning, and are <strong>not charged</strong>. OCR is not supported.</p>
-<p><strong>How good is table detection?</strong> Tables are found from aligned text: three or more lines in a row with two or more separate columns. Clean column layouts (price lists, statements, rate tables) work well. Limits: cells that wrap over several lines come out as extra rows; columns closer than about two characters merge into one cell; ruled tables are read from their text, not their lines; a table next to running text can pick up that text as a column. The page text always has everything, in reading order.</p>
-<p><strong>Which PDFs are refused?</strong> Links that are not <code>http(s)</code>, hosts that resolve to private, local or cloud-metadata addresses (also after redirects), files over 50 MB, responses that are not a PDF (e.g. a login page), password-protected and broken files. Each gives a row with an <code>error</code> and costs nothing.</p>
-<p><strong>What does a metadata-only run cost?</strong> One page per PDF (<code>extract: [&quot;metadata&quot;]</code>).</p>
-<p><strong>Are my files stored?</strong> No. Each PDF is downloaded into memory, parsed and dropped. Only the extracted data goes to your dataset; nothing from the document is logged.</p>
-<p><strong>Size limits?</strong> 50 MB per file, up to 500 pages per PDF per run (<code>maxPages</code>, default 50), and about 8 MB of output per PDF. A warning tells you which <code>pages</code> to ask for next.</p>
-<p><strong>Very complex or hostile PDFs?</strong> Each PDF is parsed in its own process with a time limit (<code>timeoutSecs</code>, default 120 s) and a memory limit. Pages are read until 3/4 of that time, then the rest gets a warning. A PDF that is still stuck at the limit (for example one page that inflates to tens of MB of drawing commands) is stopped and returns an <code>error</code> row (&quot;PDF too complex&quot;), costs nothing, and the other PDFs in the run are delivered as usual.</p>
-<p><strong>Speed?</strong> Measured locally: 19 text pages in 2 s, 20 pages of the EU GDPR in 5 s, 50 pages of IRS Publication 15 in 10-20 s (parsing time, download excluded).</p>
+<h3>Where do the PDFs come from, and may I process them?</h3>
+<p>Only from the links (or the file) you give: the Actor visits no other page and does not crawl. There is no data source of ours, so no source licence applies; you decide which documents to process and are responsible for having the right to do so. Documents may contain personal data: you are the controller, and the output goes only to your own dataset.</p>
+<h3>How fresh is the data?</h3>
+<p>Each PDF is downloaded during the run, so you get the file as it is at that link at that moment. <code>retrieved_at</code> records when.</p>
+<h3>Does it work on scanned PDFs?</h3>
+<p>Pages that are only an image (scans, photos) have no text layer. They come back with <code>text: null</code> and a warning, and are <strong>not charged</strong>. OCR is not supported.</p>
+<h3>How good is the PDF table detection?</h3>
+<p>Tables are found from aligned text: three or more lines in a row with two or more separate columns. Clean column layouts (price lists, statements, rate tables) work well. Limits: cells that wrap over several lines come out as extra rows; columns closer than about two characters merge into one cell; ruled tables are read from their text, not their lines; a table next to running text can pick up that text as a column. The page text always has everything, in reading order.</p>
+<h3>Which PDFs are refused?</h3>
+<p>Links that are not <code>http(s)</code>, hosts that resolve to private, local or cloud-metadata addresses (also after redirects), files over 50 MB, responses that are not a PDF (e.g. a login page), password-protected and broken files. Each gives a row with an <code>error</code> and costs nothing.</p>
+<h3>What does a metadata-only run cost?</h3>
+<p>One page per PDF (<code>extract: [&quot;metadata&quot;]</code>).</p>
+<h3>Are my files stored?</h3>
+<p>No. Each PDF is downloaded into memory, parsed and dropped. Only the extracted data goes to your dataset; nothing from the document is logged.</p>
+<h3>What are the size limits?</h3>
+<p>50 MB per file, 20 URLs per run, up to 500 pages per PDF per run (<code>maxPages</code>, default 50), and about 8 MB of output per PDF. A warning tells you which <code>pages</code> to ask for next.</p>
+<h3>What happens with very complex or hostile PDFs?</h3>
+<p>Each PDF is parsed in its own process with a time limit (<code>timeoutSecs</code>, default 120 s) and a memory limit. Pages are read until 3/4 of that time, then the rest gets a warning. A PDF that is still stuck at the limit (for example one page that inflates to tens of MB of drawing commands) is stopped and returns an <code>error</code> row (&quot;PDF too complex&quot;), costs nothing, and the other PDFs in the run are delivered as usual.</p>
+<h3>How fast is it?</h3>
+<p>Measured locally: 19 text pages in 2 s, 20 pages of the EU GDPR in 5 s, 50 pages of IRS Publication 15 in 10-20 s (parsing time, download excluded).</p>
+<h3>Can I use it from my own code or automation tools?</h3>
+<p>Yes. Start runs through the Apify API or the Apify Python and JavaScript clients, get the rows from the run&#x27;s dataset, and use Apify webhooks or integrations to pass them on when a run finishes. AI agents can use it through the Apify MCP server (see above).</p>
+<h3>Why did my PDF come back with an error?</h3>
+<p>The <code>error</code> text says why. <code>HTTP 403</code> or <code>HTTP 404</code> means the site refused or does not have the file; <code>not a PDF file</code> usually means the link opens a web page or login page instead of the PDF itself; <code>the PDF is password-protected</code> and <code>PDF too complex</code> speak for themselves. HTTP 429 and 5xx answers are retried once. A failed file is never charged, and the other PDFs in the run are not affected.</p>
 <div class="actions"><a class="btn" href="https://apify.com/bosco_labs/pdf-to-data">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>

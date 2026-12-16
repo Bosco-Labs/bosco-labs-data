@@ -33,7 +33,7 @@
    "offers": {
     "@type": "Offer",
     "priceCurrency": "USD",
-    "description": "$0.0018 per transaction row and $0.02 per cluster signal",
+    "description": "$0.0018 per transaction row and $0.02 per cluster signal plus $0.00005 per run",
     "price": "0.0018",
     "url": "https://apify.com/bosco_labs/sec-insider-trades"
    },
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/sec-insider-trades"
   },
   {
@@ -147,14 +147,14 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <article>
 <div class="head"><img src="/icons/sec-insider-trades.svg" alt="" width="84" height="84"><div><h1>SEC Insider Trading API (Form 4): stock transactions since 2006</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead">Get <strong>every insider purchase and sale reported to the SEC on Form 4</strong>, from today&#x27;s filings back to 2006, as clean JSON rows: who traded (director, CEO, 10% owner), what, when, how many shares, at what price, and how many they hold afterwards. Plus <strong>cluster-buy and cluster-sell signals</strong>: the moment two or more directors or officers of the same company buy, or sell, their own stock within a few weeks. Filter by ticker, CIK, transaction code, insider role, value and date. For investors, fintech apps and AI agents.</p>
-<div class="facts"><div class="fact"><b>Price</b>$0.0018 per transaction row and $0.02 per cluster signal</div><div class="fact"><b>Domain</b>Finance &amp; SEC</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402, Local MCP server</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.0018 per transaction row ($1.80 per 1,000) and $0.02 per cluster signal. No start fee. You only pay for rows delivered, a transaction is never charged twice in a scheduled feed, and the Actor stops at your max charge limit.</p>
+<p class="lead">Get <strong>SEC Form 4 insider trading data</strong> as clean JSON rows: <strong>every insider purchase and sale reported to the SEC</strong>, from today&#x27;s filings back to 2006. Each row says who traded (director, CEO, 10% owner), what, when, how many shares, at what price, and how many they hold afterwards. Plus <strong>cluster-buy and cluster-sell signals</strong>: the moment two or more directors or officers of the same company buy, or sell, their own stock within a few weeks. Filter by ticker, CIK, transaction code, insider role, value and date. For investors, fintech apps and AI agents.</p>
+<div class="facts"><div class="fact"><b>Price</b>$0.0018 per transaction row and $0.02 per cluster signal plus $0.00005 per run</div><div class="fact"><b>Domain</b>Finance &amp; SEC</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402, Local MCP server</a></div></div>
+<p><strong>Pricing (pay per event):</strong> $0.0018 per transaction row ($1.80 per 1,000) and $0.02 per cluster signal, down to $0.00126 and $0.014 on higher Apify plans, plus Apify&#x27;s $0.00005 Actor start event per run. You only pay for rows delivered, a transaction is never charged twice in a scheduled feed, and the Actor stops at your max charge limit.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/sec-insider-trades">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
 <div class="table"><table><thead><tr><th>Channel</th><th>How</th><th>Pay</th></tr></thead><tbody>
-<tr><td>Apify Store</td><td><a href="https://apify.com/bosco_labs/sec-insider-trades">apify.com/bosco_labs/sec-insider-trades</a>: run it in the Apify Console, by the Apify API or from Apify's MCP server (<code>https://mcp.apify.com?tools=bosco_labs/sec-insider-trades</code>)</td><td>$0.0018 per transaction row and $0.02 per cluster signal, billed to your Apify account</td></tr>
+<tr><td>Apify Store</td><td><a href="https://apify.com/bosco_labs/sec-insider-trades">apify.com/bosco_labs/sec-insider-trades</a>: run it in the Apify Console, by the Apify API or from Apify's MCP server (<code>https://mcp.apify.com?tools=bosco_labs/sec-insider-trades</code>)</td><td>$0.0018 per transaction row and $0.02 per cluster signal plus $0.00005 per run, billed to your Apify account</td></tr>
 <tr><td>HTTP API</td><td><code>POST https://api.boscolabs.dev/v1/sec-insider-trades</code> with your key (<a href="/api.html#key">get a key</a>, $5.00 free trial)</td><td>$0.0002 per unit: a Form 4 transaction = 9 units ($0.0018), a cluster signal = 100 ($0.02), prepaid credits</td></tr>
 <tr><td>MCP</td><td><code>https://api.boscolabs.dev/mcp</code> (remote, same key) or <code>https://api.boscolabs.dev/mcp/free</code> (no key: find and plan) &middot; <a href="/api.html#mcp">setup</a></td><td>$0.0002 per unit: a Form 4 transaction = 9 units ($0.0018), a cluster signal = 100 ($0.02), prepaid credits</td></tr>
 <tr><td>x402</td><td><code>POST https://api.boscolabs.dev/v1/sec-insider-trades</code> without a key: pay per call, no account (<a href="/api.html#x402">how</a>)</td><td>$0.0002 per unit: a Form 4 transaction = 9 units ($0.0018), a cluster signal = 100 ($0.02), in USDC on Base</td></tr>
@@ -162,6 +162,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li><a href="/q/tesla-insider-buys-last-90-days.html">&ldquo;Did any Tesla insiders buy shares in the last 90 days?&rdquo;</a></li><li>&ldquo;Show insider cluster buys across the US market this month.&rdquo;</li><li>&ldquo;List Nvidia insider sales over $1 million filed in 2024, with links to the Form 4s.&rdquo;</li><li><a href="/q/insider-cluster-buys-last-30-days.html">Which US stocks had insider cluster buys in the last 30 days?</a></li><li><a href="/q/nvidia-insider-sales-over-1-million.html">List Nvidia insider sales over $1 million in the last year, with links to the Form 4s.</a></li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{ &quot;tickers&quot;: [&quot;NVDA&quot;, &quot;AAPL&quot;], &quot;transactionCodes&quot;: [&quot;P&quot;, &quot;S&quot;], &quot;minValueUsd&quot;: 100000,
@@ -252,7 +253,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p>For &ldquo;Did any Tesla insiders buy shares in the last 90 days?&rdquo; the agent passes:</p>
 <pre><code>{&quot;tickers&quot;: [&quot;TSLA&quot;], &quot;transactionCodes&quot;: [&quot;P&quot;]}</code></pre>
 <p>stable, typed JSON, one row per Form 4 transaction (and one per cluster signal). Every row has <code>schema_version</code> and a <code>source_url</code> pointing to the Form 4 on sec.gov that the row came from, so the agent can cite its source.</p>
-<p>Or call the Apify API: <code>POST https://api.apify.com/v2/acts/bosco_labs~sec-insider-trades/run-sync-get-dataset-items</code> with the input as JSON body. <strong>Cost:</strong> $0.0018 per transaction row and $0.02 per cluster signal.</p>
+<p>Or call the Apify API: <code>POST https://api.apify.com/v2/acts/bosco_labs~sec-insider-trades/run-sync-get-dataset-items</code> with the input as JSON body. <strong>Cost:</strong> $0.0018 per transaction row and $0.02 per cluster signal plus $0.00005 per run.</p>
 <p>An empty result (<code>[]</code>) comes with the reason in the run&rsquo;s <code>statusMessage</code>: a refused input (e.g. an unknown name or a bad date) ends the run SUCCEEDED with no result rows (at most one free item naming the problem) and nothing charged, a source that is down ends it FAILED. The sync endpoint returns only the items of a run that succeeded (a FAILED run makes it answer with an HTTP error naming the run ID, not <code>[]</code>); to read the reason, start the run with <code>POST https://api.apify.com/v2/acts/bosco_labs~sec-insider-trades/runs?waitForFinish=60</code>, read <code>status</code> and <code>statusMessage</code> from <code>GET https://api.apify.com/v2/actor-runs/&lt;runId&gt;</code>, then the rows from its <code>defaultDatasetId</code> (<a href="https://docs.apify.com/academy/api/run-actor-and-retrieve-data-via-api">Apify docs</a>).</p>
 <h2 id="http-api">HTTP API</h2>
 <p>Also on the Bosco Labs HTTP API (beta): same input and same rows as the Actor, <strong>$0.0002 per unit: a Form 4 transaction = 9 units ($0.0018), a cluster signal = 100 ($0.02)</strong> from prepaid credits (max 5 tickers/CIKs x 183 days, 200 rows (maxResults) per call). <a href="/api.html#key">Get a key</a> with a $5.00 free trial; see <a href="/api.html">prices and limits</a>.</p>
@@ -280,13 +281,26 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>ciks</code></td><td>array</td><td>Issuer SEC Central Index Keys as digits, leading zeros optional, e.g. [&quot;320193&quot;] for Apple. Use for delisted or renamed companies the SEC&#x27;s ticker list no longer has. Empty = no CIK filter.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>Can I backtest with this without look-ahead bias?</strong> Use <code>usable_from</code>, not <code>transaction_date</code>. Insiders report up to two business days after trading, and a Form 4 can be filed until 22:00 New York time, after the close. <code>usable_from</code> is the first weekday after <code>filing_date</code>; enter at the first market open on or after it. Delisted companies are included (look them up by CIK). Before 2023-04-01 Form 4 had no 10b5-1 checkbox, so <code>plan_10b5_1</code> is <code>null</code> (unknown) for older filings unless a footnote mentions a plan. After that, <code>false</code> can still be a sale under a plan adopted before 2023-02-27, for which the box was optional.</p>
-<p><strong>Is this the same data as OpenInsider and similar sites?</strong> Same source (SEC Form 4), but you get raw, complete rows through an API, 2006 onward, including amendments (<code>form: &quot;4/A&quot;</code>), joint filings and the 10b5-1 flag.</p>
-<p><strong>What about options?</strong> Grants, exercises and sales of options and other derivatives sit in the derivative table of Form 4 and are not included. Shares received from an exercise (code <code>M</code>) and sold (code <code>S</code>) are.</p>
-<p><strong>Joint filings?</strong> One row per transaction; <code>insider_name</code> is the first reporting person, <code>owner_count</code> the number of joint filers, and roles are combined.</p>
-<p><strong>Tickers that changed?</strong> Tickers are mapped to companies with the SEC&#x27;s current list. For a delisted or renamed company, pass its CIK, or the old ticker for history (it matches the ticker written in the filings).</p>
-<p><strong>Why are some prices empty?</strong> Some filings give no price (awards, gifts) or only a footnote; <code>price</code> and <code>value_usd</code> are then <code>null</code> or 0, exactly as filed.</p>
-<p><strong>Legal basis?</strong> SEC filings are US government public records. See LEGAL.md. This is data, not investment advice.</p>
+<h3>Where does the data come from, and is it legal to use?</h3>
+<p>From the SEC only: EDGAR Form 4 filings, the EDGAR indexes and live feed, and the SEC&#x27;s quarterly Insider Transactions Data Sets. SEC filings are US government public records with no licence restriction on reuse, and the Actor stays within the SEC&#x27;s fair-access rate limit. See LEGAL.md. This is data, not investment advice.</p>
+<h3>How fresh is the insider trading data?</h3>
+<p>Today&#x27;s Form 4 filings are in the EDGAR live feed minutes after the SEC accepts them, and a run with no <code>dateTo</code> includes them. See &quot;How fresh, how fast&quot; above for recent quarters and history.</p>
+<h3>Can I backtest with this without look-ahead bias?</h3>
+<p>Use <code>usable_from</code>, not <code>transaction_date</code>. Insiders report up to two business days after trading, and a Form 4 can be filed until 22:00 New York time, after the close. <code>usable_from</code> is the first weekday after <code>filing_date</code>; enter at the first market open on or after it. Delisted companies are included (look them up by CIK). Before 2023-04-01 Form 4 had no 10b5-1 checkbox, so <code>plan_10b5_1</code> is <code>null</code> (unknown) for older filings unless a footnote mentions a plan. After that, <code>false</code> can still be a sale under a plan adopted before 2023-02-27, for which the box was optional.</p>
+<h3>Is this the same data as OpenInsider and similar sites?</h3>
+<p>Same source (SEC Form 4), but you get raw, complete rows through an API, 2006 onward, including amendments (<code>form: &quot;4/A&quot;</code>), joint filings and the 10b5-1 flag.</p>
+<h3>What about options?</h3>
+<p>Grants, exercises and sales of options and other derivatives sit in the derivative table of Form 4 and are not included. Shares received from an exercise (code <code>M</code>) and sold (code <code>S</code>) are.</p>
+<h3>How are joint filings handled?</h3>
+<p>One row per transaction; <code>insider_name</code> is the first reporting person, <code>owner_count</code> the number of joint filers, and roles are combined.</p>
+<h3>What about tickers that changed?</h3>
+<p>Tickers are mapped to companies with the SEC&#x27;s current list. For a delisted or renamed company, pass its CIK, or the old ticker for history (it matches the ticker written in the filings).</p>
+<h3>Why are some prices empty?</h3>
+<p>Some filings give no price (awards, gifts) or only a footnote; <code>price</code> and <code>value_usd</code> are then <code>null</code> or 0, exactly as filed.</p>
+<h3>The run returned no trades. What now?</h3>
+<p>The status message says which filters and dates were read. Widen the range (<code>lookbackDays</code>, or <code>dateFrom</code> as YYYY-MM-DD), or pass <code>&quot;transactionCodes&quot;: []</code> for all codes: by default only open-market purchases (P) and sales (S) are returned, and a company&#x27;s insiders may have filed only awards, tax withholding or option exercises in that period.</p>
+<h3>Can I call it from my own app or an integration?</h3>
+<p>Yes. Every run is available through the Apify API (see the <code>curl</code> example above), and runs can be scheduled and connected to webhooks, Make, Zapier or n8n. AI agents can use it over MCP.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/sec-insider-trades">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>

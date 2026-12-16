@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>US Gasoline, Diesel and Electricity Prices API (EIA)</title>
-<meta name="description" content="Weekly US gasoline and diesel prices by state, electricity prices by state, crude and gas stocks from the EIA, by plain name. No EIA key needed.">
+<meta name="description" content="US energy data API: weekly gasoline and diesel prices, electricity prices by state, crude oil and natural gas stocks from the EIA. No EIA API key needed.">
 <link rel="canonical" href="https://boscolabs.dev/us-energy-prices.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
 <meta property="og:title" content="US Gasoline, Diesel and Electricity Prices API (EIA)">
-<meta property="og:description" content="Weekly US gasoline and diesel prices by state, electricity prices by state, crude and gas stocks from the EIA, by plain name. No EIA key needed.">
+<meta property="og:description" content="US energy data API: weekly gasoline and diesel prices, electricity prices by state, crude oil and natural gas stocks from the EIA. No EIA API key needed.">
 <meta property="og:url" content="https://boscolabs.dev/us-energy-prices.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/us-energy-prices.png">
 <meta name="twitter:card" content="summary">
@@ -25,7 +25,7 @@
   {
    "@type": "SoftwareApplication",
    "name": "US Energy Prices API (EIA): gasoline, diesel, power, stocks",
-   "description": "Latest value, change and history of official US energy data from the EIA: weekly gasoline and diesel prices by state, monthly electricity prices by state and sector, crude, fuel and gas stocks, oil output, refinery use. Ask by plain name (gasoline_retail:CA). A source link per series.",
+   "description": "US energy data from the U.S. Energy Information Administration (EIA), by plain name: weekly gasoline and diesel prices for the US, regions and states, monthly electricity prices by state and sector, crude oil, fuel and gas stocks, oil output, refinery use. Latest value, change and history.",
    "url": "https://boscolabs.dev/us-energy-prices.html",
    "image": "https://boscolabs.dev/icons/us-energy-prices.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/us-energy-prices"
   },
   {
@@ -147,9 +147,9 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <article>
 <div class="head"><img src="/icons/us-energy-prices.svg" alt="" width="84" height="84"><div><h1>US Energy Prices API (EIA): gasoline, diesel, power, stocks</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead"><strong>Ask for US energy data by plain name and get the latest value, the change and the recent history.</strong> Weekly retail gasoline and diesel prices (US, regions, 9 states), monthly electricity prices for every state and sector, and the weekly crude, gasoline, distillate and natural gas stock reports, straight from the U.S. Energy Information Administration. No EIA API key needed. Built for <strong>AI agents</strong> and for anyone who needs a quick, sourced number.</p>
+<p class="lead"><strong>Ask for US energy data by plain name and get the latest value, the change and the recent history.</strong> <strong>Weekly retail gasoline and diesel prices</strong> (US, regions, 9 states), <strong>monthly electricity prices</strong> for every state and sector, and the weekly <strong>crude oil, gasoline, distillate and natural gas stocks</strong>, straight from the U.S. Energy Information Administration (<strong>EIA</strong>). No EIA API key needed. Built for <strong>AI agents</strong> and for anyone who needs a quick, sourced number.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.002 per series returned</div><div class="fact"><b>Domain</b>Macro, health &amp; places</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.002 per series returned ($2 per 1,000). A series with no data and the catalogue are free; an unknown name ends the run in a second and costs nothing. The same data is free at eia.gov with your own API key; you pay for the keyless plain-name lookup, the latest/previous/change summary and the hosted API.</p>
+<p><strong>Pricing (pay per event):</strong> $0.002 per series returned ($2 per 1,000), less on Apify&#x27;s Bronze, Silver and Gold tiers. A series with no data and the catalogue are not charged; an unknown name ends the run in a second and no series is charged. The same data is free at eia.gov with your own API key; you pay for the keyless plain-name lookup, the latest/previous/change summary and the hosted API.</p>
 <div class="actions"><a class="btn" href="https://apify.com/bosco_labs/us-energy-prices">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -158,6 +158,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li>&ldquo;How much did US gasoline and diesel prices change last week, and how full is natural gas storage? Cite the source.&rdquo;</li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{ &quot;series&quot;: [&quot;gasoline_retail&quot;, &quot;crude_stocks&quot;, &quot;electricity_price:TX&quot;] }</code></pre></div>
@@ -225,25 +226,35 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <pre><code>https://mcp.apify.com?tools=bosco_labs/us-energy-prices</code></pre>
 <p>For &ldquo;How much did US gasoline and diesel prices change last week, and how full is natural gas storage? Cite the source.&rdquo; the agent passes:</p>
 <pre><code>{ &quot;series&quot;: [&quot;gasoline_retail&quot;, &quot;diesel_retail&quot;, &quot;gas_storage&quot;], &quot;last&quot;: 2 }</code></pre>
-<p>one small JSON item per series (about 2 KB with the default 12 observations), stable <code>snake_case</code> fields, numbers as numbers, ISO dates, <code>null</code> for unknown, a source link and the API query per series. Unknown names end the run at once with &quot;did you mean&quot; suggestions (nothing charged). 14 series take about 6 seconds.</p>
+<p>one small JSON item per series (about 2 KB with the default 12 observations), stable <code>snake_case</code> fields, numbers as numbers, ISO dates, <code>null</code> for unknown, a source link and the API query per series. Unknown names end the run at once with &quot;did you mean&quot; suggestions (no series charged). 14 series take about 6 seconds.</p>
 <p>Or call the Apify API: <code>POST https://api.apify.com/v2/acts/bosco_labs~us-energy-prices/run-sync-get-dataset-items</code> with the input as JSON body. <strong>Cost:</strong> $0.002 per series returned.</p>
 <p>An empty result (<code>[]</code>) comes with the reason in the run&rsquo;s <code>statusMessage</code>: a refused input (e.g. an unknown name or a bad date) ends the run SUCCEEDED with no result rows (at most one free item naming the problem) and nothing charged, a source that is down ends it FAILED. The sync endpoint returns only the items of a run that succeeded (a FAILED run makes it answer with an HTTP error naming the run ID, not <code>[]</code>); to read the reason, start the run with <code>POST https://api.apify.com/v2/acts/bosco_labs~us-energy-prices/runs?waitForFinish=60</code>, read <code>status</code> and <code>statusMessage</code> from <code>GET https://api.apify.com/v2/actor-runs/&lt;runId&gt;</code>, then the rows from its <code>defaultDatasetId</code> (<a href="https://docs.apify.com/academy/api/run-actor-and-retrieve-data-via-api">Apify docs</a>).</p>
 
 <h2>Input fields</h2>
 <div class="table"><table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-<tr><td><code>series</code></td><td>array</td><td>Which series to fetch, by plain name (case-insensitive), up to 20 per run, e.g. [&quot;gasoline_retail:CA&quot;, &quot;crude_stocks&quot;, &quot;electricity_price:TX:RES&quot;]. Names: gasoline_retail[:&lt;area&gt;] and diesel_retail[:&lt;area&gt;] (USD/gallon, weekly; area US (default), PADD1-PADD5, or CA, CO, FL, MA, MN, NY, OH, TX, WA; diesel US, PADD1-5, CA), electricity_price[:&lt;state&gt;[:&lt;sector&gt;]] (cents/kWh, monthly; state US (default) or a 2-letter code; sector ALL (default), RES, COM, IND, TRA), crude_stocks, spr_stocks, gasoline_stocks, distillate_stocks (thousand barrels, weekly), crude_production (thousand barrels/day, weekly), gas_storage (Bcf, weekly), refinery_utilization (%, weekly). Not offered: WTI/Brent/Henry Hub spot prices (licensed third-party data at EIA). An unknown name ends the run at once with suggestions and costs nothing. Empty = list the catalogue for free.</td></tr>
+<tr><td><code>series</code></td><td>array</td><td>Which series to fetch, by plain name (case-insensitive), up to 20 per run, e.g. [&quot;gasoline_retail:CA&quot;, &quot;crude_stocks&quot;, &quot;electricity_price:TX:RES&quot;]. Names: gasoline_retail[:&lt;area&gt;] and diesel_retail[:&lt;area&gt;] (USD/gallon, weekly; area US (default), PADD1-PADD5, or CA, CO, FL, MA, MN, NY, OH, TX, WA; diesel US, PADD1-5, CA), electricity_price[:&lt;state&gt;[:&lt;sector&gt;]] (cents/kWh, monthly; state US (default) or a 2-letter code; sector ALL (default), RES, COM, IND, TRA), crude_stocks, spr_stocks, gasoline_stocks, distillate_stocks (thousand barrels, weekly), crude_production (thousand barrels/day, weekly), gas_storage (Bcf, weekly), refinery_utilization (%, weekly). Not offered: WTI/Brent/Henry Hub spot prices (licensed third-party data at EIA). An unknown name ends the run at once with suggestions and no series is charged. Empty = list the catalogue for free.</td></tr>
 <tr><td><code>last</code></td><td>integer</td><td>How many of the newest observations to return per series, e.g. 12 (12 weeks of a weekly series). Empty = 12, or with dateFrom every observation in the window (up to 1000). latest_value, previous_value and change are always filled. The price is the same for any number.</td></tr>
 <tr><td><code>dateFrom</code></td><td>string</td><td>First date of the window, YYYY-MM-DD, e.g. &quot;2026-01-01&quot;. For monthly series the month holding the date counts. Empty = no lower bound (only <code>last</code> limits).</td></tr>
 <tr><td><code>dateTo</code></td><td>string</td><td>Last date of the window, YYYY-MM-DD, e.g. &quot;2026-03-15&quot;. With last = 1 you get the value on that date or the last one before it. Empty = up to the latest published value.</td></tr>
 <tr><td><code>mode</code></td><td>string</td><td>&quot;series&quot; (default) fetches the series above. &quot;catalogue&quot; returns one row per supported name pattern with its EIA route, series id, frequency, unit and an example, free of charge.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>How fresh is it?</strong> Live: every call reads the EIA API. Retail gasoline and diesel prices are surveyed on Mondays and published Monday evening or Tuesday. Petroleum stocks, production and refinery use come from the Weekly Petroleum Status Report (Wednesdays), gas storage from the Weekly Natural Gas Storage Report (Thursdays). Monthly electricity prices lag about two months. Federal holidays shift the schedule.</p>
-<p><strong>Why no WTI or Brent price?</strong> See &quot;Not included&quot; above: those are licensed vendor prices.</p>
-<p><strong>Why no diesel price for Texas?</strong> EIA&#x27;s weekly diesel survey covers the US, the five PADD regions and California only; other areas come back as a free error row.</p>
-<p><strong>Do I need an EIA API key?</strong> No. We call EIA with our own key; it never appears in the output or logs.</p>
-<p><strong>Can I republish the values?</strong> EIA data is US government work in the public domain. Name EIA as the source (each row has an <code>attribution</code>), don&#x27;t present changed values as EIA&#x27;s, and don&#x27;t imply EIA endorses you. Our <code>change</code> field is marked as computed by Bosco Labs.</p>
-<p><strong>Personal data?</strong> None. National, regional and state aggregates only.</p>
+<h3>Where does the data come from, and can I republish the values?</h3>
+<p>Every call reads the EIA open-data API (api.eia.gov). EIA data is US government work in the public domain. Name EIA as the source (each row has an <code>attribution</code>), don&#x27;t present changed values as EIA&#x27;s, and don&#x27;t imply EIA endorses you. Our <code>change</code> field is marked as computed by Bosco Labs.</p>
+<h3>How fresh is the data?</h3>
+<p>Live: every call reads the EIA API. Retail gasoline and diesel prices are surveyed on Mondays and published Monday evening or Tuesday. Petroleum stocks, production and refinery use come from the Weekly Petroleum Status Report (Wednesdays), gas storage from the Weekly Natural Gas Storage Report (Thursdays). Monthly electricity prices lag about two months. Federal holidays shift the schedule.</p>
+<h3>Why no WTI or Brent price?</h3>
+<p>See &quot;Not included&quot; above: those are licensed vendor prices.</p>
+<h3>Why no diesel price for Texas?</h3>
+<p>EIA&#x27;s weekly diesel survey covers the US, the five PADD regions and California only; other areas come back as a free error row.</p>
+<h3>Do I need an EIA API key?</h3>
+<p>No. We call EIA with our own key; it never appears in the output or logs.</p>
+<h3>Can I use it from my own app, Make, n8n or Zapier?</h3>
+<p>Yes. It is a normal Apify Actor: call it through the Apify API (see the <code>curl</code> example above) or an Apify integration, and read the dataset as JSON, CSV or Excel.</p>
+<h3>My run returned an <code>error</code> row or stopped at once. What now?</h3>
+<p>An unknown name ends the run with &quot;did you mean&quot; suggestions; run <code>{&quot;mode&quot;: &quot;catalogue&quot;}</code> for every supported name. A row with <code>error</code> means EIA has no data for that series, area or window, or EIA did not answer as expected; in that case the status message says to run again later. Error rows are not charged.</p>
+<h3>Personal data?</h3>
+<p>None. National, regional and state aggregates only.</p>
 <div class="actions"><a class="btn" href="https://apify.com/bosco_labs/us-energy-prices">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>

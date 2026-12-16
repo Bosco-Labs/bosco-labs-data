@@ -15,60 +15,60 @@ Contact: support@boscolabs.dev
 
 ## Companies
 
-- [European Company Check: KYB, Sanctions, VAT, Insolvency](https://boscolabs.dev/counterparty-check.html): Supplier KYB in one call: register status, insolvency notices, sanctions (OFAC, UN, UK, EU), VIES VAT and IBAN check. Registers read directly: UK, NO, SE, BE, FR, FI, EE, PL, IE, CZ, LV, LT, SK. Returns pass, fail, review or unverified with source links. $0.045 per company; failed lookups are free. Price: Apify Store $0.05 per company checked; HTTP API $0.05 per company checked; free when the name is ambiguous, or when a source we asked failed (a daily limit applies). ([Apify Store](https://apify.com/bosco_labs/counterparty-check))
-- [UK & EU Company Lookup: Register, LEI, Officers, Filings](https://boscolabs.dev/company-check.html): Company due diligence in one call: legal name, LEI, status, address, officers, owners and filings from official registers (UK incl. charges and Gazette insolvency, NO, SE, BE, FR, FI, EE, PL, IE, CZ, LV, LT, SK), plus SEC data. Source link on every row. By name, LEI, number, ticker or CIK. Price: Apify Store $0.03 per report; HTTP API $0.03 per company report; free when a source we asked failed (a daily limit applies). ([Apify Store](https://apify.com/bosco_labs/company-check))
-- [EU VAT Number Validation (VIES) & IBAN Validator API](https://boscolabs.dev/vat-iban-check.html): EU VAT number validation live in the official VIES service (valid or not, registered name, address, name match) and an IBAN validator (ISO 13616 check digits, length, bank code, country match). Pass, fail or unverified per check, with the source; unverified and malformed input are free. Price: Apify Store $0.002 per check with a definite answer; HTTP API $0.002 per definite check (VAT number answered by VIES, or a valid IBAN); malformed, failed and unverified are free. ([Apify Store](https://apify.com/bosco_labs/vat-iban-check))
+- [European Company KYB Check: Sanctions, VAT, Insolvency](https://boscolabs.dev/counterparty-check.html): Supplier KYB: register status, insolvency, sanctions screening (OFAC, UN, UK, EU) of company and officers, VIES VAT, IBAN. Look up by name, LEI, CVR or other register number. Registers read: UK, NO, SE, BE, FR, FI, EE, PL, IE, CZ, LV, LT, SK. Source per check. $0.05 per company; failed lookups free. Price: Apify Store $0.05 per company checked (less on Apify's Bronze, Silver and Gold tiers); HTTP API $0.05 per company checked; free when the name is ambiguous, or when a source we asked failed (a daily limit applies). ([Apify Store](https://apify.com/bosco_labs/counterparty-check))
+- [UK & EU Company Lookup: LEI, Status, Officers, Financials](https://boscolabs.dev/company-check.html): Company lookup for KYB and due diligence: legal name, LEI, registration status, address, officers, owners, financials, SEC filings from official registers (UK Companies House, charges, Gazette insolvency; NO, SE, BE, FR, FI, EE, PL, IE, CZ, LV, LT, SK, ES; Danish accounts by CVR). Source per value. Price: Apify Store $0.03 per report; HTTP API $0.03 per company report; free when a source we asked failed (a daily limit applies). ([Apify Store](https://apify.com/bosco_labs/company-check))
+- [EU VAT Number Validation (VIES) & IBAN Validator API](https://boscolabs.dev/vat-iban-check.html): EU VAT number checker with live validation in the official VIES service (valid or not, registered name, address, name match), plus an IBAN validator (ISO 13616 check digits, length, bank code, country match). Pass, fail or unverified per check, with source; malformed and unverified input are free. Price: Apify Store $0.002 per check with a definite answer; HTTP API $0.002 per definite check (VAT number answered by VIES, or a valid IBAN); malformed, failed and unverified are free. ([Apify Store](https://apify.com/bosco_labs/vat-iban-check))
 - [Company Financials API: UK, Denmark (CVR), Norway accounts](https://boscolabs.dev/company-accounts.html): Financials (revenue, profit, equity, assets, cash, employees) of private and public companies from official accounts: UK Companies House, Denmark Erhvervsstyrelsen, Norway Brønnøysund; adds the LEI from GLEIF and a source per value. Price: Apify Store $0.04 per company-year; HTTP API $0.04 per company-year. ([Apify Store](https://apify.com/bosco_labs/company-accounts))
-- [UK Newly Registered Companies API: daily Companies House list](https://boscolabs.dev/uk-new-companies.html): Newly registered UK companies, incorporated on any day (default: yesterday), from the official Companies House API: number, name, type, status, SIC codes with descriptions, registered address and a register link. Filter by SIC prefix (e.g. 56101 restaurants), location and type. No director data. Price: Apify Store $0.002 per company; HTTP API $0.002 per company returned. ([Apify Store](https://apify.com/bosco_labs/uk-new-companies))
-- [Company Jobs Scraper API: Greenhouse, Lever, Ashby job postings](https://boscolabs.dev/company-hiring-signals.html): Is a company (e.g. Stripe) hiring? Open job postings from its public Greenhouse, Lever or Ashby careers board: roles by department, location and remote share, newest and oldest posting dates, top titles, plus job rows with a link each. Look up by company name, domain or board URL. Price: Apify Store $0.005 per company found plus $0.001 per job row; HTTP API $0.001 per unit: a company summary = 5 units ($0.005), a job row = 1 ($0.001); companies without a public job board are free. ([Apify Store](https://apify.com/bosco_labs/company-hiring-signals))
+- [UK Newly Registered Companies by SIC: Companies House API](https://boscolabs.dev/uk-new-companies.html): Newly registered UK companies from the official Companies House API, by incorporation date (default: yesterday): number, name, type, status, SIC codes with descriptions, registered office address and register link. Filter by SIC code (e.g. 56101 restaurants), location and type. No director data. Price: Apify Store $0.002 per company; HTTP API $0.002 per company returned. ([Apify Store](https://apify.com/bosco_labs/uk-new-companies))
+- [Company Jobs Scraper API: Greenhouse, Lever, Ashby job listings](https://boscolabs.dev/company-hiring-signals.html): Company job listings from public Greenhouse, Lever and Ashby careers boards: is a company like Stripe hiring, for what and where? Open roles by department, location and remote share, newest and oldest posting dates, top titles, plus job rows with links. Look up by company name, domain or board URL. Price: Apify Store $0.005 per company found plus $0.001 per job row; HTTP API $0.001 per unit: a company summary = 5 units ($0.005), a job row = 1 ($0.001); companies without a public job board are free. ([Apify Store](https://apify.com/bosco_labs/company-hiring-signals))
 
 ## Compliance & law
 
-- [Sanctions List Screening API: OFAC, UK, EU, UN & US lists](https://boscolabs.dev/sanctions-screening.html): Sanctions list screening and search: is this company, vessel, person or crypto wallet sanctioned? Per name or address (fuzzy, alias-aware): yes/no, the listed entry, aliases, programs, source link, from OFAC SDN and non-SDN, the US Consolidated Screening List, UK, EU and UN Security Council lists. Price: Apify Store $0.01 per name or wallet address screened; HTTP API $0.01 per name or wallet address screened (an address no list could be checked against is free; so is a screen while a list could not be loaded, up to the daily limit; past it that screen is charged and marked incomplete). ([Apify Store](https://apify.com/bosco_labs/sanctions-screening))
-- [EUR-Lex Scraper API: EU law article text, in force, amendments](https://boscolabs.dev/eu-law-lookup.html): EU legal documents from EUR-Lex: the text of an article (e.g. GDPR Article 17) as in force today or on a date, whether the act is in force, what amended it, plus new Official Journal acts. Ask by name (GDPR, AI Act), citation, CELEX or ELI; 24 languages. Official Cellar data, a source link per row. Price: Apify Store $0.005 per act or article returned; HTTP API $0.005 per act or article returned. ([Apify Store](https://apify.com/bosco_labs/eu-law-lookup))
-- [UK & Dutch Law Lookup API: article text by date, in force](https://boscolabs.dev/national-law-lookup.html): The text of a UK section or Dutch article as in force today (or on a date), whether it is in force and what changed it. Ask by citation: "Companies Act 2006 s 172", "BW 7:658", "artikel 13 Wet Vpb 1969". Official legislation.gov.uk and Dutch BWB data with a source link per row. Price: Apify Store $0.01 per article or act returned; HTTP API $0.005 per article or act returned. ([Apify Store](https://apify.com/bosco_labs/national-law-lookup))
+- [Sanctions List Screening & Search API: OFAC, UK, EU, UN](https://boscolabs.dev/sanctions-screening.html): Sanctions list screening and search: is this company, vessel, person or crypto wallet sanctioned? Per name or address (fuzzy, alias-aware): yes/no, the listed entry, aliases, programs, source link, from OFAC SDN and non-SDN, the US Consolidated Screening List, UK, EU and UN Security Council lists. Price: Apify Store $0.01 per name or wallet address screened; HTTP API $0.01 per name or wallet address screened (an address no list could be checked against is free; so is a screen while a list could not be loaded, up to the daily limit; past it that screen is charged and marked incomplete). ([Apify Store](https://apify.com/bosco_labs/sanctions-screening))
+- [EUR-Lex Scraper API: EU legislation, article text, amendments](https://boscolabs.dev/eu-law-lookup.html): EU legislation from EUR-Lex: the text of any article (e.g. GDPR Article 17) as in force today or on a date, whether the act is in force, what amended it, plus new Official Journal acts. Ask by name (GDPR, AI Act), citation, CELEX or ELI; 24 languages. Official Cellar data, a source link per row. Price: Apify Store $0.005 per act or article returned; HTTP API $0.005 per act or article returned. ([Apify Store](https://apify.com/bosco_labs/eu-law-lookup))
+- [UK Legislation Scraper & Dutch Law API: section text by date](https://boscolabs.dev/national-law-lookup.html): UK legislation and Dutch law by citation: the text of a section or article as in force today or on a date, whether it is in force and what amended it. Ask "Companies Act 2006 s 172" or "BW 7:658". Official legislation.gov.uk and Dutch BWB data, with a source link per row. Price: Apify Store $0.005 per article or act returned; HTTP API $0.005 per article or act returned. ([Apify Store](https://apify.com/bosco_labs/national-law-lookup))
 - [Dutch Case Law API (Rechtspraak): court rulings by ECLI](https://boscolabs.dev/dutch-case-law.html): Dutch court rulings (uitspraken) by ECLI or by keyword, court and date: case numbers, legal area, summary (inhoudsindicatie), appeal/cassation links, law references, full text on request. Hoge Raad (Supreme Court), Raad van State, appeal and district courts. Official Rechtspraak Open Data, sourced. Price: Apify Store $0.005 per decision returned; HTTP API $0.005 per court decision returned. ([Apify Store](https://apify.com/bosco_labs/dutch-case-law))
-- [Federal Register & eCFR API: CFR text as of a date, changes](https://boscolabs.dev/us-federal-rules.html): Federal Register documents and Code of Federal Regulations (eCFR) text: a CFR section as in force today or on any date, its amendment history and the rules that changed it; what changed in a CFR part since a date; Federal Register search by agency or number. Official data, a source link per row. Price: Apify Store $0.005 per section, $0.002 per document; HTTP API $0.001 per unit: a CFR section with text = 5 units ($0.005), a Federal Register document = 2 ($0.002); rows without text are free. ([Apify Store](https://apify.com/bosco_labs/us-federal-rules))
-- [Product Recall Check API: CPSC, NHTSA, FDA & EU Safety Gate](https://boscolabs.dev/product-recalls.html): Recalled yes/no, with each recall's date, hazard, remedy and official link, for a product name, brand, model, UPC/EAN or VIN. Checks US CPSC, NHTSA vehicle recalls, FDA enforcement reports (food, drugs, devices) and EU Safety Gate in one call. Lists every source checked. Price: Apify Store $0.005 per product checked; HTTP API $0.005 per product checked (every source answered). ([Apify Store](https://apify.com/bosco_labs/product-recalls))
-- [HTS Code Duty Lookup API: US Harmonized Tariff Schedule & UK](https://boscolabs.dev/tariff-lookup.html): US import duty rate for an HTS code (e.g. 8712.00.15) from the official USITC Harmonized Tariff Schedule: general (MFN), special and column 2 rates, Chapter 99 references, source link. UK commodity codes too (HMRC, with VAT). Or a product description in, 5 candidate codes out. $0.005 per code. Price: Apify Store $0.005 per lookup or search; HTTP API $0.005 per code lookup or code search (US or UK). ([Apify Store](https://apify.com/bosco_labs/tariff-lookup))
+- [eCFR Code of Federal Regulations & Federal Register API](https://boscolabs.dev/us-federal-rules.html): Code of Federal Regulations (eCFR) text and Federal Register documents: a CFR section as in force today or on any date since 2017, its amendments and the rules behind each change; what changed in a CFR part since a date; Federal Register search by agency, words or number. A source link per row. Price: Apify Store $0.005 per section, $0.002 per document; HTTP API $0.001 per unit: a CFR section with text = 5 units ($0.005), a Federal Register document = 2 ($0.002); rows without text are free. ([Apify Store](https://apify.com/bosco_labs/us-federal-rules))
+- [Product Recall Check API: CPSC, NHTSA, FDA & EU Safety Gate](https://boscolabs.dev/product-recalls.html): Product recall check for a product name, brand, model, UPC/EAN or VIN: recalled yes/no with each recall's date, hazard, remedy and official link. Searches US CPSC product recalls, NHTSA vehicle recalls, FDA enforcement reports (food, drugs, devices) and EU Safety Gate alerts in one call. Price: Apify Store $0.005 per product checked; HTTP API $0.005 per product checked (every source answered). ([Apify Store](https://apify.com/bosco_labs/product-recalls))
+- [HTS Code Duty Lookup API: US Harmonized Tariff Schedule & UK](https://boscolabs.dev/tariff-lookup.html): US import duty rate for an HTS code (e.g. 8712.00.15) from the official USITC Harmonized Tariff Schedule: general (MFN), special and column 2 rates, Chapter 99 references, source link. UK commodity codes too (HMRC, with VAT). Or describe a product: up to 5 candidate codes. $0.005 a lookup or search. Price: Apify Store $0.005 per lookup or search; HTTP API $0.005 per code lookup or code search (US or UK). ([Apify Store](https://apify.com/bosco_labs/tariff-lookup))
 - [Wallet Sanctions Screening](https://boscolabs.dev/wallet-screening.html): screen crypto wallet addresses (such as the payer of an x402 payment) against OFAC's published digital currency addresses; exact match, source link per row. Price: $0.01 per call for up to 5 wallet addresses, then $0.002 each up to 10, then $0.0005 each (100 addresses $0.065, 1,000 addresses $0.515). Same rules as the addresses of sanctions-screening: an address no list could be checked against is free and does not count; so is a screen while a list could not be loaded, up to the daily limit; past it that screen is charged and marked incomplete. (HTTP API and MCP)
 
 ## Finance & SEC
 
-- [SEC Insider Trading API (Form 4): stock transactions since 2006](https://boscolabs.dev/sec-insider-trades.html): Every insider purchase and sale reported on SEC Form 4 (directors, officers, 10% owners), from official EDGAR filings, 2006 to today, with cluster-buy and cluster-sell signals; filter by ticker, CIK, transaction code, role, value and date. Price: Apify Store $0.0018 per transaction row and $0.02 per cluster signal; HTTP API $0.0002 per unit: a Form 4 transaction = 9 units ($0.0018), a cluster signal = 100 ($0.02). ([Apify Store](https://apify.com/bosco_labs/sec-insider-trades))
-- [SEC EDGAR Filings Scraper & API: 8-K, 10-K, 10-Q since 1994](https://boscolabs.dev/sec-filings-feed.html): SEC EDGAR filings (8-K, 10-K, 10-Q, S-1, 13D, 13G, Form 4 and every other form) for any company or the whole market, live or back to 1994, from the SEC's own feeds; 8-K item codes and earnings releases (Item 2.02); links to each filing, not its text. Price: Apify Store $0.001 per filing; HTTP API $0.001 per filing. ([Apify Store](https://apify.com/bosco_labs/sec-filings-feed))
+- [SEC Insider Trading API (Form 4): stock transactions since 2006](https://boscolabs.dev/sec-insider-trades.html): Every insider purchase and sale reported on SEC Form 4 (directors, officers, 10% owners), from official EDGAR filings, 2006 to today, with cluster-buy and cluster-sell signals; filter by ticker, CIK, transaction code, role, value and date. Price: Apify Store $0.0018 per transaction row and $0.02 per cluster signal plus $0.00005 per run; HTTP API $0.0002 per unit: a Form 4 transaction = 9 units ($0.0018), a cluster signal = 100 ($0.02). ([Apify Store](https://apify.com/bosco_labs/sec-insider-trades))
+- [SEC EDGAR Filings Scraper & API: 8-K, 10-K, 10-Q since 1994](https://boscolabs.dev/sec-filings-feed.html): SEC EDGAR filings (8-K, 10-K, 10-Q, S-1, 13D, 13G, Form 4 and every other form) for any company or the whole market, live or back to 1994, from the SEC's own feeds; 8-K item codes and earnings releases (Item 2.02); links to each filing, not its text. Price: Apify Store $0.001 per filing plus Apify's $0.00005 start event per run; HTTP API $0.001 per filing. ([Apify Store](https://apify.com/bosco_labs/sec-filings-feed))
 - [Congress Stock Trades API: US House STOCK Act since 2014](https://boscolabs.dev/us-house-trades.html): Congress stock trades: stock, option, fund and bond trades that US House members disclose in STOCK Act Periodic Transaction Reports, from the Clerk of the House's official filings since January 2014 (no Senate); ticker, amount range, owner, days to disclose. Price: Apify Store $0.0018 per trade; HTTP API $0.0018 per PTR transaction. ([Apify Store](https://apify.com/bosco_labs/us-house-trades))
-- [SEC 13F Holdings & Changes API: funds, ETFs, 13D/13G, Form 144](https://boscolabs.dev/sec-ownership.html): 13F holdings of any fund manager (e.g. Berkshire Hathaway, by name or CIK) with quarter-over-quarter changes per position: new, increased, decreased, closed. Also mutual fund/ETF N-PORT holdings, funds holding a ticker, 13D/13G 5%+ stakes and Form 144 sales. Official SEC filings, $0.0018 per row. Price: Apify Store $0.0018 per row, plus $0.01 per "who holds this stock" search (13F or N-PORT data set); HTTP API $0.0018 per holding, holder or filing row (one fund or company per call). ([Apify Store](https://apify.com/bosco_labs/sec-ownership))
-- [SEC EDGAR Financials API: financial statements, cash flow, 10-K](https://boscolabs.dev/sec-company-financials.html): Company financial statements and fundamentals from SEC EDGAR XBRL data (10-K, 10-Q, 20-F): annual or quarterly income statement (revenue, net income, EPS), balance sheet, cash flow, free cash flow and margins, 2009 to date, by ticker or CIK. Each value cites its XBRL tag and filing. Q4 derived. Price: Apify Store $0.005 per company-period row; HTTP API $0.005 per company-period row. ([Apify Store](https://apify.com/bosco_labs/sec-company-financials))
-- [US Stock Screener API: SEC financial data, revenue, net margin](https://boscolabs.dev/sec-company-screen.html): Find US companies by financials, e.g. revenue over $1B and net margin above 20% last year: screens every SEC filer on revenue, net income, margins, cash flow, assets and 30 more metrics (SEC XBRL) for one year or quarter, sorted. Each value cites its SEC filing. $0.002 per company. Price: Apify Store $0.002 per company returned; HTTP API $0.002 per company returned. ([Apify Store](https://apify.com/bosco_labs/sec-company-screen))
+- [SEC 13F Holdings & Changes API: funds, ETFs, 13D/13G, Form 144](https://boscolabs.dev/sec-ownership.html): 13F institutional holdings of any fund manager (e.g. Berkshire Hathaway, by name or CIK) with quarter-over-quarter changes: new, increased, decreased, closed. Also mutual fund/ETF N-PORT holdings, funds holding a ticker, 13D/13G 5%+ stakes and Form 144 sales. Official SEC filings, $0.0018 per row. Price: Apify Store $0.0018 per row, plus $0.01 per "who holds this stock" search (13F or N-PORT data set); HTTP API $0.0018 per holding, holder or filing row (one fund or company per call). ([Apify Store](https://apify.com/bosco_labs/sec-ownership))
+- [SEC EDGAR Financials API: income statement, cash flow, 10-K](https://boscolabs.dev/sec-company-financials.html): Company financial statements and fundamentals from SEC EDGAR XBRL data (10-K, 10-Q, 20-F): annual or quarterly income statement (revenue, net income, EPS), balance sheet, cash flow, free cash flow and margins, 2009 to date, by ticker or CIK. Each value cites its XBRL tag and filing. Q4 derived. Price: Apify Store $0.005 per company-period row; HTTP API $0.005 per company-period row. ([Apify Store](https://apify.com/bosco_labs/sec-company-financials))
+- [US Stock Screener API: SEC EDGAR financial data, net margin](https://boscolabs.dev/sec-company-screen.html): Stock screener API for every US SEC filer: filter and rank companies on 36 income statement, balance sheet, cash flow and margin metrics from SEC EDGAR XBRL data, e.g. revenue over $1B and net margin above 20% in a year or quarter. Each value cites its SEC filing. $0.002 per company. Price: Apify Store $0.002 per company returned; HTTP API $0.002 per company returned. ([Apify Store](https://apify.com/bosco_labs/sec-company-screen))
 - [EU Annual Reports API (ESEF): XBRL financial statements](https://boscolabs.dev/esef-annual-reports.html): Normalized key financials (revenue, EBIT, EBITDA, net income, EPS, assets, equity, cash flows, margins, growth) of European listed companies from official ESEF annual reports via filings.xbrl.org; 28 countries; every value linked to its XBRL fact. Price: Apify Store $0.01 per run plus $0.05 per annual report; raw XBRL fact rows, if switched on, $0.0005 each; HTTP API $0.05 per annual report. ([Apify Store](https://apify.com/bosco_labs/esef-annual-reports))
-- [ISIN, LEI, CIK, FIGI & Ticker Resolver API (crosswalk)](https://boscolabs.dev/identifier-resolver.html): Issuer legal name, LEI, CIK, tickers, ISINs, FIGIs, CFI code and EU trading venues for one ISIN, LEI, CIK, ticker, FIGI or company name. Check digits validated first; a source URL per value. Data from GLEIF, OpenFIGI, SEC and ESMA FIRDS. Price: Apify Store $0.002 per resolved identifier; HTTP API $0.002 per identifier resolved. ([Apify Store](https://apify.com/bosco_labs/identifier-resolver))
+- [ISIN, LEI, CIK, FIGI & Ticker Lookup API: identifier mapping](https://boscolabs.dev/identifier-resolver.html): Issuer legal name, LEI, CIK, tickers, ISINs, FIGIs, CFI code and EU trading venues for one ISIN, LEI, CIK, ticker, FIGI or company name: ISIN to LEI, ticker to CIK, LEI to ISINs. Check digits validated first; a source URL per value. Data from GLEIF, OpenFIGI, SEC and ESMA FIRDS. Price: Apify Store $0.002 per resolved identifier; HTTP API $0.002 per identifier resolved. ([Apify Store](https://apify.com/bosco_labs/identifier-resolver))
 
 ## Government & procurement
 
-- [EU Tenders API (TED): public procurement & contract awards](https://boscolabs.dev/eu-tenders.html): EU public procurement notices from TED (Tenders Electronic Daily), the EU's official tenders journal: open calls with deadlines, contract awards with winners and values, prior information; EU, EEA and more, since 2016; filter by keyword, country, CPV code, notice type, date, EUR value. Price: Apify Store $0.002 per notice; HTTP API $0.002 per TED notice. ([Apify Store](https://apify.com/bosco_labs/eu-tenders))
-- [Pentagon / DoD Contract Awards API: winners, amounts, tickers](https://boscolabs.dev/dod-contract-awards.html): US Department of Defense contract awards of $7.5M or more the same evening they are announced, plus USAspending.gov history since FY2008 (any federal agency); winner, amount, service, NAICS/PSC, matched to a US stock ticker with SEC shares outstanding. Price: Apify Store $0.005 per award row; HTTP API $0.005 per award row (USAspending history). ([Apify Store](https://apify.com/bosco_labs/dod-contract-awards))
-- [USAspending Federal Awards API: contracts & grants by recipient](https://boscolabs.dev/us-federal-awards.html): US government contracts, grants and loans by recipient company or stock ticker, every agency, from USAspending.gov: winner, UEI, parent company, agency, amounts, dates, NAICS/PSC/assistance listing, place of performance and a source link. Filter by company, ticker, agency, keyword, state, date. Price: Apify Store $0.004 per award row; HTTP API $0.004 per award row. ([Apify Store](https://apify.com/bosco_labs/us-federal-awards))
+- [TED EU Tenders API: government procurement & contract awards](https://boscolabs.dev/eu-tenders.html): EU public procurement notices from TED (Tenders Electronic Daily), the EU's official tenders journal: open calls with deadlines, contract awards with winners and values, prior information; EU, EEA and more, since 2016; filter by keyword, country, CPV code, notice type, date, EUR value. Price: Apify Store $0.002 per notice plus $0.00005 per run; HTTP API $0.002 per TED notice. ([Apify Store](https://apify.com/bosco_labs/eu-tenders))
+- [Pentagon & DoD Defense Contract Awards: daily, with tickers](https://boscolabs.dev/dod-contract-awards.html): US Department of Defense contract awards of $7.5M or more the same evening they are announced, plus USAspending.gov history since FY2008 (any federal agency); winner, amount, service, NAICS/PSC, matched to a US stock ticker with SEC shares outstanding. Price: Apify Store $0.005 per award row; HTTP API $0.005 per award row (USAspending history). ([Apify Store](https://apify.com/bosco_labs/dod-contract-awards))
+- [USAspending Federal Awards API: contracts & grants by recipient](https://boscolabs.dev/us-federal-awards.html): US federal spending data from USAspending.gov: government contracts, grants and loans from every agency, by company, UEI or stock ticker. Each award: winner, parent company, agency, amounts, dates, NAICS/PSC/assistance listing, place of performance, source link. Filter by keyword, state, date. Price: Apify Store $0.004 per award row; HTTP API $0.004 per award row. ([Apify Store](https://apify.com/bosco_labs/us-federal-awards))
 
 ## Macro, health & places
 
-- [ECB Rates & Euro Inflation API: policy rates, FX, €STR, HICP](https://boscolabs.dev/eu-rates-inflation.html): Latest value, previous value, change and recent history of ECB policy rates, euro reference FX rates, €STR, euro-area and national bond yields, and Eurostat HICP inflation. Ask by plain name (ecb_deposit_rate, eur_fx:USD, hicp:NL), no SDMX keys. Official data, a source link per series. Price: Apify Store $0.002 per series returned; HTTP API $0.002 per series returned (catalogue free). ([Apify Store](https://apify.com/bosco_labs/eu-rates-inflation))
+- [ECB Rates & Euro Inflation API: deposit rate, FX, €STR, HICP](https://boscolabs.dev/eu-rates-inflation.html): ECB interest rates and eurozone inflation by plain name: deposit facility, main refinancing and marginal lending rates, €STR, euro FX reference rates, government bond yields and Eurostat HICP inflation for every EU country. Latest value, previous value, change, history and a source link per series. Price: Apify Store $0.002 per series returned; HTTP API $0.002 per series returned (catalogue free). ([Apify Store](https://apify.com/bosco_labs/eu-rates-inflation))
 - [ClinicalTrials.gov Scraper & API: clinical trials, NCT lookup](https://boscolabs.dev/clinical-trials.html): Clinical trials from ClinicalTrials.gov as compact JSON rows: status, phase, sponsor, conditions, interventions, enrollment, start and primary completion dates, countries, outcomes, results. Search by condition, drug, sponsor, phase, recruiting status, country and dates, or look up NCT numbers. Price: Apify Store $0.004 per trial; HTTP API $0.004 per trial. ([Apify Store](https://apify.com/bosco_labs/clinical-trials))
-- [Drug Safety API: FDA adverse events, side effects, shortages](https://boscolabs.dev/drug-safety.html): Drug safety dossier for one drug name as one sourced JSON row: most reported side effects (FDA FAERS adverse events), boxed warning, indications, US recalls and shortages (openFDA), EU authorisation, EPAR link and EU shortages (EMA). Or one cheaper sub-query. Not medical advice. Price: Apify Store $0.02 per dossier or $0.004 per single-section query; HTTP API $0.004 per sub-query; a full dossier = 5 units ($0.02); partial answers are free. ([Apify Store](https://apify.com/bosco_labs/drug-safety))
-- [Dutch Address Lookup API: BAG postcode, geocode & building data](https://boscolabs.dev/dutch-address-lookup.html): Validates and geocodes Dutch addresses against the official BAG register (via PDOK): postcode, BAG ids, WGS84 + RD coordinates, construction year, use, floor area and building status. Free text, postcode + house number (or range) or BAG ids; up to 100 per run. Unmatched inputs are free. Price: Apify Store $0.002 per resolved address; HTTP API $0.002 per address resolved (unresolved inputs are free). ([Apify Store](https://apify.com/bosco_labs/dutch-address-lookup))
-- [Weather Forecast API: hourly + daily by city or lat/lon](https://boscolabs.dev/weather-forecast.html): Weather forecast for up to 50 places or coordinates, up to 10 days: hourly temperature, rain, wind, gusts, clouds and humidity plus a daily summary in local time. Source MET Norway (CC BY 4.0), cached per its terms. Unknown places are free. Price: Apify Store $0.0015 per location forecast. ([Apify Store](https://apify.com/bosco_labs/weather-forecast))
-- [US Energy Prices API (EIA): gasoline, diesel, power, stocks](https://boscolabs.dev/us-energy-prices.html): Latest value, change and history of official US energy data from the EIA: weekly gasoline and diesel prices by state, monthly electricity prices by state and sector, crude, fuel and gas stocks, oil output, refinery use. Ask by plain name (gasoline_retail:CA). A source link per series. Price: Apify Store $0.002 per series returned. ([Apify Store](https://apify.com/bosco_labs/us-energy-prices))
+- [Drug Safety API: FDA adverse events, recalls, shortages](https://boscolabs.dev/drug-safety.html): Drug safety data for one drug name as one sourced JSON row: top FDA adverse events (FAERS side effect counts), boxed warning, indications, US drug recalls and shortages (openFDA), EU authorisation, EPAR link and EU shortages (EMA). Or one cheaper sub-query. Not medical advice. Price: Apify Store $0.02 per dossier or $0.004 per single-section query; HTTP API $0.004 per sub-query; a full dossier = 5 units ($0.02); partial answers are free. ([Apify Store](https://apify.com/bosco_labs/drug-safety))
+- [Dutch Address Lookup API: BAG postcode validation & geocoding](https://boscolabs.dev/dutch-address-lookup.html): Netherlands address validation and geocoding against the official BAG register (via PDOK): postcode, BAG ids, WGS84 + RD coordinates, construction year, use, floor area and building status. Input: free text, postcode + house number (or range) or BAG id; up to 100 per run. Unmatched inputs are free. Price: Apify Store $0.002 per resolved address; HTTP API $0.002 per address resolved (unresolved inputs are free). ([Apify Store](https://apify.com/bosco_labs/dutch-address-lookup))
+- [Hourly Weather Forecast API: by city or lat/lon + daily](https://boscolabs.dev/weather-forecast.html): Hourly weather forecast for up to 50 cities, towns or lat/lon coordinates, up to 10 days ahead: temperature, rain, wind, clouds, humidity and pressure, plus a daily summary in local time. Source MET Norway (CC BY 4.0), cached per its terms. Unknown places and MET Norway outages are free. Price: Apify Store $0.0015 per location forecast. ([Apify Store](https://apify.com/bosco_labs/weather-forecast))
+- [US Energy Prices API (EIA): gasoline, diesel, power, stocks](https://boscolabs.dev/us-energy-prices.html): US energy data from the U.S. Energy Information Administration (EIA), by plain name: weekly gasoline and diesel prices for the US, regions and states, monthly electricity prices by state and sector, crude oil, fuel and gas stocks, oil output, refinery use. Latest value, change and history. Price: Apify Store $0.002 per series returned. ([Apify Store](https://apify.com/bosco_labs/us-energy-prices))
 
 ## Software security
 
-- [Package Vulnerability Check API: npm, PyPI, CVE, safe upgrade](https://boscolabs.dev/package-vulns.html): Is an npm, PyPI, Maven, Go, crates.io, NuGet, RubyGems or Packagist package version vulnerable? Known CVE/GHSA vulnerabilities with severity, CVSS, fixed versions, CISA KEV exploited status, EPSS score and the lowest safe upgrade; or one CVE id in. From OSV.dev, CISA KEV and FIRST EPSS, sourced. Price: Apify Store $0.005 per answer; HTTP API $0.005 per package version or CVE answered. ([Apify Store](https://apify.com/bosco_labs/package-vulns))
+- [Package Vulnerability Scanner API: npm, PyPI, CVE lookup](https://boscolabs.dev/package-vulns.html): Package vulnerability scanner and CVE lookup for npm, PyPI, Maven, Go, crates.io, NuGet, RubyGems and Packagist: known CVE/GHSA vulnerabilities per version with CVSS, fixed versions and the lowest safe upgrade from the OSV.dev vulnerability database, plus CISA KEV exploited status and EPSS score. Price: Apify Store $0.005 per answer; HTTP API $0.005 per package version or CVE answered. ([Apify Store](https://apify.com/bosco_labs/package-vulns))
 
 ## Data tools
 
-- [PDF Table Extractor & PDF to JSON API: text, tables, metadata](https://boscolabs.dev/pdf-to-data.html): PDF table extractor and text parser: tables as JSON rows with a header guess, per-page markdown text in reading order, title, author and dates, from 1-20 public PDF URLs or a base64 file. Processed in memory, never stored. $0.0005 per page with text; scanned pages are flagged and free. Price: Apify Store $0.0005 per page with text. ([Apify Store](https://apify.com/bosco_labs/pdf-to-data))
-- [Deduplicate & Merge Apify Datasets: remove duplicate items](https://boscolabs.dev/dataset-dedup.html): Deduplicate and merge one or more Apify datasets (or a pasted JSON array): removes duplicate items by any fields (dot paths allowed) or by the whole item, keeping the first or last occurrence; streams millions of items with constant memory. Price: Apify Store $0.00015 per unique item written (duplicates are free). ([Apify Store](https://apify.com/bosco_labs/dataset-dedup))
-- [Scraper Change Monitor: price & website changes + Slack alerts](https://boscolabs.dev/dataset-change-monitor.html): Website change detection for any scraper: compare each run with the previous one and get only new, changed and removed items (new products, price changes), matched by your key fields (e.g. url). Slack notification, Discord, Telegram, email or webhook alert per run. Add it as an integration. Price: Apify Store $0.001 per change reported. ([Apify Store](https://apify.com/bosco_labs/dataset-change-monitor))
-- [Google Sheets Export: send any Apify dataset to a spreadsheet](https://boscolabs.dev/sheets-export.html): Export any Apify dataset to Google Sheets: replace a tab or append rows, with nested fields as columns and your header kept; writes with your own Google service account key and retries Google rate limits. Price: Apify Store $0.00015 per row exported. ([Apify Store](https://apify.com/bosco_labs/sheets-export))
+- [PDF Table Extractor & PDF to JSON API: text, tables, metadata](https://boscolabs.dev/pdf-to-data.html): PDF table extractor and text parser: extract tables from 1-20 public PDF URLs (or a base64 file) as JSON rows with a header guess, plus per-page markdown text in reading order, title, author and dates. Processed in memory, never stored. $0.0005 per page with text; scanned pages are free. Price: Apify Store $0.0005 per page with text. ([Apify Store](https://apify.com/bosco_labs/pdf-to-data))
+- [Merge & Deduplicate Datasets: remove duplicate items](https://boscolabs.dev/dataset-dedup.html): Deduplicate and merge one or more Apify datasets (or a pasted JSON array): removes duplicate items by any fields (dot paths allowed) or by the whole item, keeping the first or last occurrence; streams millions of items with constant memory. Price: Apify Store $0.00015 per unique item written (duplicates are free) plus $0.00005 per run. ([Apify Store](https://apify.com/bosco_labs/dataset-dedup))
+- [Scraper Change Monitor: new products & prices + Slack alerts](https://boscolabs.dev/dataset-change-monitor.html): Change monitor for any Apify scraper: compares each run with the previous one and returns only new, changed and (optionally) removed items: new products, price and stock changes, new listings. Matched by key fields such as url. Slack, Discord, Telegram, email or webhook alert; use as an integration. Price: Apify Store $0.001 per change reported. ([Apify Store](https://apify.com/bosco_labs/dataset-change-monitor))
+- [Export Apify Dataset to Google Sheets: append or replace](https://boscolabs.dev/sheets-export.html): Export any Apify dataset to Google Sheets: replace a tab or append rows, with nested fields as columns and your header kept; writes with your own Google service account key and retries Google rate limits. Price: Apify Store $0.00015 per row exported. ([Apify Store](https://apify.com/bosco_labs/sheets-export))
 
 ## Questions and comparisons
 
@@ -269,15 +269,15 @@ Contact: support@boscolabs.dev
 - `tariff-lookup`: $0.005 per code lookup or code search (US or UK) (max 1 code or 5 candidates).
 - Free partial answers: A company check or report where a source we asked timed out, failed or asked us to slow down is free, and you still get the partial answer with those sources in `failed_sources`: up to 20 such free partial answers per API key per UTC day (x402 payers share one such allowance). After that such an answer is not checked and not charged, and the message says when the count resets at 00:00 UTC. In counterparty-check the free sanctions screen of a name that is ambiguous or that no source knows counts as one of them too; past the limit that name is not screened. So does a sanctions-screening name or address screened free because a list you asked for could not be loaded; past the limit it is charged at the normal price and still says complete: false, naming the lists not checked. Charged answers are never limited.
 
-## European Company Check: KYB, Sanctions, VAT, Insolvency
+## European Company KYB Check: Sanctions, VAT, Insolvency
 
 Docs: https://boscolabs.dev/counterparty-check.html
 Apify Store: https://apify.com/bosco_labs/counterparty-check
 MCP: https://mcp.apify.com?tools=bosco_labs/counterparty-check
-Price: Apify Store $0.05 per company checked; HTTP API $0.05 per company checked; free when the name is ambiguous, or when a source we asked failed (a daily limit applies)
+Price: Apify Store $0.05 per company checked (less on Apify's Bronze, Silver and Gold tiers); HTTP API $0.05 per company checked; free when the name is ambiguous, or when a source we asked failed (a daily limit applies)
 API: POST https://api.boscolabs.dev/v1/counterparty-check, $0.05 per company checked; free when the name is ambiguous, or when a source we asked failed (a daily limit applies) (max 10 companies (companies))
 
-Supplier KYB in one call: register status, insolvency notices, sanctions (OFAC, UN, UK, EU), VIES VAT and IBAN check. Registers read directly: UK, NO, SE, BE, FR, FI, EE, PL, IE, CZ, LV, LT, SK. Returns pass, fail, review or unverified with source links. $0.045 per company; failed lookups are free.
+Supplier KYB: register status, insolvency, sanctions screening (OFAC, UN, UK, EU) of company and officers, VIES VAT, IBAN. Look up by name, LEI, CVR or other register number. Registers read: UK, NO, SE, BE, FR, FI, EE, PL, IE, CZ, LV, LT, SK. Source per check. $0.05 per company; failed lookups free.
 
 Example questions:
 
@@ -290,8 +290,8 @@ Example questions:
 - `vatNumber` (string): The VAT number the counterparty gave you, with its country prefix, e.g. "DK24256790". Checked live in VIES (valid or not, registered name) and matched against the register's name and country. Empty = the VAT number the register lists, if any (Estonia, Czech Republic; Poland: PL + the NIP in KRS, where a VIES "not valid" is unverified, not a fail); otherwise the VAT check is unverified.
 - `iban` (string): The bank account the counterparty wants to be paid on, e.g. "DK5000400440116243". Checked offline: length, layout and ISO 13616 check digits, bank code, and whether its country matches the company's. No bank is contacted, so it does not prove who holds the account.
 - `walletAddresses` (array): Wallet addresses the counterparty wants to be paid on, e.g. ["0x7FF9cFad3877F21d41Da833E2F775dB0569eE3D9"]. Each is matched exactly against the addresses OFAC lists. At most 10.
-- `compact` (boolean): Return a summary of each company, roughly a quarter to a third of the size of the full answer: identity, the verdict counts, every check's status with one source_url and a short reason. Officers, filings and the sanctions and VAT detail are left out. Same price and the same charging rules; the default answer is unchanged.
-- `companies` (array): Check a list of companies in one run instead of `query`: up to 10 companies, each a name or number ("Tesco PLC") or an object with the fields above, e.g. ["Tesco PLC", {"query": "Novo Nordisk A/S", "country": "DK", "vatNumber": "DK24256790"}, {"query": "00445790", "country": "GB"}]. One row per company, priced like a single check ($0.05 per company checked); an ambiguous name, or a company no source knows or that does not answer in time, is a row that costs nothing. Leave `query` empty when you use this.
+- `compact` (boolean): Return a summary of each company, roughly a quarter to a third of the size of the full answer: identity, the verdict counts, every check's status with one source_url and a short reason. Officers, filings and the sanctions and VAT detail are left out. Same price and the same charging rules; the default answer is unchanged. E.g. `true` for an agent that only needs the verdicts.
+- `companies` (array): Check a list of companies in one run instead of `query`: up to 10 companies, each a name or number ("Tesco PLC") or an object with the fields above, e.g. ["Tesco PLC", {"query": "Novo Nordisk A/S", "country": "DK", "vatNumber": "DK24256790"}, {"query": "00445790", "country": "GB"}]. One row per company, priced like a single check (one charge per company checked); an ambiguous name, or a company no source knows or that does not answer in time, is a row that costs nothing. Leave `query` empty when you use this.
 
 ### Output fields
 
@@ -325,7 +325,7 @@ Example questions:
 { "query": "24256790", "country": "DK", "vatNumber": "DK24256790", "iban": "DK5000400440116243" }
 ```
 
-## UK & EU Company Lookup: Register, LEI, Officers, Filings
+## UK & EU Company Lookup: LEI, Status, Officers, Financials
 
 Docs: https://boscolabs.dev/company-check.html
 Apify Store: https://apify.com/bosco_labs/company-check
@@ -333,7 +333,7 @@ MCP: https://mcp.apify.com?tools=bosco_labs/company-check
 Price: Apify Store $0.03 per report; HTTP API $0.03 per company report; free when a source we asked failed (a daily limit applies)
 API: POST https://api.boscolabs.dev/v1/company-check, $0.03 per company report; free when a source we asked failed (a daily limit applies) (max 1 report)
 
-Company due diligence in one call: legal name, LEI, status, address, officers, owners and filings from official registers (UK incl. charges and Gazette insolvency, NO, SE, BE, FR, FI, EE, PL, IE, CZ, LV, LT, SK), plus SEC data. Source link on every row. By name, LEI, number, ticker or CIK.
+Company lookup for KYB and due diligence: legal name, LEI, registration status, address, officers, owners, financials, SEC filings from official registers (UK Companies House, charges, Gazette insolvency; NO, SE, BE, FR, FI, EE, PL, IE, CZ, LV, LT, SK, ES; Danish accounts by CVR). Source per value.
 
 Example questions:
 
@@ -382,7 +382,7 @@ MCP: https://mcp.apify.com?tools=bosco_labs/vat-iban-check
 Price: Apify Store $0.002 per check with a definite answer; HTTP API $0.002 per definite check (VAT number answered by VIES, or a valid IBAN); malformed, failed and unverified are free
 API: POST https://api.boscolabs.dev/v1/vat-iban-check, $0.002 per definite check (VAT number answered by VIES, or a valid IBAN); malformed, failed and unverified are free (max 10 VAT numbers and 50 IBANs)
 
-EU VAT number validation live in the official VIES service (valid or not, registered name, address, name match) and an IBAN validator (ISO 13616 check digits, length, bank code, country match). Pass, fail or unverified per check, with the source; unverified and malformed input are free.
+EU VAT number checker with live validation in the official VIES service (valid or not, registered name, address, name match), plus an IBAN validator (ISO 13616 check digits, length, bank code, country match). Pass, fail or unverified per check, with source; malformed and unverified input are free.
 
 Example questions:
 
@@ -442,7 +442,7 @@ MCP: https://mcp.apify.com?tools=bosco_labs/company-accounts
 Price: Apify Store $0.04 per company-year; HTTP API $0.04 per company-year
 API: POST https://api.boscolabs.dev/v1/company-accounts, $0.04 per company-year (max 5 companies, 10 years per country (maxResults))
 
-Revenue, profit, equity, cash and employees per year from official annual reports, private companies too: Denmark by CVR number (all years), UK by Companies House number (all digital years), Norway by org number (3 years). LEI and a source per figure. $0.04 per company-year.
+Revenue, profit, equity, cash and employees per year from official annual reports of Danish, UK and Norwegian companies, private ones too. By CVR number (all years), Companies House number (all digital years) or org number (3 years). LEI and source per figure. $0.04 per company-year.
 
 Coverage: UK: accounts filed electronically with Companies House in the last ~60 days. Denmark: every annual report filed digitally with Erhvervsstyrelsen, all years. Norway: the last 3 fiscal years of every company that files accounts with the Brønnøysund Register (company accounts, not group accounts). Belgium only when the Actor owner has configured access. LEI looked up at GLEIF.
 
@@ -509,7 +509,7 @@ Example questions:
 { "countries": ["GB", "DK", "NO"], "companyNumbers": ["03117531"], "cvrNumbers": ["24256790"], "orgNumbers": ["923609016"], "maxResults": 10 }
 ```
 
-## UK Newly Registered Companies API: daily Companies House list
+## UK Newly Registered Companies by SIC: Companies House API
 
 Docs: https://boscolabs.dev/uk-new-companies.html
 Apify Store: https://apify.com/bosco_labs/uk-new-companies
@@ -517,17 +517,18 @@ MCP: https://mcp.apify.com?tools=bosco_labs/uk-new-companies
 Price: Apify Store $0.002 per company; HTTP API $0.002 per company returned
 API: POST https://api.boscolabs.dev/v1/uk-new-companies, $0.002 per company returned (max 200 companies (maxResults))
 
-Newly registered UK companies, incorporated on any day (default: yesterday), from the official Companies House API: number, name, type, status, SIC codes with descriptions, registered address and a register link. Filter by SIC prefix (e.g. 56101 restaurants), location and type. No director data.
+Newly registered UK companies from the official Companies House API, by incorporation date (default: yesterday): number, name, type, status, SIC codes with descriptions, registered office address and register link. Filter by SIC code (e.g. 56101 restaurants), location and type. No director data.
 
 Example questions:
 
 - New UK companies incorporated yesterday in London with SIC 62 (IT).
+- Which companies were registered in the UK yesterday that are restaurants or cafes?
 
 ### Input fields
 
 - `incorporatedFrom` (string): Earliest incorporation date, YYYY-MM-DD, e.g. "2026-11-01". Empty = the same day as `incorporatedTo` (so both empty = yesterday, UTC).
 - `incorporatedTo` (string): Latest incorporation date (inclusive), YYYY-MM-DD, e.g. "2026-11-04". Empty = yesterday (UTC), or `incorporatedFrom` if that is later.
-- `sicCodes` (array): UK SIC 2007 code prefixes (Companies House condensed list); a prefix matches every code below it, e.g. ["62"] = IT / software, "6201" = software development, "56101" = licensed restaurants, "68" = real estate. A company matches if any of its SIC codes matches. Empty = all sectors.
+- `sicCodes` (array): UK SIC 2007 code prefixes (Companies House condensed list); a prefix matches every code below it, e.g. ["62"] = IT / software, "6201" = software development, "5610" = restaurants and cafes, "56101" = licensed restaurants, "68" = real estate. A company matches if any of its SIC codes matches. Empty = all sectors.
 - `location` (string): Registered office location as free text, passed to Companies House's location filter: a town, county or postcode (area), e.g. "London", "Manchester" or "EC1". Empty = all of the UK.
 - `companyTypes` (array): Companies House company types, e.g. ["ltd"] (private limited), "plc", "llp", "private-limited-guarant-nsc" (company limited by guarantee), "limited-partnership". Default ["ltd", "plc", "llp"]. Pass [] for all types.
 - `maxResults` (integer): Maximum companies to return, e.g. 500. Default 100. You pay per company delivered.
@@ -571,7 +572,7 @@ Example questions:
 }
 ```
 
-## Company Jobs Scraper API: Greenhouse, Lever, Ashby job postings
+## Company Jobs Scraper API: Greenhouse, Lever, Ashby job listings
 
 Docs: https://boscolabs.dev/company-hiring-signals.html
 Apify Store: https://apify.com/bosco_labs/company-hiring-signals
@@ -579,7 +580,7 @@ MCP: https://mcp.apify.com?tools=bosco_labs/company-hiring-signals
 Price: Apify Store $0.005 per company found plus $0.001 per job row; HTTP API $0.001 per unit: a company summary = 5 units ($0.005), a job row = 1 ($0.001); companies without a public job board are free
 API: POST https://api.boscolabs.dev/v1/company-hiring-signals, $0.001 per unit: a company summary = 5 units ($0.005), a job row = 1 ($0.001); companies without a public job board are free (max 5 companies x 200 jobs)
 
-Is a company (e.g. Stripe) hiring? Open job postings from its public Greenhouse, Lever or Ashby careers board: roles by department, location and remote share, newest and oldest posting dates, top titles, plus job rows with a link each. Look up by company name, domain or board URL.
+Company job listings from public Greenhouse, Lever and Ashby careers boards: is a company like Stripe hiring, for what and where? Open roles by department, location and remote share, newest and oldest posting dates, top titles, plus job rows with links. Look up by company name, domain or board URL.
 
 Example questions:
 
@@ -648,7 +649,7 @@ Example questions:
 }
 ```
 
-## Sanctions List Screening API: OFAC, UK, EU, UN & US lists
+## Sanctions List Screening & Search API: OFAC, UK, EU, UN
 
 Docs: https://boscolabs.dev/sanctions-screening.html
 Apify Store: https://apify.com/bosco_labs/sanctions-screening
@@ -701,7 +702,7 @@ Example questions:
 { "names": ["Sovcomflot", "Huawei Technologies", "Petrel 8"], "entityType": "any", "minScore": 85 }
 ```
 
-## EUR-Lex Scraper API: EU law article text, in force, amendments
+## EUR-Lex Scraper API: EU legislation, article text, amendments
 
 Docs: https://boscolabs.dev/eu-law-lookup.html
 Apify Store: https://apify.com/bosco_labs/eu-law-lookup
@@ -709,7 +710,7 @@ MCP: https://mcp.apify.com?tools=bosco_labs/eu-law-lookup
 Price: Apify Store $0.005 per act or article returned; HTTP API $0.005 per act or article returned
 API: POST https://api.boscolabs.dev/v1/eu-law-lookup, $0.005 per act or article returned (max 50 results (maxResults))
 
-EU legal documents from EUR-Lex: the text of an article (e.g. GDPR Article 17) as in force today or on a date, whether the act is in force, what amended it, plus new Official Journal acts. Ask by name (GDPR, AI Act), citation, CELEX or ELI; 24 languages. Official Cellar data, a source link per row.
+EU legislation from EUR-Lex: the text of any article (e.g. GDPR Article 17) as in force today or on a date, whether the act is in force, what amended it, plus new Official Journal acts. Ask by name (GDPR, AI Act), citation, CELEX or ELI; 24 languages. Official Cellar data, a source link per row.
 
 Example questions:
 
@@ -786,15 +787,15 @@ Example questions:
 { "query": "AI Act", "article": "50", "language": "EN", "asOf": "2026-11-05" }
 ```
 
-## UK & Dutch Law Lookup API: article text by date, in force
+## UK Legislation Scraper & Dutch Law API: section text by date
 
 Docs: https://boscolabs.dev/national-law-lookup.html
 Apify Store: https://apify.com/bosco_labs/national-law-lookup
 MCP: https://mcp.apify.com?tools=bosco_labs/national-law-lookup
-Price: Apify Store $0.01 per article or act returned; HTTP API $0.005 per article or act returned
+Price: Apify Store $0.005 per article or act returned; HTTP API $0.005 per article or act returned
 API: POST https://api.boscolabs.dev/v1/national-law-lookup, $0.005 per article or act returned (max 5 articles)
 
-The text of a UK section or Dutch article as in force today (or on a date), whether it is in force and what changed it. Ask by citation: "Companies Act 2006 s 172", "BW 7:658", "artikel 13 Wet Vpb 1969". Official legislation.gov.uk and Dutch BWB data with a source link per row.
+UK legislation and Dutch law by citation: the text of a section or article as in force today or on a date, whether it is in force and what amended it. Ask "Companies Act 2006 s 172" or "BW 7:658". Official legislation.gov.uk and Dutch BWB data, with a source link per row.
 
 Example questions:
 
@@ -922,7 +923,7 @@ Example questions:
 { "query": "huurrecht", "courts": ["HR"], "dateFrom": "2024-01-01", "maxResults": 20 }
 ```
 
-## Federal Register & eCFR API: CFR text as of a date, changes
+## eCFR Code of Federal Regulations & Federal Register API
 
 Docs: https://boscolabs.dev/us-federal-rules.html
 Apify Store: https://apify.com/bosco_labs/us-federal-rules
@@ -930,7 +931,7 @@ MCP: https://mcp.apify.com?tools=bosco_labs/us-federal-rules
 Price: Apify Store $0.005 per section, $0.002 per document; HTTP API $0.001 per unit: a CFR section with text = 5 units ($0.005), a Federal Register document = 2 ($0.002); rows without text are free
 API: POST https://api.boscolabs.dev/v1/us-federal-rules, $0.001 per unit: a CFR section with text = 5 units ($0.005), a Federal Register document = 2 ($0.002); rows without text are free (max 10 CFR units or 50 documents)
 
-Federal Register documents and Code of Federal Regulations (eCFR) text: a CFR section as in force today or on any date, its amendment history and the rules that changed it; what changed in a CFR part since a date; Federal Register search by agency or number. Official data, a source link per row.
+Code of Federal Regulations (eCFR) text and Federal Register documents: a CFR section as in force today or on any date since 2017, its amendments and the rules behind each change; what changed in a CFR part since a date; Federal Register search by agency, words or number. A source link per row.
 
 Example questions:
 
@@ -1010,7 +1011,7 @@ MCP: https://mcp.apify.com?tools=bosco_labs/product-recalls
 Price: Apify Store $0.005 per product checked; HTTP API $0.005 per product checked (every source answered)
 API: POST https://api.boscolabs.dev/v1/product-recalls, $0.005 per product checked (every source answered) (max 20 products)
 
-Recalled yes/no, with each recall's date, hazard, remedy and official link, for a product name, brand, model, UPC/EAN or VIN. Checks US CPSC, NHTSA vehicle recalls, FDA enforcement reports (food, drugs, devices) and EU Safety Gate in one call. Lists every source checked.
+Product recall check for a product name, brand, model, UPC/EAN or VIN: recalled yes/no with each recall's date, hazard, remedy and official link. Searches US CPSC product recalls, NHTSA vehicle recalls, FDA enforcement reports (food, drugs, devices) and EU Safety Gate alerts in one call.
 
 Example questions:
 
@@ -1021,7 +1022,7 @@ Example questions:
 - `queries` (array, required): What to check, one per entry: a product name, brand or model ("Peloton Bike+"), a UPC/EAN barcode of 8-14 digits ("3418178586009"), a 17-character VIN ("1HGCP2F31CA000000") or a vehicle as year make model ("2012 Honda Accord"). Each entry gives one result row and at most one charge; repeats are checked once. 1-50 entries. Required.
 - `maxMatches` (integer): How many recalls to list per query, newest first, e.g. 10 (default). match_count still gives the total found. Range 1-50; the price does not change.
 - `sources` (array): Which sources to check, any of "cpsc", "nhtsa", "fda_food", "fda_drug", "fda_device", "eu_safety_gate", e.g. ["cpsc", "eu_safety_gate"]. Default (or empty) = all six. Each query only goes to the sources that fit it (VINs to NHTSA and EU Safety Gate). Same price for any number of sources.
-- `euWeeks` (integer): How many of the latest weekly EU Safety Gate reports to search, e.g. 52 (default, about one year). Range 1-260 (five years); more weeks take longer. The US sources always cover their full history.
+- `euWeeks` (integer): How many of the latest weekly EU Safety Gate reports to search, e.g. 52 (default, about one year). Range 1-260 (five years); more weeks take longer. CPSC and NHTSA always cover their full history; FDA returns the 100 newest matching enforcement reports per category.
 
 ### Output fields
 
@@ -1055,7 +1056,7 @@ MCP: https://mcp.apify.com?tools=bosco_labs/tariff-lookup
 Price: Apify Store $0.005 per lookup or search; HTTP API $0.005 per code lookup or code search (US or UK)
 API: POST https://api.boscolabs.dev/v1/tariff-lookup, $0.005 per code lookup or code search (US or UK) (max 1 code or 5 candidates)
 
-US import duty rate for an HTS code (e.g. 8712.00.15) from the official USITC Harmonized Tariff Schedule: general (MFN), special and column 2 rates, Chapter 99 references, source link. UK commodity codes too (HMRC, with VAT). Or a product description in, 5 candidate codes out. $0.005 per code.
+US import duty rate for an HTS code (e.g. 8712.00.15) from the official USITC Harmonized Tariff Schedule: general (MFN), special and column 2 rates, Chapter 99 references, source link. UK commodity codes too (HMRC, with VAT). Or describe a product: up to 5 candidate codes. $0.005 a lookup or search.
 
 Example questions:
 
@@ -1113,7 +1114,7 @@ Example questions:
 Docs: https://boscolabs.dev/sec-insider-trades.html
 Apify Store: https://apify.com/bosco_labs/sec-insider-trades
 MCP: https://mcp.apify.com?tools=bosco_labs/sec-insider-trades
-Price: Apify Store $0.0018 per transaction row and $0.02 per cluster signal; HTTP API $0.0002 per unit: a Form 4 transaction = 9 units ($0.0018), a cluster signal = 100 ($0.02)
+Price: Apify Store $0.0018 per transaction row and $0.02 per cluster signal plus $0.00005 per run; HTTP API $0.0002 per unit: a Form 4 transaction = 9 units ($0.0018), a cluster signal = 100 ($0.02)
 API: POST https://api.boscolabs.dev/v1/sec-insider-trades, $0.0002 per unit: a Form 4 transaction = 9 units ($0.0018), a cluster signal = 100 ($0.02) (max 5 tickers/CIKs x 183 days, 200 rows (maxResults))
 
 Insider trading data from SEC Form 4: every insider stock transaction (buy or sell) by directors, officers and 10% owners, from official EDGAR filings, 2006 to today. Filter by ticker, CIK, transaction code, role, value and date; adds cluster-buy and cluster-sell signals.
@@ -1198,10 +1199,10 @@ Example questions:
 Docs: https://boscolabs.dev/sec-filings-feed.html
 Apify Store: https://apify.com/bosco_labs/sec-filings-feed
 MCP: https://mcp.apify.com?tools=bosco_labs/sec-filings-feed
-Price: Apify Store $0.001 per filing; HTTP API $0.001 per filing
+Price: Apify Store $0.001 per filing plus Apify's $0.00005 start event per run; HTTP API $0.001 per filing
 API: POST https://api.boscolabs.dev/v1/sec-filings-feed, $0.001 per filing (max 200 filings (maxResults))
 
-SEC EDGAR filings for one company by ticker or CIK, or the whole market: 8-K, 10-K, 10-Q, S-1, 13D, 13G, Form 4, any form, latest live or back to 1994, read from the SEC's own feeds. Filter by form, 8-K item and date; flags earnings releases. Returns filing links, not text.
+SEC EDGAR filings for one company (ticker or CIK) or the whole market: 8-K, 10-K, 10-Q, S-1, 13D, 13G, Form 4 or any form, live or back to 1994. Filter by form, 8-K item and date, or get earnings releases only. Each row: company, ticker, form, dates, 8-K items, filing links.
 
 Coverage: All EDGAR forms. Companies: the SEC submissions API, complete history back to 1994. Whole market: the live feed, then the EDGAR daily and quarterly indexes back to 1993. 8-K item codes exist since August 2004. Rows hold links to the filing and its main document, not the document text.
 
@@ -1260,7 +1261,7 @@ MCP: https://mcp.apify.com?tools=bosco_labs/us-house-trades
 Price: Apify Store $0.0018 per trade; HTTP API $0.0018 per PTR transaction
 API: POST https://api.boscolabs.dev/v1/us-house-trades, $0.0018 per PTR transaction (max 200 trades (maxResults))
 
-Congress stock trades: congressional stock trading disclosures by US House members (politicians' Periodic Transaction Reports under the STOCK Act), from the House Clerk since 2014 (no Senate). Each row: ticker, amount range, owner, disclosure delay. Filter by member, ticker, type, amount, date.
+Congress stock trades: congressional stock trading disclosures of US House members (politicians' STOCK Act Periodic Transaction Reports) from the House Clerk since 2014, no Senate. Each row: ticker, purchase or sale, amount range, owner, disclosure delay. Filter by member, ticker, amount, date.
 
 Coverage: Periodic Transaction Reports of House members filed online, from January 2014 to the latest update of the Clerk's index. Scanned paper PTRs are skipped (their PDF links are listed in the run's SUMMARY record). The Senate and annual financial disclosure reports are not included.
 
@@ -1328,7 +1329,7 @@ MCP: https://mcp.apify.com?tools=bosco_labs/sec-ownership
 Price: Apify Store $0.0018 per row, plus $0.01 per "who holds this stock" search (13F or N-PORT data set); HTTP API $0.0018 per holding, holder or filing row (one fund or company per call)
 API: POST https://api.boscolabs.dev/v1/sec-ownership, $0.0018 per holding, holder or filing row (one fund or company per call) (max 200 rows (maxResults))
 
-13F holdings of any fund manager (e.g. Berkshire Hathaway, by name or CIK) with quarter-over-quarter changes per position: new, increased, decreased, closed. Also mutual fund/ETF N-PORT holdings, funds holding a ticker, 13D/13G 5%+ stakes and Form 144 sales. Official SEC filings, $0.0018 per row.
+13F institutional holdings of any fund manager (e.g. Berkshire Hathaway, by name or CIK) with quarter-over-quarter changes: new, increased, decreased, closed. Also mutual fund/ETF N-PORT holdings, funds holding a ticker, 13D/13G 5%+ stakes and Form 144 sales. Official SEC filings, $0.0018 per row.
 
 Example questions:
 
@@ -1417,10 +1418,14 @@ Example questions:
 ### Example input
 
 ```json
-{"mode": "holdings13f", "filer": "Berkshire Hathaway"}
+{
+  "mode": "holdings13f",
+  "filer": "Berkshire Hathaway",
+  "maxResults": 50
+}
 ```
 
-## SEC EDGAR Financials API: financial statements, cash flow, 10-K
+## SEC EDGAR Financials API: income statement, cash flow, 10-K
 
 Docs: https://boscolabs.dev/sec-company-financials.html
 Apify Store: https://apify.com/bosco_labs/sec-company-financials
@@ -1510,7 +1515,7 @@ Example questions:
 { "tickers": ["AAPL", "MSFT"], "period": "quarterly", "years": 2, "metrics": ["revenue", "net_income", "free_cash_flow"] }
 ```
 
-## US Stock Screener API: SEC financial data, revenue, net margin
+## US Stock Screener API: SEC EDGAR financial data, net margin
 
 Docs: https://boscolabs.dev/sec-company-screen.html
 Apify Store: https://apify.com/bosco_labs/sec-company-screen
@@ -1518,7 +1523,7 @@ MCP: https://mcp.apify.com?tools=bosco_labs/sec-company-screen
 Price: Apify Store $0.002 per company returned; HTTP API $0.002 per company returned
 API: POST https://api.boscolabs.dev/v1/sec-company-screen, $0.002 per company returned (max 200 companies (maxResults))
 
-Find US companies by financials, e.g. revenue over $1B and net margin above 20% last year: screens every SEC filer on revenue, net income, margins, cash flow, assets and 30 more metrics (SEC XBRL) for one year or quarter, sorted. Each value cites its SEC filing. $0.002 per company.
+Stock screener API for every US SEC filer: filter and rank companies on 36 income statement, balance sheet, cash flow and margin metrics from SEC EDGAR XBRL data, e.g. revenue over $1B and net margin above 20% in a year or quarter. Each value cites its SEC filing. $0.002 per company.
 
 Example questions:
 
@@ -1611,7 +1616,7 @@ MCP: https://mcp.apify.com?tools=bosco_labs/esef-annual-reports
 Price: Apify Store $0.01 per run plus $0.05 per annual report; raw XBRL fact rows, if switched on, $0.0005 each; HTTP API $0.05 per annual report
 API: POST https://api.boscolabs.dev/v1/esef-annual-reports, $0.05 per annual report (max 10 reports (maxFilings))
 
-Key financials (revenue, operating income/EBIT, net income, EPS, assets, equity, cash flows, margins, growth) from the ESEF annual reports of European listed companies in 28 countries, via filings.xbrl.org. Each value links to its XBRL fact. Filter by LEI, company name, country, fiscal year.
+Company financial statements from ESEF annual reports of European listed companies in 28 countries: revenue, operating income (EBIT), net income, EPS, assets, equity, cash flows, margins, growth. Each value links to its XBRL fact. Look up by LEI, company name, country or fiscal year.
 
 Coverage: ESEF annual reports collected by filings.xbrl.org: 27,626 reports from 28 countries (counted 2026-11-05; largest: UA, GB, DK, SE, NO, FR, FI). Germany is not in the index. Reports appear a few days to a few weeks after publication, once filings.xbrl.org has processed them. All values are in full currency units.
 
@@ -1697,7 +1702,7 @@ Example questions:
 { "countries": ["NL", "BE", "FR"], "periodFrom": "2025-01-01", "maxFilings": 50 }
 ```
 
-## ISIN, LEI, CIK, FIGI & Ticker Resolver API (crosswalk)
+## ISIN, LEI, CIK, FIGI & Ticker Lookup API: identifier mapping
 
 Docs: https://boscolabs.dev/identifier-resolver.html
 Apify Store: https://apify.com/bosco_labs/identifier-resolver
@@ -1705,7 +1710,7 @@ MCP: https://mcp.apify.com?tools=bosco_labs/identifier-resolver
 Price: Apify Store $0.002 per resolved identifier; HTTP API $0.002 per identifier resolved
 API: POST https://api.boscolabs.dev/v1/identifier-resolver, $0.002 per identifier resolved (max 1 identifier)
 
-Issuer legal name, LEI, CIK, tickers, ISINs, FIGIs, CFI code and EU trading venues for one ISIN, LEI, CIK, ticker, FIGI or company name. Check digits validated first; a source URL per value. Data from GLEIF, OpenFIGI, SEC and ESMA FIRDS.
+Issuer legal name, LEI, CIK, tickers, ISINs, FIGIs, CFI code and EU trading venues for one ISIN, LEI, CIK, ticker, FIGI or company name: ISIN to LEI, ticker to CIK, LEI to ISINs. Check digits validated first; a source URL per value. Data from GLEIF, OpenFIGI, SEC and ESMA FIRDS.
 
 Example questions:
 
@@ -1760,15 +1765,15 @@ Example questions:
 { "identifier": "US0378331005" }
 ```
 
-## EU Tenders API (TED): public procurement & contract awards
+## TED EU Tenders API: government procurement & contract awards
 
 Docs: https://boscolabs.dev/eu-tenders.html
 Apify Store: https://apify.com/bosco_labs/eu-tenders
 MCP: https://mcp.apify.com?tools=bosco_labs/eu-tenders
-Price: Apify Store $0.002 per notice; HTTP API $0.002 per TED notice
+Price: Apify Store $0.002 per notice plus $0.00005 per run; HTTP API $0.002 per TED notice
 API: POST https://api.boscolabs.dev/v1/eu-tenders, $0.002 per TED notice (max 200 notices (maxResults))
 
-EU tenders and government procurement from TED, the EU's official tenders journal (EU/EEA, since 2016): open calls with deadlines, contract awards with winners and values. Filter by keyword, buyer country (e.g. Germany, Netherlands), CPV code, notice type, date, EUR value. No scraper to maintain.
+EU and EEA government tenders from TED, the EU's official procurement journal, since 2016: open calls with deadlines, contract awards with winners and values. Filter by keyword, buyer country (e.g. Germany, Netherlands), CPV code, notice type, date, EUR value. Official API, no scraper to maintain.
 
 Coverage: Every country that publishes on TED: the 27 EU member states, Norway, Iceland, Liechtenstein, Switzerland, candidate countries and EU-funded procurement abroad; about 22,000 notices a week. History from November 2016 (complete from 2017). New notices are available the day they are published.
 
@@ -1780,7 +1785,7 @@ Example questions:
 
 ### Input fields
 
-- `keywords` (string): Full-text search over the whole notice, in any language; a notice matches when it contains all words, e.g. "cloud hosting". Empty = no keyword filter.
+- `keywords` (string): Search the notice title, description and buyer name, in any language; a notice matches when each word appears in them, e.g. "cloud hosting". Empty = no keyword filter.
 - `countries` (array): Buyer countries as ISO 3166 alpha-2 (DE, FR, NL, PL, ...) or alpha-3 (DEU) codes, e.g. ["DE", "NL"]. Alpha-3 works for any country, e.g. UKR. Empty = all countries.
 - `cpvCodes` (array): Common Procurement Vocabulary (CPV) code prefixes as digit strings; a prefix matches every code below it, e.g. ["72"] = IT services, "45" = construction work, "3312" = medical equipment, "72212000" = one specific code. Empty = all sectors.
 - `noticeTypes` (array): Kinds of notices: contract_notice (open call for tenders), contract_award (who won, for how much), prior_information, direct_award_preannouncement, contract_modification, market_consultation. Default ["contract_notice"]. Pass [] for all kinds.
@@ -1832,7 +1837,7 @@ Example questions:
 }
 ```
 
-## Pentagon / DoD Contract Awards API: winners, amounts, tickers
+## Pentagon & DoD Defense Contract Awards: daily, with tickers
 
 Docs: https://boscolabs.dev/dod-contract-awards.html
 Apify Store: https://apify.com/bosco_labs/dod-contract-awards
@@ -1840,7 +1845,7 @@ MCP: https://mcp.apify.com?tools=bosco_labs/dod-contract-awards
 Price: Apify Store $0.005 per award row; HTTP API $0.005 per award row (USAspending history)
 API: POST https://api.boscolabs.dev/v1/dod-contract-awards, $0.005 per award row (USAspending history) (max 100 awards (maxResults))
 
-Pentagon/DoD contract awards of $7.5M+ the same evening they are announced, plus USAspending.gov history since FY2008 (any federal agency). Winner, amount, service, NAICS/PSC, matched to a US stock ticker with SEC shares outstanding. Filter by date, agency, amount, company, ticker.
+Pentagon defense contract awards of $7.5M+ from the DoD's daily announcements, the same evening, plus USAspending.gov history since FY2008 (any federal agency). Winner, parent, amount, service, NAICS/PSC, US stock ticker and SEC shares outstanding. Filter by date, agency, amount, company, ticker.
 
 Coverage: Same evening: the Pentagon's daily contract list (weekdays, rows in by about 7 p.m. New York). History: the USAspending.gov API from 2007-10-01, for the Department of Defense or any other federal agency. DoD contract actions reach USAspending up to 90 days after signing, so the default window is the last 135 days.
 
@@ -1856,8 +1861,8 @@ Example questions:
 - `dateFrom` (string): Earliest action (signing) date, or announcement date for same-evening list rows, YYYY-MM-DD, e.g. "2019-01-01". History from 2007-10-01 (FY2008). Empty = 135 days before `dateTo`, because DoD data is published up to 90 days late (about 105 days observed).
 - `dateTo` (string): Latest action (signing) date, YYYY-MM-DD, e.g. "2019-12-31". Empty = today. The last ~3 months of DoD data are incomplete.
 - `agencies` (array): Top-tier awarding agency names as USAspending spells them, e.g. ["Department of Defense"], ["Department of Homeland Security"], ["National Aeronautics and Space Administration"]. Default ["Department of Defense"]. Pass [] for ALL federal agencies.
-- `minAmountUsd` (integer): Minimum summed obligations per award and day, in USD, e.g. 1000000. Default 7500000, the DoD's public announcement threshold (the daily 5 p.m. contracts list). 0 = every award-day except net de-obligations (negative sums).
-- `recipients` (array): Winning company search terms, matched by USAspending against recipient and parent names, e.g. ["kratos", "huntington ingalls"]. Empty = all recipients.
+- `minAmountUsd` (integer): Minimum summed amount per award and day, in USD (obligations for USAspending rows, the announced value for same-evening list rows), e.g. 1000000. Default 7500000, the DoD's public announcement threshold (the daily 5 p.m. contracts list). 0 = every award-day except net de-obligations (negative sums).
+- `recipients` (array): Winning company search terms, matched by USAspending against recipient and parent names (and against the awardee name for same-evening list rows), e.g. ["kratos", "huntington ingalls"]. Empty = all recipients.
 - `tickers` (array): Only awards matched to these US-listed tickers (NYSE, Nasdaq, CBOE), e.g. ["LMT", "KTOS", "AVAV"]. Turns ticker matching on. Empty = no ticker filter.
 - `naicsCodes` (array): NAICS industry codes, 2 to 6 digits, e.g. ["336414"] (guided missiles and space vehicles) or ["3364"]. Empty = all.
 - `pscCodes` (array): Product and Service Codes, e.g. ["1410"] (guided missiles), ["R425"] (engineering support). Empty = all.
@@ -1938,7 +1943,7 @@ MCP: https://mcp.apify.com?tools=bosco_labs/us-federal-awards
 Price: Apify Store $0.004 per award row; HTTP API $0.004 per award row
 API: POST https://api.boscolabs.dev/v1/us-federal-awards, $0.004 per award row (max 100 awards (maxResults))
 
-US government contracts, grants and loans by recipient company or stock ticker, every agency, from USAspending.gov: winner, UEI, parent company, agency, amounts, dates, NAICS/PSC/assistance listing, place of performance and a source link. Filter by company, ticker, agency, keyword, state, date.
+US federal spending data from USAspending.gov: government contracts, grants and loans from every agency, by company, UEI or stock ticker. Each award: winner, parent company, agency, amounts, dates, NAICS/PSC/assistance listing, place of performance, source link. Filter by keyword, state, date.
 
 Example questions:
 
@@ -2020,7 +2025,7 @@ Example questions:
 }
 ```
 
-## ECB Rates & Euro Inflation API: policy rates, FX, €STR, HICP
+## ECB Rates & Euro Inflation API: deposit rate, FX, €STR, HICP
 
 Docs: https://boscolabs.dev/eu-rates-inflation.html
 Apify Store: https://apify.com/bosco_labs/eu-rates-inflation
@@ -2028,7 +2033,7 @@ MCP: https://mcp.apify.com?tools=bosco_labs/eu-rates-inflation
 Price: Apify Store $0.002 per series returned; HTTP API $0.002 per series returned (catalogue free)
 API: POST https://api.boscolabs.dev/v1/eu-rates-inflation, $0.002 per series returned (catalogue free) (max 20 series)
 
-Latest value, previous value, change and recent history of ECB policy rates, euro reference FX rates, €STR, euro-area and national bond yields, and Eurostat HICP inflation. Ask by plain name (ecb_deposit_rate, eur_fx:USD, hicp:NL), no SDMX keys. Official data, a source link per series.
+ECB interest rates and eurozone inflation by plain name: deposit facility, main refinancing and marginal lending rates, €STR, euro FX reference rates, government bond yields and Eurostat HICP inflation for every EU country. Latest value, previous value, change, history and a source link per series.
 
 Example questions:
 
@@ -2154,7 +2159,7 @@ Example questions:
 { "nctIds": ["NCT05813925", "NCT04368728"] }
 ```
 
-## Drug Safety API: FDA adverse events, side effects, shortages
+## Drug Safety API: FDA adverse events, recalls, shortages
 
 Docs: https://boscolabs.dev/drug-safety.html
 Apify Store: https://apify.com/bosco_labs/drug-safety
@@ -2162,7 +2167,7 @@ MCP: https://mcp.apify.com?tools=bosco_labs/drug-safety
 Price: Apify Store $0.02 per dossier or $0.004 per single-section query; HTTP API $0.004 per sub-query; a full dossier = 5 units ($0.02); partial answers are free
 API: POST https://api.boscolabs.dev/v1/drug-safety, $0.004 per sub-query; a full dossier = 5 units ($0.02); partial answers are free (max 1 drug)
 
-Drug safety dossier for one drug name as one sourced JSON row: most reported side effects (FDA FAERS adverse events), boxed warning, indications, US recalls and shortages (openFDA), EU authorisation, EPAR link and EU shortages (EMA). Or one cheaper sub-query. Not medical advice.
+Drug safety data for one drug name as one sourced JSON row: top FDA adverse events (FAERS side effect counts), boxed warning, indications, US drug recalls and shortages (openFDA), EU authorisation, EPAR link and EU shortages (EMA). Or one cheaper sub-query. Not medical advice.
 
 Example questions:
 
@@ -2171,7 +2176,7 @@ Example questions:
 ### Input fields
 
 - `drug` (string, required): One drug: generic name, active ingredient or brand, e.g. "semaglutide", "metformin" or "Ozempic". Case does not matter. Brand names are resolved to the active ingredient for FAERS, recalls, shortages and EMA. An unknown or misspelled name ends the run in seconds with close names to try (nothing charged). Required.
-- `mode` (string): "dossier" (default) fills all five sections in one call and costs $0.02 (one `dossier` event; on the API 5 drug-queries of $0.004). The other values fill one section only and cost one `drug-query` event ($0.004): "label", "adverse_events_top", "recalls", "shortages" or "eu_status". Sections not asked for are null. Empty = dossier.
+- `mode` (string): "dossier" (default) fills all five sections in one call and costs $0.02 (one `dossier` event; less on Apify's Bronze, Silver and Gold tiers). The other values fill one section only and cost one `drug-query` event ($0.004): "label", "adverse_events_top", "recalls", "shortages" or "eu_status". Sections not asked for are null. Empty = dossier.
 - `maxItems` (integer): Cap on each list in the row: top FAERS reactions, recalls (newest first), US shortage records, EU products and EU shortages, e.g. 10. Default 10, maximum 50. Totals are always reported in full. Does not change the price.
 
 ### Output fields
@@ -2198,7 +2203,7 @@ Example questions:
 { "drug": "semaglutide" }
 ```
 
-## Dutch Address Lookup API: BAG postcode, geocode & building data
+## Dutch Address Lookup API: BAG postcode validation & geocoding
 
 Docs: https://boscolabs.dev/dutch-address-lookup.html
 Apify Store: https://apify.com/bosco_labs/dutch-address-lookup
@@ -2206,7 +2211,7 @@ MCP: https://mcp.apify.com?tools=bosco_labs/dutch-address-lookup
 Price: Apify Store $0.002 per resolved address; HTTP API $0.002 per address resolved (unresolved inputs are free)
 API: POST https://api.boscolabs.dev/v1/dutch-address-lookup, $0.002 per address resolved (unresolved inputs are free) (max 50 addresses/BAG ids or 1 postcode (100 addresses))
 
-Validates and geocodes Dutch addresses against the official BAG register (via PDOK): postcode, BAG ids, WGS84 + RD coordinates, construction year, use, floor area and building status. Free text, postcode + house number (or range) or BAG ids; up to 100 per run. Unmatched inputs are free.
+Netherlands address validation and geocoding against the official BAG register (via PDOK): postcode, BAG ids, WGS84 + RD coordinates, construction year, use, floor area and building status. Input: free text, postcode + house number (or range) or BAG id; up to 100 per run. Unmatched inputs are free.
 
 Example questions:
 
@@ -2246,14 +2251,14 @@ Example questions:
 { "addresses": ["Damrak 1 Amsterdam", "Coolsingel 40, 3011AD Rotterdam", "1012LG 1", "Damrak 18-1 Amsterdam"] }
 ```
 
-## Weather Forecast API: hourly + daily by city or lat/lon
+## Hourly Weather Forecast API: by city or lat/lon + daily
 
 Docs: https://boscolabs.dev/weather-forecast.html
 Apify Store: https://apify.com/bosco_labs/weather-forecast
 MCP: https://mcp.apify.com?tools=bosco_labs/weather-forecast
 Price: Apify Store $0.0015 per location forecast
 
-Weather forecast for up to 50 places or coordinates, up to 10 days: hourly temperature, rain, wind, gusts, clouds and humidity plus a daily summary in local time. Source MET Norway (CC BY 4.0), cached per its terms. Unknown places are free.
+Hourly weather forecast for up to 50 cities, towns or lat/lon coordinates, up to 10 days ahead: temperature, rain, wind, clouds, humidity and pressure, plus a daily summary in local time. Source MET Norway (CC BY 4.0), cached per its terms. Unknown places and MET Norway outages are free.
 
 Example questions:
 
@@ -2306,7 +2311,7 @@ Apify Store: https://apify.com/bosco_labs/us-energy-prices
 MCP: https://mcp.apify.com?tools=bosco_labs/us-energy-prices
 Price: Apify Store $0.002 per series returned
 
-Latest value, change and history of official US energy data from the EIA: weekly gasoline and diesel prices by state, monthly electricity prices by state and sector, crude, fuel and gas stocks, oil output, refinery use. Ask by plain name (gasoline_retail:CA). A source link per series.
+US energy data from the U.S. Energy Information Administration (EIA), by plain name: weekly gasoline and diesel prices for the US, regions and states, monthly electricity prices by state and sector, crude oil, fuel and gas stocks, oil output, refinery use. Latest value, change and history.
 
 Example questions:
 
@@ -2314,7 +2319,7 @@ Example questions:
 
 ### Input fields
 
-- `series` (array): Which series to fetch, by plain name (case-insensitive), up to 20 per run, e.g. ["gasoline_retail:CA", "crude_stocks", "electricity_price:TX:RES"]. Names: gasoline_retail[:<area>] and diesel_retail[:<area>] (USD/gallon, weekly; area US (default), PADD1-PADD5, or CA, CO, FL, MA, MN, NY, OH, TX, WA; diesel US, PADD1-5, CA), electricity_price[:<state>[:<sector>]] (cents/kWh, monthly; state US (default) or a 2-letter code; sector ALL (default), RES, COM, IND, TRA), crude_stocks, spr_stocks, gasoline_stocks, distillate_stocks (thousand barrels, weekly), crude_production (thousand barrels/day, weekly), gas_storage (Bcf, weekly), refinery_utilization (%, weekly). Not offered: WTI/Brent/Henry Hub spot prices (licensed third-party data at EIA). An unknown name ends the run at once with suggestions and costs nothing. Empty = list the catalogue for free.
+- `series` (array): Which series to fetch, by plain name (case-insensitive), up to 20 per run, e.g. ["gasoline_retail:CA", "crude_stocks", "electricity_price:TX:RES"]. Names: gasoline_retail[:<area>] and diesel_retail[:<area>] (USD/gallon, weekly; area US (default), PADD1-PADD5, or CA, CO, FL, MA, MN, NY, OH, TX, WA; diesel US, PADD1-5, CA), electricity_price[:<state>[:<sector>]] (cents/kWh, monthly; state US (default) or a 2-letter code; sector ALL (default), RES, COM, IND, TRA), crude_stocks, spr_stocks, gasoline_stocks, distillate_stocks (thousand barrels, weekly), crude_production (thousand barrels/day, weekly), gas_storage (Bcf, weekly), refinery_utilization (%, weekly). Not offered: WTI/Brent/Henry Hub spot prices (licensed third-party data at EIA). An unknown name ends the run at once with suggestions and no series is charged. Empty = list the catalogue for free.
 - `last` (integer): How many of the newest observations to return per series, e.g. 12 (12 weeks of a weekly series). Empty = 12, or with dateFrom every observation in the window (up to 1000). latest_value, previous_value and change are always filled. The price is the same for any number.
 - `dateFrom` (string): First date of the window, YYYY-MM-DD, e.g. "2026-01-01". For monthly series the month holding the date counts. Empty = no lower bound (only `last` limits).
 - `dateTo` (string): Last date of the window, YYYY-MM-DD, e.g. "2026-03-15". With last = 1 you get the value on that date or the last one before it. Empty = up to the latest published value.
@@ -2353,7 +2358,7 @@ Example questions:
 { "series": ["gasoline_retail", "crude_stocks", "electricity_price:TX"] }
 ```
 
-## Package Vulnerability Check API: npm, PyPI, CVE, safe upgrade
+## Package Vulnerability Scanner API: npm, PyPI, CVE lookup
 
 Docs: https://boscolabs.dev/package-vulns.html
 Apify Store: https://apify.com/bosco_labs/package-vulns
@@ -2361,11 +2366,12 @@ MCP: https://mcp.apify.com?tools=bosco_labs/package-vulns
 Price: Apify Store $0.005 per answer; HTTP API $0.005 per package version or CVE answered
 API: POST https://api.boscolabs.dev/v1/package-vulns, $0.005 per package version or CVE answered (max 1 check)
 
-Is an npm, PyPI, Maven, Go, crates.io, NuGet, RubyGems or Packagist package version vulnerable? Known CVE/GHSA vulnerabilities with severity, CVSS, fixed versions, CISA KEV exploited status, EPSS score and the lowest safe upgrade; or one CVE id in. From OSV.dev, CISA KEV and FIRST EPSS, sourced.
+Package vulnerability scanner and CVE lookup for npm, PyPI, Maven, Go, crates.io, NuGet, RubyGems and Packagist: known CVE/GHSA vulnerabilities per version with CVSS, fixed versions and the lowest safe upgrade from the OSV.dev vulnerability database, plus CISA KEV exploited status and EPSS score.
 
 Example questions:
 
 - Before I bump lodash in package.json: is 4.17.15 vulnerable, is anything exploited, and what is the lowest safe version? Cite the advisories.
+- Is CVE-2021-44228 exploited in the wild, and which log4j-core versions fix it?
 
 ### Input fields
 
@@ -2411,7 +2417,7 @@ Apify Store: https://apify.com/bosco_labs/pdf-to-data
 MCP: https://mcp.apify.com?tools=bosco_labs/pdf-to-data
 Price: Apify Store $0.0005 per page with text
 
-PDF table extractor and text parser: tables as JSON rows with a header guess, per-page markdown text in reading order, title, author and dates, from 1-20 public PDF URLs or a base64 file. Processed in memory, never stored. $0.0005 per page with text; scanned pages are flagged and free.
+PDF table extractor and text parser: extract tables from 1-20 public PDF URLs (or a base64 file) as JSON rows with a header guess, plus per-page markdown text in reading order, title, author and dates. Processed in memory, never stored. $0.0005 per page with text; scanned pages are free.
 
 Example questions:
 
@@ -2457,14 +2463,14 @@ Example questions:
 { "urls": ["https://www.sec.gov/files/form10-k.pdf"], "pages": "1-5,10", "extract": ["text", "tables"] }
 ```
 
-## Deduplicate & Merge Apify Datasets: remove duplicate items
+## Merge & Deduplicate Datasets: remove duplicate items
 
 Docs: https://boscolabs.dev/dataset-dedup.html
 Apify Store: https://apify.com/bosco_labs/dataset-dedup
 MCP: https://mcp.apify.com?tools=bosco_labs/dataset-dedup
-Price: Apify Store $0.00015 per unique item written (duplicates are free)
+Price: Apify Store $0.00015 per unique item written (duplicates are free) plus $0.00005 per run
 
-Deduplicate and merge one or more Apify datasets (or a pasted JSON array): removes duplicate items by any fields (dot paths allowed) or by the whole item, keeping the first or last occurrence. Streams millions of items with constant memory. Use to clean repeated scraper runs before export.
+Dataset deduplication for Apify: merges one or more datasets (or a pasted JSON array) and removes duplicate items (rows) by any fields, dot paths allowed, or by the whole item, keeping the first or last occurrence. Streams millions of items with low memory. For repeated scraper runs.
 
 Coverage: Works on the Apify datasets you pick in the input, or a pasted JSON array. For every distinct key the Actor keeps a 16-byte hash in memory, never the items: 10 million distinct keys need roughly 1-2 GB.
 
@@ -2497,14 +2503,14 @@ Items are copied unchanged from the input datasets (or reduced to outputFields).
 }
 ```
 
-## Scraper Change Monitor: price & website changes + Slack alerts
+## Scraper Change Monitor: new products & prices + Slack alerts
 
 Docs: https://boscolabs.dev/dataset-change-monitor.html
 Apify Store: https://apify.com/bosco_labs/dataset-change-monitor
 MCP: https://mcp.apify.com?tools=bosco_labs/dataset-change-monitor
 Price: Apify Store $0.001 per change reported
 
-Website change detection for any scraper: compare each run with the previous one and get only new, changed and removed items (new products, price changes), matched by your key fields (e.g. url). Slack notification, Discord, Telegram, email or webhook alert per run. Add it as an integration.
+Change monitor for any Apify scraper: compares each run with the previous one and returns only new, changed and (optionally) removed items: new products, price and stock changes, new listings. Matched by key fields such as url. Slack, Discord, Telegram, email or webhook alert; use as an integration.
 
 Example questions:
 
@@ -2544,17 +2550,24 @@ Example questions:
 ### Example input
 
 ```json
-{"datasetId": "<the run's dataset ID>", "monitorName": "shop", "keyFields": ["url"], "watchFields": ["price"]}
+{
+  "items": [
+    {"url": "https://shop.example/p/1", "title": "Desk lamp", "price": 19.99, "stock": 12},
+    {"url": "https://shop.example/p/9", "title": "Floor lamp", "price": 49, "stock": 3}
+  ],
+  "keyFields": ["url"],
+  "watchFields": ["price", "stock"]
+}
 ```
 
-## Google Sheets Export: send any Apify dataset to a spreadsheet
+## Export Apify Dataset to Google Sheets: append or replace
 
 Docs: https://boscolabs.dev/sheets-export.html
 Apify Store: https://apify.com/bosco_labs/sheets-export
 MCP: https://mcp.apify.com?tools=bosco_labs/sheets-export
 Price: Apify Store $0.00015 per row exported
 
-Export an Apify dataset to Google Sheets after every scraper run (add it as an integration) or on demand: replace a tab or append rows, nested fields as columns, your header kept. Signs in with a Google service account key, no expiring OAuth; retries Google rate limits. $0.15 per 1,000 rows.
+Google Sheets export for Apify datasets: send scraper results to a spreadsheet after every run (as an integration), on a schedule or on demand. Replace a tab or append rows; nested fields become columns, your header is kept. Service account key, no expiring OAuth. $0.15 per 1,000 rows.
 
 Coverage: Any Apify dataset, written with your own Google service account (the sheet shared with it as Editor). Google allows 10 million cells per spreadsheet; rows are sent in batches of up to 5,000 rows or 2 MB.
 

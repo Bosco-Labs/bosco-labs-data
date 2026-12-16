@@ -25,7 +25,7 @@
   {
    "@type": "SoftwareApplication",
    "name": "Congress Stock Trades API: US House STOCK Act since 2014",
-   "description": "Congress stock trades: congressional stock trading disclosures by US House members (politicians' Periodic Transaction Reports under the STOCK Act), from the House Clerk since 2014 (no Senate). Each row: ticker, amount range, owner, disclosure delay. Filter by member, ticker, type, amount, date.",
+   "description": "Congress stock trades: congressional stock trading disclosures of US House members (politicians' STOCK Act Periodic Transaction Reports) from the House Clerk since 2014, no Senate. Each row: ticker, purchase or sale, amount range, owner, disclosure delay. Filter by member, ticker, amount, date.",
    "url": "https://boscolabs.dev/us-house-trades.html",
    "image": "https://boscolabs.dev/icons/us-house-trades.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/us-house-trades"
   },
   {
@@ -147,9 +147,9 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <article>
 <div class="head"><img src="/icons/us-house-trades.svg" alt="" width="84" height="84"><div><h1>Congress Stock Trades API: US House STOCK Act since 2014</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead">Get <strong>congress stock trades: every stock, option, fund and bond trade that members of the US House of Representatives disclose</strong> in their Periodic Transaction Reports (PTRs) under the STOCK Act, one clean row per transaction: member, state/district, filing date, trade date, days to disclose, owner (self, spouse, joint, child), ticker, asset type, purchase/sale/exchange and the amount range as numbers. Straight from the official filings of the Clerk of the House, with a link to the PTR PDF on every row. For investors, journalists and AI agents tracking congressional trading. <strong>Pricing: $1.80 per 1,000 trades ($0.0018 per trade), no start fee.</strong> You only pay for trades delivered, and the Actor stops at your max charge limit.</p>
+<p class="lead"><strong>Congress stock trades</strong> from the official source: every stock, option, fund and bond trade that members of the <strong>US House of Representatives</strong> disclose in their <strong>Periodic Transaction Reports (PTRs) under the STOCK Act</strong>, one clean row per transaction. Each row has the member, state/district, filing and trade dates, <strong>days to disclose</strong>, owner (self, spouse, joint, child), <strong>ticker</strong>, asset type, purchase/sale/exchange and the <strong>amount range as numbers</strong>, with a link to the PTR PDF of the Clerk of the House. For investors, journalists and AI agents tracking <strong>congressional stock trading</strong> since January 2014.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.0018 per trade</div><div class="fact"><b>Domain</b>Finance &amp; SEC</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402, Local MCP server</a></div></div>
-<p><strong>Pricing: $1.80 per 1,000 trades ($0.0018 per trade), no start fee.</strong> You only pay for trades delivered, and the Actor stops at your max charge limit.</p>
+<p><strong>Pricing (pay per event):</strong> $1.80 per 1,000 trades ($0.0018 per trade), less on Apify&#x27;s Bronze, Silver and Gold tiers, plus Apify&#x27;s $0.00005 Actor start event per run. You only pay for trades delivered, and the Actor stops at your max charge limit.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/us-house-trades">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -162,6 +162,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li>&ldquo;Which options did Nancy Pelosi&#x27;s household trade in 2025, and how many days after the trade were they disclosed?&rdquo;</li><li>&ldquo;Which House members disclosed NVDA trades in the last 30 days?&rdquo;</li><li>&ldquo;List House trades over $1 million filed in 2024.&rdquo;</li><li><a href="/q/house-members-nvda-trades-2026.html">Which House members disclosed NVDA trades in 2026?</a></li><li><a href="/q/house-trades-over-1-million-2025.html">Which House trades over $1 million were filed in 2025?</a></li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{ &quot;members&quot;: [&quot;Pelosi&quot;], &quot;years&quot;: [&quot;2024&quot;, &quot;2025&quot;], &quot;transactionTypes&quot;: [&quot;purchase&quot;], &quot;maxResults&quot;: 500 }</code></pre></div>
@@ -257,15 +258,28 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>onlyNewSinceLastRun</code></td><td>boolean</td><td>true = skip (and don&#x27;t charge for) trades an earlier run with the same filters already delivered. For scheduled runs. Default false. Remembered in a named key-value store in your account. E.g. <code>true</code> for a daily scheduled run.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>Which filings are covered?</strong> Periodic Transaction Reports of House members filed online, from January 2014 to the latest update of the Clerk&#x27;s index. Annual financial disclosure reports and the Senate are not included.</p>
-<p><strong>What about paper filings?</strong> Some PTRs are scanned paper forms (about 12% in 2026, more than half in 2014). They have no text, so they are skipped rather than guessed; the run log and the <code>SUMMARY</code> record list their PDF links so you can read them yourself.</p>
-<p><strong>Why is the ticker empty?</strong> The ticker is taken only from the filing, when the member wrote it in parentheses. Bonds, Treasury bills, private funds and many older filings have none. Nothing is looked up or guessed.</p>
-<p><strong>Why is <code>asset_type</code> empty on old rows?</strong> Filings before about 2018 carry no asset type code. Options are still recognised from their description; other rows stay <code>null</code>.</p>
-<p><strong>Amendments?</strong> <code>is_amendment</code> is true when the transaction was filed as an amendment. Its <code>filing_date</code> is the amendment&#x27;s date, not when the trade first became public, so <code>days_to_disclose</code> overstates the delay for those rows.</p>
-<p><strong>Why upper/lower case oddities?</strong> Some older PDFs garble the case of the asset text (e.g. <code>(bAbA)</code>). <code>asset_description</code> is kept as filed; <code>ticker</code> is upper-cased.</p>
-<p><strong>How fresh?</strong> As fresh as the Clerk&#x27;s yearly index, which is regenerated regularly: the copy fetched on 2026-11-05 was dated 2026-11-04 and listed filings up to 2026-11-03.</p>
-<p><strong>Is this trading advice?</strong> No. This is a copy of public disclosures, with ranges instead of exact amounts and trades that become public weeks after they happen.</p>
-<p><strong>Legal?</strong> These are public disclosures published by the Clerk under the STOCK Act. Users are responsible for complying with applicable law on the use of these disclosures, including 5 U.S.C. 13107.</p>
+<h3>Which filings are covered?</h3>
+<p>Periodic Transaction Reports of House members filed online, from January 2014 to the latest update of the Clerk&#x27;s index. Annual financial disclosure reports are not included.</p>
+<h3>Why are Senate trades not included?</h3>
+<p>Senate reports are on the Senate&#x27;s eFD site, which asks every visitor to accept an agreement before searching. The Actor does not accept terms on anyone&#x27;s behalf, so it covers the House only and uses no third-party copies.</p>
+<h3>What about paper filings?</h3>
+<p>Some PTRs are scanned paper forms (about 12% in 2026, more than half in 2014). They have no text, so they are skipped rather than guessed; the run log and the <code>SUMMARY</code> record list their PDF links so you can read them yourself.</p>
+<h3>Why did my run return no trades?</h3>
+<p>Without dates the Actor looks at the last 30 days of filings, or the last 365 days when you set <code>members</code>. Widen the range with <code>filedFrom</code> (YYYY-MM-DD) or <code>years</code>, e.g. <code>[&quot;2025&quot;]</code>. Member names match part of the Clerk&#x27;s listing, e.g. <code>&quot;Pelosi&quot;</code>. With <code>tickers</code> set, trades whose filing gives no ticker are left out. The run&#x27;s status message says what was searched.</p>
+<h3>Why is the ticker empty?</h3>
+<p>The ticker is taken only from the filing, when the member wrote it in parentheses. Bonds, Treasury bills, private funds and many older filings have none. Nothing is looked up or guessed.</p>
+<h3>Why is <code>asset_type</code> empty on old rows?</h3>
+<p>Filings before about 2018 carry no asset type code. Options are still recognised from their description; other rows stay <code>null</code>.</p>
+<h3>How are amendments handled?</h3>
+<p><code>is_amendment</code> is true when the transaction was filed as an amendment. Its <code>filing_date</code> is the amendment&#x27;s date, not when the trade first became public, so <code>days_to_disclose</code> overstates the delay for those rows.</p>
+<h3>Why upper/lower case oddities?</h3>
+<p>Some older PDFs garble the case of the asset text (e.g. <code>(bAbA)</code>). <code>asset_description</code> is kept as filed; <code>ticker</code> is upper-cased.</p>
+<h3>How fresh is the data?</h3>
+<p>As fresh as the Clerk&#x27;s yearly index, which is regenerated regularly: the copy fetched on 2026-11-05 was dated 2026-11-04 and listed filings up to 2026-11-03. Each run reads the index and the PDFs live.</p>
+<h3>Is this trading advice?</h3>
+<p>No. This is a copy of public disclosures, with ranges instead of exact amounts and trades that become public weeks after they happen.</p>
+<h3>Is this legal?</h3>
+<p>These are public disclosures published by the Clerk under the STOCK Act. Users are responsible for complying with applicable law on the use of these disclosures, including 5 U.S.C. 13107.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/us-house-trades">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>

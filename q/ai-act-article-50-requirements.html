@@ -33,7 +33,7 @@
  },
  "about": {
   "@type": "SoftwareApplication",
-  "name": "EUR-Lex Scraper API: EU law article text, in force, amendments",
+  "name": "EUR-Lex Scraper API: EU legislation, article text, amendments",
   "url": "https://boscolabs.dev/eu-law-lookup.html"
  },
  "publisher": {
@@ -119,7 +119,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <article class="prose">
 <h1 class="sub">What does Article 50 of the AI Act require today, and has it been amended? Quote the text and link the source.</h1>
 <p class="lead">The current text of Article 50 of the AI Act (Regulation (EU) 2024/1689) from EUR-Lex, with any amending acts and the in-force status of the regulation.</p>
-<div class="facts"><div class="fact"><b>Answered by</b><a href="/eu-law-lookup.html">EUR-Lex Scraper API: EU law article text, in force, amendments</a></div><div class="fact"><b>Price</b>$0.005 per act or article returned</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
+<div class="facts"><div class="fact"><b>Answered by</b><a href="/eu-law-lookup.html">EUR-Lex Scraper API: EU legislation, article text, amendments</a></div><div class="fact"><b>Price</b>$0.005 per act or article returned</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
 <p>The Actor resolves &quot;AI Act&quot; to Regulation (EU) 2024/1689 on EUR-Lex and returns the article from the latest consolidated version: article_title, article_text, and article_amended_by if the article was changed. The act-level fields say whether it is in_force, its date_entry_into_force and the CELEX and ELI identifiers, with eur_lex_url and source_url. Consolidated texts are a documentation tool; only the Official Journal is authentic.</p>
 <h2>Tool input</h2>
 <pre><code>{
@@ -145,7 +145,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
   -d &#x27;{&quot;query&quot;: &quot;AI Act&quot;, &quot;article&quot;: &quot;50&quot;}&#x27;</code></pre>
 <p class="notice">Consolidated texts from EUR-Lex (© European Union) are a documentation tool with no legal effect; only the acts published in the Official Journal of the European Union are authentic.</p>
 <h2>Example output</h2>
-<p class="muted">Snapshot taken 2026-11-10, source links in each row. First 1 of 1 rows (snapshot runs stop at 5 rows); long values shortened.</p>
+<p class="muted">Snapshot taken 2026-12-15, source links in each row. First 1 of 1 rows (snapshot runs stop at 5 rows); long values shortened.</p>
 <pre><code>[
   {
     &quot;schema_version&quot;: &quot;1&quot;,

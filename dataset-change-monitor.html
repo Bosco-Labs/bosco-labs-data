@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scraper Change Monitor: new and changed items + alerts</title>
-<meta name="description" content="Compare each scraper run with the previous one and get only new, changed and removed items, matched by your key fields. Slack, email or webhook alerts.">
+<title>Price &amp; Product Change Monitor for Any Scraper + Slack</title>
+<meta name="description" content="Price change monitor for any Apify scraper: compare each run with the last, get only new products, price changes and removed items, plus a Slack alert.">
 <link rel="canonical" href="https://boscolabs.dev/dataset-change-monitor.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
 <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Bosco Labs blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
-<meta property="og:title" content="Scraper Change Monitor: new and changed items + alerts">
-<meta property="og:description" content="Compare each scraper run with the previous one and get only new, changed and removed items, matched by your key fields. Slack, email or webhook alerts.">
+<meta property="og:title" content="Price &amp; Product Change Monitor for Any Scraper + Slack">
+<meta property="og:description" content="Price change monitor for any Apify scraper: compare each run with the last, get only new products, price changes and removed items, plus a Slack alert.">
 <meta property="og:url" content="https://boscolabs.dev/dataset-change-monitor.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/dataset-change-monitor.png">
 <meta name="twitter:card" content="summary">
@@ -24,8 +24,8 @@
  "@graph": [
   {
    "@type": "SoftwareApplication",
-   "name": "Scraper Change Monitor: price & website changes + Slack alerts",
-   "description": "Website change detection for any scraper: compare each run with the previous one and get only new, changed and removed items (new products, price changes), matched by your key fields (e.g. url). Slack notification, Discord, Telegram, email or webhook alert per run. Add it as an integration.",
+   "name": "Scraper Change Monitor: new products & prices + Slack alerts",
+   "description": "Change monitor for any Apify scraper: compares each run with the previous one and returns only new, changed and (optionally) removed items: new products, price and stock changes, new listings. Matched by key fields such as url. Slack, Discord, Telegram, email or webhook alert; use as an integration.",
    "url": "https://boscolabs.dev/dataset-change-monitor.html",
    "image": "https://boscolabs.dev/icons/dataset-change-monitor.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/dataset-change-monitor"
   },
   {
@@ -63,7 +63,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Scraper Change Monitor: price & website changes + Slack alerts",
+     "name": "Scraper Change Monitor: new products & prices + Slack alerts",
      "item": "https://boscolabs.dev/dataset-change-monitor.html"
     }
    ]
@@ -145,11 +145,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#data-tools">Data tools</a></p>
 <article>
-<div class="head"><img src="/icons/dataset-change-monitor.svg" alt="" width="84" height="84"><div><h1>Scraper Change Monitor: price &amp; website changes + Slack alerts</h1><span class="badge live">On Apify Store</span></div></div>
+<div class="head"><img src="/icons/dataset-change-monitor.svg" alt="" width="84" height="84"><div><h1>Scraper Change Monitor: new products &amp; prices + Slack alerts</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead"><strong>Run any scraper on a schedule, get only what changed, and an alert.</strong> This Actor compares each run of your scraper with the previous one and outputs only the <strong>new</strong>, <strong>changed</strong> and (optionally) <strong>removed</strong> items, matched by your key fields such as <code>url</code>, <code>placeId</code> or <code>sku</code>. One summary per run goes to Slack, Discord, Telegram, email or any webhook. For price tracking, new listings, job boards, stock and competitor monitoring.</p>
+<p class="lead"><strong>Change monitor for any scraper: each run, get only the new, changed and (optionally) removed items, plus one alert.</strong> It compares your scraper&#x27;s latest dataset with the previous run, matched by key fields such as <code>url</code>, <code>placeId</code> or <code>sku</code>, and sends a summary to <strong>Slack</strong>, Discord, Telegram, email or any webhook. Built for <strong>competitor price monitoring</strong>, <strong>new product</strong> and listing alerts, stock tracking and job boards.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.001 per change reported</div><div class="fact"><b>Domain</b>Data tools</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.001 per change reported ($1 per 1,000); unchanged items, the baseline run and alerts are free; no start fee. The run stops at your max charge limit, and changes it couldn&#x27;t report are reported on the next run.</p>
+<p><strong>Pricing (pay per event):</strong> $0.001 per change reported ($1 per 1,000; $0.0007 to $0.0009 on Apify&#x27;s Bronze, Silver and Gold discount tiers) plus Apify&#x27;s $0.00005 start event per run. Unchanged items, the baseline run and alerts cost nothing more. The run stops at your max charge limit, and changes it couldn&#x27;t report are reported on the next run.</p>
 <div class="actions"><a class="btn" href="https://apify.com/bosco_labs/dataset-change-monitor">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -158,9 +158,17 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li>&ldquo;Compare today&#x27;s run of my shop scraper with the previous one by url and tell me which prices changed.&rdquo;</li></ul>
+
 </div>
 <h2>Example</h2>
-<div class="two"><div><h3>Input</h3><pre><code>{&quot;datasetId&quot;: &quot;&lt;the run&#x27;s dataset ID&gt;&quot;, &quot;monitorName&quot;: &quot;shop&quot;, &quot;keyFields&quot;: [&quot;url&quot;], &quot;watchFields&quot;: [&quot;price&quot;]}</code></pre></div>
+<div class="two"><div><h3>Input</h3><pre><code>{
+  &quot;items&quot;: [
+    {&quot;url&quot;: &quot;https://shop.example/p/1&quot;, &quot;title&quot;: &quot;Desk lamp&quot;, &quot;price&quot;: 19.99, &quot;stock&quot;: 12},
+    {&quot;url&quot;: &quot;https://shop.example/p/9&quot;, &quot;title&quot;: &quot;Floor lamp&quot;, &quot;price&quot;: 49, &quot;stock&quot;: 3}
+  ],
+  &quot;keyFields&quot;: [&quot;url&quot;],
+  &quot;watchFields&quot;: [&quot;price&quot;, &quot;stock&quot;]
+}</code></pre></div>
 <div><h3>Output</h3><pre><code>[{&quot;change_type&quot;: &quot;changed&quot;, &quot;key&quot;: {&quot;url&quot;: &quot;https://shop.example/p/1&quot;},
   &quot;changed_fields&quot;: [&quot;price&quot;], &quot;previous&quot;: {&quot;price&quot;: 19.99},
   &quot;item&quot;: {&quot;url&quot;: &quot;https://shop.example/p/1&quot;, &quot;title&quot;: &quot;Desk lamp&quot;, &quot;price&quot;: 17.49, &quot;stock&quot;: 12},
@@ -214,16 +222,32 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>alertWhenNoChanges</code></td><td>boolean</td><td>Send the alert even when a run found no changes (a daily &quot;all quiet&quot;). Default false.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>Why does the first run report nothing?</strong> There is nothing to compare with yet. It saves the baseline for free, so you don&#x27;t pay for every item on day one. Turn on <code>reportOnFirstRun</code> if you do want them all as new. Pasted items are the exception: they are always reported as new on a monitor&#x27;s first run.</p>
-<p><strong>Where is the saved state?</strong> In a named key-value store <code>dataset-change-monitor-state</code> in your own Apify account, under the records <code>&lt;monitorName&gt;-meta</code> and <code>&lt;monitorName&gt;-000</code> to <code>-127</code>. It holds fingerprints (hashes), the key values and the old values of small fields (with <code>watchFields</code>, the watched values; with <code>compareWholeItem</code>, the items themselves, so removals can be shown). Delete those records to start over.</p>
-<p><strong>I updated from an older version: why is <code>previous</code> null?</strong> Older versions kept fingerprints only. The first run after the update can&#x27;t know the old values, so <code>previous</code> is null for that run&#x27;s changes; it saves them, and from the next run on <code>previous</code> is filled. Nothing else changes: no new baseline, no extra charges.</p>
-<p><strong>What if I change <code>keyFields</code>, <code>ignoreFields</code> or <code>watchFields</code>?</strong> The monitor starts a new baseline on the next run (with a warning in the log), because old and new fingerprints can&#x27;t be compared.</p>
-<p><strong>Why is &quot;removed&quot; off by default?</strong> A scraper run that stopped early, or was blocked, still &quot;succeeds&quot; with fewer items, and every missing item would be reported as removed. Turn it on when your scraper reliably returns the full list.</p>
-<p><strong>How many items can one monitor hold?</strong> Millions. Measured with 1 million shop items of 10 small fields: the state took 117 MB (the largest of the 128 records 0.95 MB, far under Apify&#x27;s 9 MB record limit) and about 600 MB of memory, under the 1 GB default; comparing them took about a minute. Items with 20+ text fields need up to about 1.3 GB per million: give such a monitor 2 GB of memory. Up to 8 GB of memory covers roughly 8 million small items. Past that, a state record would pass 9 MB: the run then saves fingerprints only (<code>previous</code> stays null, with a warning in the log; use <code>watchFields</code> for the fields whose old values you need). If even that passes 9 MB, the run ends with that message without saving, and the old state stays intact: split the list over several monitors. The size is known only after the read, so change rows found on the way are already pushed and charged, and the next run reports them again (the message says how many). A first run with the default silent baseline charges nothing.</p>
-<p><strong>What if the run hits my max charge limit?</strong> It stops pushing rows. Changes that weren&#x27;t reported are not marked as seen, so the next run reports them.</p>
-<p><strong>What if the run crashes or is restarted?</strong> The state is saved only at the end, after the changes are in the dataset, so a crash loses nothing: the next run finds the same changes. After a platform restart, rows already written are not charged again.</p>
-<p><strong>Two items with the same key in one dataset?</strong> The first one counts; the rest are skipped and counted as <code>duplicate_keys</code> in the log. Items without any key field are skipped too.</p>
-<p><strong>Which datasets can it read?</strong> Only the one you pick or pass in <code>datasetId</code>. The Actor runs with limited permissions.</p>
+<h3>Does it scrape websites itself?</h3>
+<p>No. It reads only the Apify dataset you pick (or pass from an integration) or the items you paste, through the Apify API with the run&#x27;s own token. Nothing is scraped and no login or cookies are needed; the only outside calls are the alerts you set up. Pair it with any scraper you already run; how fresh the changes are depends on how often that scraper runs.</p>
+<h3>Why does the first run report nothing?</h3>
+<p>There is nothing to compare with yet. It saves the baseline without charging for items, so you don&#x27;t pay for every item on day one. Turn on <code>reportOnFirstRun</code> if you do want them all as new. Pasted items are the exception: they are always reported as new on a monitor&#x27;s first run.</p>
+<h3>Why is every item reported as changed?</h3>
+<p>Your scraper probably adds a field that differs on every run, such as a run timestamp the default <code>ignoreFields</code> don&#x27;t cover. Add it to <code>ignoreFields</code>, or list only the fields you care about in <code>watchFields</code>.</p>
+<h3>Where is the saved state?</h3>
+<p>In a named key-value store <code>dataset-change-monitor-state</code> in your own Apify account, under the records <code>&lt;monitorName&gt;-meta</code> and <code>&lt;monitorName&gt;-000</code> to <code>-127</code>. It holds fingerprints (hashes), the key values and the old values of small fields (with <code>watchFields</code>, the watched values; with <code>compareWholeItem</code>, the items themselves, so removals can be shown). Delete those records to start over.</p>
+<h3>I updated from an older version: why is <code>previous</code> null?</h3>
+<p>Older versions kept fingerprints only. The first run after the update can&#x27;t know the old values, so <code>previous</code> is null for that run&#x27;s changes; it saves them, and from the next run on <code>previous</code> is filled. Nothing else changes: no new baseline, no extra charges.</p>
+<h3>What if I change <code>keyFields</code>, <code>ignoreFields</code> or <code>watchFields</code>?</h3>
+<p>The monitor starts a new baseline on the next run (with a warning in the log), because old and new fingerprints can&#x27;t be compared.</p>
+<h3>Why is &quot;removed&quot; off by default?</h3>
+<p>A scraper run that stopped early, or was blocked, still &quot;succeeds&quot; with fewer items, and every missing item would be reported as removed. Turn it on when your scraper reliably returns the full list.</p>
+<h3>How many items can one monitor hold?</h3>
+<p>Millions. Measured with 1 million shop items of 10 small fields: the state took 117 MB (the largest of the 128 records 0.95 MB, far under Apify&#x27;s 9 MB record limit) and about 600 MB of memory, under the 1 GB default; comparing them took about a minute. Items with 20+ text fields need up to about 1.3 GB per million: give such a monitor 2 GB of memory. Up to 8 GB of memory covers roughly 8 million small items. Past that, a state record would pass 9 MB: the run then saves fingerprints only (<code>previous</code> stays null, with a warning in the log; use <code>watchFields</code> for the fields whose old values you need). If even that passes 9 MB, the run ends with that message without saving, and the old state stays intact: split the list over several monitors. The size is known only after the read, so change rows found on the way are already pushed and charged, and the next run reports them again (the message says how many). A first run with the default silent baseline charges no change rows.</p>
+<h3>What if the run hits my max charge limit?</h3>
+<p>It stops pushing rows. Changes that weren&#x27;t reported are not marked as seen, so the next run reports them.</p>
+<h3>What if the run crashes or is restarted?</h3>
+<p>The state is saved only at the end, after the changes are in the dataset, so a crash loses nothing: the next run finds the same changes. After a platform restart, rows already written are not charged again.</p>
+<h3>Two items with the same key in one dataset?</h3>
+<p>The first one counts; the rest are skipped and counted as <code>duplicate_keys</code> in the log. Items without any key field are skipped too.</p>
+<h3>Can I use it from the API, Make, Zapier or n8n?</h3>
+<p>Yes. Start it with the Apify API (see Setup) or from any tool that can run an Apify Actor, and send the alert to Zapier, Make, n8n or your own endpoint with <code>webhookUrl</code>. The changes are also in the run&#x27;s dataset, which you can download as JSON, CSV or Excel.</p>
+<h3>Which datasets can it read?</h3>
+<p>Only the one you pick or pass in <code>datasetId</code>. The Actor runs with limited permissions.</p>
 <div class="actions"><a class="btn" href="https://apify.com/bosco_labs/dataset-change-monitor">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>

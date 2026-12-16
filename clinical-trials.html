@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClinicalTrials.gov API: trial search and NCT lookup</title>
-<meta name="description" content="Clinical trials as compact JSON: status, phase, sponsor, conditions, interventions, enrollment, dates, countries, results. Search or look up NCT numbers.">
+<title>ClinicalTrials.gov Scraper &amp; API: trial search, NCT lookup</title>
+<meta name="description" content="ClinicalTrials.gov scraper and API: search clinical trials by condition, drug, sponsor, phase and recruiting status, or look up NCT numbers. JSON or CSV.">
 <link rel="canonical" href="https://boscolabs.dev/clinical-trials.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
 <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Bosco Labs blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
-<meta property="og:title" content="ClinicalTrials.gov API: trial search and NCT lookup">
-<meta property="og:description" content="Clinical trials as compact JSON: status, phase, sponsor, conditions, interventions, enrollment, dates, countries, results. Search or look up NCT numbers.">
+<meta property="og:title" content="ClinicalTrials.gov Scraper &amp; API: trial search, NCT lookup">
+<meta property="og:description" content="ClinicalTrials.gov scraper and API: search clinical trials by condition, drug, sponsor, phase and recruiting status, or look up NCT numbers. JSON or CSV.">
 <meta property="og:url" content="https://boscolabs.dev/clinical-trials.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/clinical-trials.png">
 <meta name="twitter:card" content="summary">
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/clinical-trials"
   },
   {
@@ -147,9 +147,9 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <article>
 <div class="head"><img src="/icons/clinical-trials.svg" alt="" width="84" height="84"><div><h1>ClinicalTrials.gov Scraper &amp; API: clinical trials, NCT lookup</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead"><strong>Answers &quot;which trials?&quot; and &quot;where does this trial stand?&quot; in one call</strong>: status, phase, sponsor, conditions, drugs, enrollment, start and primary completion dates, site countries, primary outcomes and whether results are posted, as one compact JSON row per trial with a link to its ClinicalTrials.gov record. Built for <strong>AI agents</strong> and people in pharma, biotech, health research and investing.</p>
+<p class="lead"><strong>ClinicalTrials.gov scraper and API for clinical trial data</strong>: search trials by condition, drug, sponsor, phase, recruiting status, site country and dates, or look up NCT numbers. Each trial is one compact JSON row with status, phase, sponsor, conditions, interventions, enrollment, start and primary completion dates, site countries, primary outcomes and whether results are posted, plus a link to its ClinicalTrials.gov record. Built for <strong>AI agents</strong> and people in pharma, biotech, health research and investing.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.004 per trial</div><div class="fact"><b>Domain</b>Macro, health &amp; places</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.004 per trial returned. Invalid input, unknown NCT numbers and empty searches cost nothing.</p>
+<p><strong>Pricing (pay per event):</strong> $0.004 per trial returned (from $0.0028 on higher Apify discount tiers). Invalid input, unknown NCT numbers and empty searches add no trial charge.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/clinical-trials">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -161,6 +161,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li>&ldquo;What is the status and primary completion date of NCT05813925? Cite the ClinicalTrials.gov record.&rdquo;</li><li><a href="/q/nct05813925-status-completion-date.html">What is the status and primary completion date of NCT05813925?</a></li><li><a href="/q/recruiting-phase-3-obesity-trials-europe.html">Which phase 3 obesity trials of semaglutide or tirzepatide are recruiting in Europe?</a></li><li><a href="/q/alzheimers-phase-3-trials-with-results.html">Which phase 3 Alzheimer&#x27;s trials posted results with a primary completion since 2024?</a></li><li><a href="/q/novo-nordisk-obesity-trials-recruiting.html">Which obesity trials is Novo Nordisk running right now?</a></li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{ &quot;nctIds&quot;: [&quot;NCT05813925&quot;, &quot;NCT04368728&quot;] }</code></pre></div>
@@ -287,13 +288,24 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>detail</code></td><td>string</td><td>&quot;summary&quot; (default): the compact dossier. &quot;full&quot; also fills eligibility (criteria up to 4,000 characters, sex, ages), arms (up to 20), secondary outcomes (up to 15) and sites (facility, city, country, status; up to 100). Same price.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>How fresh is it?</strong> Live: every run queries ClinicalTrials.gov, which updates its data daily (<code>data_processed_at</code> is its latest processing time). Sponsors update their own records, so a status can lag reality; <code>last_update_posted</code> shows when the record last changed.</p>
-<p><strong>Does &quot;recruiting in Europe&quot; mean the European sites are recruiting?</strong> It means the trial&#x27;s overall status is recruiting and at least one site is in Europe. Per-site status is in <code>sites[].status</code> with <code>detail: &quot;full&quot;</code>.</p>
-<p><strong>Why does a drug class like &quot;GLP-1&quot; find few trials?</strong> The intervention search matches what registrants wrote. Name the molecules (<code>semaglutide OR tirzepatide ...</code>) for full coverage.</p>
-<p><strong>Are results (outcome data) included?</strong> <code>has_results</code> and <code>results_first_posted</code> say whether and when results were posted; the result tables themselves are not included (open <code>source_url</code>).</p>
-<p><strong>What is left out?</strong> Contact persons, investigators and officials (names, emails, phones); the responsible-party investigator; detailed descriptions, references, IPD-sharing and oversight details. When the record lists a private individual as lead sponsor (class <code>INDIV</code>), <code>sponsor</code> is <code>null</code>; some sponsor-investigators are registered under class <code>OTHER</code> and do appear by name, as on ClinicalTrials.gov.</p>
-<p><strong>Coverage?</strong> Everything on ClinicalTrials.gov (over 500,000 studies worldwide, US and non-US). Trials registered only elsewhere (EU CTIS, ISRCTN, jRCT, ...) are not included.</p>
-<p><strong>Not medical advice.</strong> This is registry data for research; patients should talk to their doctor and the study team listed on ClinicalTrials.gov.</p>
+<h3>How fresh is the clinical trial data?</h3>
+<p>Live: every run queries ClinicalTrials.gov, which updates its data daily (<code>data_processed_at</code> is its latest processing time). Sponsors update their own records, so a status can lag reality; <code>last_update_posted</code> shows when the record last changed.</p>
+<h3>Does &quot;recruiting in Europe&quot; mean the European sites are recruiting?</h3>
+<p>It means the trial&#x27;s overall status is recruiting and at least one site is in Europe. Per-site status is in <code>sites[].status</code> with <code>detail: &quot;full&quot;</code>.</p>
+<h3>Why does a drug class like &quot;GLP-1&quot; find few trials?</h3>
+<p>The intervention search matches what registrants wrote. Name the molecules (<code>semaglutide OR tirzepatide ...</code>) for full coverage.</p>
+<h3>Are results (outcome data) included?</h3>
+<p><code>has_results</code> and <code>results_first_posted</code> say whether and when results were posted; the result tables themselves are not included (open <code>source_url</code>).</p>
+<h3>What is left out?</h3>
+<p>Contact persons, investigators and officials (names, emails, phones); the responsible-party investigator; detailed descriptions, references, IPD-sharing and oversight details. When the record lists a private individual as lead sponsor (class <code>INDIV</code>), <code>sponsor</code> is <code>null</code>; some sponsor-investigators are registered under class <code>OTHER</code> and do appear by name, as on ClinicalTrials.gov.</p>
+<h3>Which trials are covered?</h3>
+<p>Everything on ClinicalTrials.gov (over 500,000 studies worldwide, US and non-US). Trials registered only elsewhere (EU CTIS, ISRCTN, jRCT, ...) are not included.</p>
+<h3>Can I use ClinicalTrials.gov data?</h3>
+<p>ClinicalTrials.gov is a U.S. Government database that allows reuse under its Terms and Conditions, which ask you to credit the source, give the processing and retrieval dates and state modifications. Every row carries that in <code>attribution</code>; see Source and terms.</p>
+<h3>Why did my run return no rows?</h3>
+<p>Read the run&#x27;s status message. Invalid input (for example a malformed NCT number or date) and searches with no matches end the run without a trial charge and say what to change; NCT numbers that are not found are listed. If ClinicalTrials.gov is down or answers unexpectedly, the run fails with a message naming it; try again a few minutes later.</p>
+<h3>Is this medical advice?</h3>
+<p>No. This is registry data for research; patients should talk to their doctor and the study team listed on ClinicalTrials.gov.</p>
 <p>Data from ClinicalTrials.gov, a database of the U.S. National Library of Medicine (U.S. Government); not endorsed by NLM or NIH. Following the <a href="https://clinicaltrials.gov/about-site/terms-conditions">ClinicalTrials.gov Terms and Conditions</a>, every row credits ClinicalTrials.gov, shows the date ClinicalTrials.gov processed the data (<code>data_processed_at</code>) and the retrieval date, and states the modifications: only the fields above are kept, personal contact details are removed, and long texts and lists are shortened (cut texts end with <code>[truncated]</code>; the caps are listed above). No proprietary rights are claimed. Don&#x27;t use any contact information from ClinicalTrials.gov for marketing. Some data may be subject to third-party copyright; keep data you store current.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/clinical-trials">Run it on Apify Store &rarr;</a></div>
 </div>

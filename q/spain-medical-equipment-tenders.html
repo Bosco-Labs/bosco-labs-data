@@ -33,7 +33,7 @@
  },
  "about": {
   "@type": "SoftwareApplication",
-  "name": "EU Tenders API (TED): public procurement & contract awards",
+  "name": "TED EU Tenders API: government procurement & contract awards",
   "url": "https://boscolabs.dev/eu-tenders.html"
  },
  "publisher": {
@@ -115,11 +115,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Bosco Labs</a>
 <nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/more.html">More data</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
 <main class="wrap" id="main">
-<p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/q/index.html">Questions</a> &rsaquo; <a href="/eu-tenders.html">EU Tenders API (TED)</a></p>
+<p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/q/index.html">Questions</a> &rsaquo; <a href="/eu-tenders.html">TED EU Tenders API</a></p>
 <article class="prose">
 <h1 class="sub">Which Spanish hospitals are tendering for medical equipment right now?</h1>
 <p class="lead">Open TED tenders from Spanish health services for medical equipment and consumables (CPV 331), with buyer, deadline, estimated value and a link.</p>
-<div class="facts"><div class="fact"><b>Answered by</b><a href="/eu-tenders.html">EU Tenders API (TED): public procurement &amp; contract awards</a></div><div class="fact"><b>Price</b>$0.002 per notice</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
+<div class="facts"><div class="fact"><b>Answered by</b><a href="/eu-tenders.html">TED EU Tenders API: government procurement &amp; contract awards</a></div><div class="fact"><b>Price</b>$0.002 per notice plus $0.00005 per run</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
 <p>TED, the EU&#x27;s procurement journal, lists open calls by Spanish health services for medical equipment and consumables (CPV 331). Each notice has buyer, city, deadline, estimated_value in EUR, CPV codes, number of lots, procedure type and a ted_url to the notice, newest first.</p>
 <h2>Tool input</h2>
 <pre><code>{
@@ -140,7 +140,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p>Then ask:</p>
 <pre><code>Use the bosco_labs/eu-tenders tool to answer: Which Spanish hospitals are tendering for medical equipment right now?</code></pre>
 <h2>Call the Apify API</h2>
-<p>Runs the Actor and returns the rows in one request, billed to your Apify account ($0.002 per notice).</p>
+<p>Runs the Actor and returns the rows in one request, billed to your Apify account ($0.002 per notice plus $0.00005 per run).</p>
 <pre><code>curl https://api.apify.com/v2/acts/bosco_labs~eu-tenders/run-sync-get-dataset-items \
   -H &quot;Authorization: Bearer $APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
@@ -153,38 +153,36 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
   -d &#x27;{&quot;countries&quot;: [&quot;ES&quot;], &quot;cpvCodes&quot;: [&quot;331&quot;], &quot;noticeTypes&quot;: [&quot;contract_notice&quot;], &quot;maxResults&quot;: 50}&#x27;</code></pre>
 
 <h2>Example output</h2>
-<p class="muted">Snapshot taken 2026-11-10, source links in each row. First 1 of 5 rows (snapshot runs stop at 5 rows); long values shortened.</p>
+<p class="muted">Snapshot taken 2026-12-15, source links in each row. First 1 of 5 rows (snapshot runs stop at 5 rows); long values shortened.</p>
 <pre><code>[
   {
     &quot;schema_version&quot;: &quot;1&quot;,
-    &quot;notice_id&quot;: &quot;782687-2026&quot;,
+    &quot;notice_id&quot;: &quot;869614-2026&quot;,
     &quot;notice_type&quot;: &quot;contract_notice&quot;,
     &quot;ted_notice_type&quot;: &quot;cn-standard&quot;,
-    &quot;published&quot;: &quot;2026-11-10&quot;,
-    &quot;deadline&quot;: &quot;2026-12-09T14:00:00+01:00&quot;,
-    &quot;title&quot;: &quot;Spain – Workstations – Suministro de estaciones de radiodiagnóstico en centros del Servicio Gallego de Salud.&quot;,
+    &quot;published&quot;: &quot;2026-12-15&quot;,
+    &quot;deadline&quot;: &quot;2026-12-28T14:00:00+01:00&quot;,
+    &quot;title&quot;: &quot;Spain – Medical consumables – Suministro material fungible e implantes de artroscopía lote 1 con cesión obligatoria de 6 torres de artroscopía e instrumental...&quot;,
     &quot;title_language&quot;: &quot;eng&quot;,
-    &quot;description&quot;: &quot;Suministro de estaciones de radiodiagnóstico en centros del Servicio Gallego de Salud.&quot;,
+    &quot;description&quot;: &quot;Suministro material fungible e implantes de artroscopía lote 1 con cesión obligatoria de 6 torres de artroscopía e instrumental auxiliar necesario por todos ...&quot;,
     &quot;description_language&quot;: &quot;spa&quot;,
-    &quot;buyer_name&quot;: &quot;Servicio Gallego de Salud&quot;,
+    &quot;buyer_name&quot;: &quot;Consorci Sanitari Integral&quot;,
     &quot;buyer_country&quot;: &quot;ESP&quot;,
-    &quot;buyer_city&quot;: &quot;Santiago de Compostela&quot;,
+    &quot;buyer_city&quot;: &quot;L’Hospitalet de Llobregat&quot;,
     &quot;cpv_codes&quot;: [
-      &quot;30214000&quot;,
-      &quot;33111800&quot;,
-      &quot;33124200&quot;
+      &quot;33140000&quot;
     ],
-    &quot;main_cpv&quot;: &quot;30214000&quot;,
-    &quot;estimated_value&quot;: 276000,
+    &quot;main_cpv&quot;: &quot;33140000&quot;,
+    &quot;estimated_value&quot;: 2680421.5,
     &quot;awarded_value&quot;: null,
     &quot;currency&quot;: &quot;EUR&quot;,
     &quot;winner_names&quot;: null,
     &quot;procedure_type&quot;: &quot;open&quot;,
-    &quot;lots_count&quot;: 1,
-    &quot;ted_url&quot;: &quot;https://ted.europa.eu/en/notice/-/detail/782687-2026&quot;,
-    &quot;source_url&quot;: &quot;https://ted.europa.eu/en/notice/-/detail/782687-2026&quot;,
+    &quot;lots_count&quot;: 12,
+    &quot;ted_url&quot;: &quot;https://ted.europa.eu/en/notice/-/detail/869614-2026&quot;,
+    &quot;source_url&quot;: &quot;https://ted.europa.eu/en/notice/-/detail/869614-2026&quot;,
     &quot;provided_by&quot;: &quot;Bosco Labs (boscolabs.dev)&quot;,
-    &quot;retrieved_at&quot;: &quot;2026-11-10T15:17:33+00:00&quot;
+    &quot;retrieved_at&quot;: &quot;2026-12-15T02:53:51+00:00&quot;
   }
 ]</code></pre>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/eu-tenders">Run it on Apify Store &rarr;</a><a class="btn ghost" href="/eu-tenders.html">All fields and limits</a></div>

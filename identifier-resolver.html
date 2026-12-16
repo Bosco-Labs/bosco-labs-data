@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ISIN to LEI, CIK, FIGI &amp; Ticker Resolver API</title>
-<meta name="description" content="Resolve an ISIN, LEI, CIK, ticker, FIGI or company name to issuer name, LEI, CIK, tickers, FIGIs, CFI code and EU trading venues, each with a source URL.">
+<title>ISIN to LEI, CIK &amp; Ticker Lookup API: GLEIF, OpenFIGI, SEC</title>
+<meta name="description" content="ISIN to LEI lookup API: map an ISIN, LEI, CIK, ticker, FIGI or company name to issuer name, LEI, CIK, tickers, FIGIs and EU venues, each with a source URL.">
 <link rel="canonical" href="https://boscolabs.dev/identifier-resolver.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
 <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Bosco Labs blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
-<meta property="og:title" content="ISIN to LEI, CIK, FIGI &amp; Ticker Resolver API">
-<meta property="og:description" content="Resolve an ISIN, LEI, CIK, ticker, FIGI or company name to issuer name, LEI, CIK, tickers, FIGIs, CFI code and EU trading venues, each with a source URL.">
+<meta property="og:title" content="ISIN to LEI, CIK &amp; Ticker Lookup API: GLEIF, OpenFIGI, SEC">
+<meta property="og:description" content="ISIN to LEI lookup API: map an ISIN, LEI, CIK, ticker, FIGI or company name to issuer name, LEI, CIK, tickers, FIGIs and EU venues, each with a source URL.">
 <meta property="og:url" content="https://boscolabs.dev/identifier-resolver.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/identifier-resolver.png">
 <meta name="twitter:card" content="summary">
@@ -24,8 +24,8 @@
  "@graph": [
   {
    "@type": "SoftwareApplication",
-   "name": "ISIN, LEI, CIK, FIGI & Ticker Resolver API (crosswalk)",
-   "description": "Issuer legal name, LEI, CIK, tickers, ISINs, FIGIs, CFI code and EU trading venues for one ISIN, LEI, CIK, ticker, FIGI or company name. Check digits validated first; a source URL per value. Data from GLEIF, OpenFIGI, SEC and ESMA FIRDS.",
+   "name": "ISIN, LEI, CIK, FIGI & Ticker Lookup API: identifier mapping",
+   "description": "Issuer legal name, LEI, CIK, tickers, ISINs, FIGIs, CFI code and EU trading venues for one ISIN, LEI, CIK, ticker, FIGI or company name: ISIN to LEI, ticker to CIK, LEI to ISINs. Check digits validated first; a source URL per value. Data from GLEIF, OpenFIGI, SEC and ESMA FIRDS.",
    "url": "https://boscolabs.dev/identifier-resolver.html",
    "image": "https://boscolabs.dev/icons/identifier-resolver.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/identifier-resolver"
   },
   {
@@ -63,7 +63,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "ISIN, LEI, CIK, FIGI & Ticker Resolver API (crosswalk)",
+     "name": "ISIN, LEI, CIK, FIGI & Ticker Lookup API: identifier mapping",
      "item": "https://boscolabs.dev/identifier-resolver.html"
     }
    ]
@@ -145,11 +145,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#finance-sec">Finance &amp; SEC</a></p>
 <article>
-<div class="head"><img src="/icons/identifier-resolver.svg" alt="" width="84" height="84"><div><h1>ISIN, LEI, CIK, FIGI &amp; Ticker Resolver API (crosswalk)</h1><span class="badge live">On Apify Store</span></div></div>
+<div class="head"><img src="/icons/identifier-resolver.svg" alt="" width="84" height="84"><div><h1>ISIN, LEI, CIK, FIGI &amp; Ticker Lookup API: identifier mapping</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead"><strong>One identifier in, the whole crosswalk out:</strong> give an ISIN, LEI, SEC CIK, ticker, FIGI or company name and get the issuer&#x27;s legal name, LEI, CIK, tickers per exchange, ISINs, FIGIs, CFI code and the EU trading venues, each value with its source URL. Built for <strong>AI agents</strong> and people who join datasets keyed by different identifiers (KYC, portfolio data, filings research).</p>
+<p class="lead"><strong>ISIN, LEI, CIK, FIGI and ticker lookup in one call:</strong> give an ISIN, LEI, SEC CIK, ticker, FIGI or company name and get the issuer&#x27;s legal name, <strong>LEI</strong>, <strong>CIK</strong>, <strong>tickers</strong> per exchange, <strong>ISINs</strong>, <strong>FIGIs</strong>, CFI code and the EU trading venues, each value with its source URL. This <strong>identifier mapping</strong> (crosswalk) reads GLEIF, OpenFIGI, the SEC and ESMA FIRDS live. Built for <strong>AI agents</strong> and people who join datasets keyed by different identifiers (KYC, portfolio data, filings research).</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.002 per resolved identifier</div><div class="fact"><b>Domain</b>Finance &amp; SEC</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.002 per resolved identifier (<code>resolve</code>). A malformed identifier (wrong ISIN/LEI/FIGI check digit), an identifier nobody knows, or a failed source costs nothing.</p>
+<p><strong>Pricing (pay per event):</strong> $0.002 per resolved identifier (<code>resolve</code>). A malformed identifier (wrong ISIN/LEI/FIGI check digit), an identifier nobody knows, or a failed source is not charged.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/identifier-resolver">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -161,6 +161,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li>&ldquo;What is the LEI, CIK and home-market FIGI of ISIN NL0010273215, and on how many EU venues does it trade? Cite the sources.&rdquo;</li><li><a href="/q/isin-us0378331005-to-ticker-cik-lei.html">Convert ISIN US0378331005 to its ticker, CIK and LEI.</a></li><li><a href="/q/nvidia-cik-number.html">What is Nvidia&#x27;s SEC CIK number, and what are its ISIN and LEI?</a></li><li><a href="/q/lei-lookup-company-name.html">Which company does LEI 549300GKFG0RYRRQ1414 belong to?</a></li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{ &quot;identifier&quot;: &quot;US0378331005&quot; }</code></pre></div>
@@ -284,14 +285,26 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>exchange</code></td><td>string</td><td>Only for a ticker outside the US: a Bloomberg exchange code (&quot;LN&quot; London, &quot;GR&quot; Germany, &quot;NA&quot; Amsterdam, &quot;FP&quot; Paris, &quot;JT&quot; Tokyo, &quot;SW&quot; Swiss) or a 4-letter MIC (&quot;XLON&quot;, &quot;XAMS&quot;). Empty (default) = US tickers from the SEC&#x27;s list. With an exchange, an all-digit identifier is read as a ticker (&quot;7974&quot; + &quot;JT&quot; = Nintendo), not a CIK.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>Where does the data come from?</strong> Four official or openly licensed sources, called live: GLEIF (LEI records and the ISIN-to-LEI map), OpenFIGI (FIGIs and listings), the SEC (CIKs and US tickers) and ESMA&#x27;s FIRDS register (CFI code, instrument name, EU trading venues).</p>
-<p><strong>Can I reuse the output?</strong> The sources allow it, with these terms, quoted: - GLEIF: &quot;The data available through the Access Service are provided under the CC0 licence&quot;. You must not create the impression that the data or this service are &quot;provided or supported or authorized&quot; by GLEIF. GLEIF calls its ISIN-to-LEI files &quot;open source&quot; and names no separate licence for them; this Actor reads them through the same API. - OpenFIGI: Bloomberg &quot;hereby dedicates FIGI Identifiers to the public domain&quot;, including &quot;redistribution of the FIGI Identifiers to your customers&quot;. Names, tickers and exchange codes come with OpenFIGI&#x27;s &quot;as is&quot; disclaimer. - SEC: &quot;Information presented on sec.gov is considered public information and may be copied or further distributed&quot;. - ESMA: reproduction is &quot;authorised ... provided the source is acknowledged&quot;, and where it is sold &quot;the publisher must inform buyers that it may be obtained free of charge through ESMA website&quot;. <strong>So: the FIRDS fields in this output are available free of charge from ESMA</strong> at https://registers.esma.europa.eu/publication/searchRegister?core=esma_registers_firds. You pay for the join, the validation and the speed, not for ESMA&#x27;s data. ESMA does not endorse this service.</p>
-<p><strong>What is not covered?</strong> CUSIP and SEDOL (licensed identifiers; not used or returned). FIRDS covers only instruments admitted to or traded on EU/EEA venues, so a US-only small cap has no CFI code or venues. CIKs exist only for SEC registrants. FIRDS is searched by ISIN, LEI and share name only (one query each, no bulk download); derivatives with thousands of venue records are cut at 500 records.</p>
-<p><strong>How good is name matching?</strong> Best with the full legal name (&quot;Siemens AG&quot;, &quot;Toyota Motor Corporation&quot;). A name is matched to an exact SEC company name, else to the issuer whose shares carry that name on the most EU venues, else to an exact GLEIF name. <code>match_confidence</code>, <code>match_note</code> and <code>alternatives</code> say how sure the match is; for certainty pass an ISIN or LEI.</p>
-<p><strong>What if OpenFIGI is busy?</strong> OpenFIGI allows 25 mapping requests a minute per caller. Answers are cached for 6 hours. When the limit is hit, the row still comes back with the GLEIF, SEC and FIRDS fields, FIGI fields <code>null</code> and a warning saying when to retry. A FIGI or a non-US ticker can only be resolved through OpenFIGI, so those fail (no charge) while it is limited.</p>
-<p><strong>How fresh is it?</strong> Live on every call: GLEIF updates daily, FIRDS publishes daily, the SEC ticker list is cached for at most 6 hours per run.</p>
-<p><strong>Personal data?</strong> None. GLEIF records of sole proprietors (natural persons) are never used for name matches.</p>
-<p><strong>Is this investment advice?</strong> No. It returns identifiers and reference data as the sources publish them.</p>
+<h3>Where does the data come from?</h3>
+<p>Four official or openly licensed sources, called live: GLEIF (LEI records and the ISIN-to-LEI map), OpenFIGI (FIGIs and listings), the SEC (CIKs and US tickers) and ESMA&#x27;s FIRDS register (CFI code, instrument name, EU trading venues).</p>
+<h3>Can I reuse the output?</h3>
+<p>The sources allow it, with these terms, quoted: - GLEIF: &quot;The data available through the Access Service are provided under the CC0 licence&quot;. You must not create the impression that the data or this service are &quot;provided or supported or authorized&quot; by GLEIF. GLEIF calls its ISIN-to-LEI files &quot;open source&quot; and names no separate licence for them; this Actor reads them through the same API. - OpenFIGI: Bloomberg &quot;hereby dedicates FIGI Identifiers to the public domain&quot;, including &quot;redistribution of the FIGI Identifiers to your customers&quot;. Names, tickers and exchange codes come with OpenFIGI&#x27;s &quot;as is&quot; disclaimer. - SEC: &quot;Information presented on sec.gov is considered public information and may be copied or further distributed&quot;. - ESMA: reproduction is &quot;authorised ... provided the source is acknowledged&quot;, and where it is sold &quot;the publisher must inform buyers that it may be obtained free of charge through ESMA website&quot;. <strong>So: the FIRDS fields in this output are available free of charge from ESMA</strong> at https://registers.esma.europa.eu/publication/searchRegister?core=esma_registers_firds. You pay for the join, the validation and the speed, not for ESMA&#x27;s data. ESMA does not endorse this service.</p>
+<h3>What is not covered?</h3>
+<p>CUSIP and SEDOL (licensed identifiers; not used or returned). FIRDS covers only instruments admitted to or traded on EU/EEA venues, so a US-only small cap has no CFI code or venues. CIKs exist only for SEC registrants. FIRDS is searched by ISIN, LEI and share name only (one query each, no bulk download); derivatives with thousands of venue records are cut at 500 records.</p>
+<h3>How good is name matching?</h3>
+<p>Best with the full legal name (&quot;Siemens AG&quot;, &quot;Toyota Motor Corporation&quot;). A name is matched to an exact SEC company name, else to the issuer whose shares carry that name on the most EU venues, else to an exact GLEIF name. <code>match_confidence</code>, <code>match_note</code> and <code>alternatives</code> say how sure the match is; for certainty pass an ISIN or LEI.</p>
+<h3>What if OpenFIGI is busy?</h3>
+<p>OpenFIGI allows 25 mapping requests a minute per caller. Answers are cached for 6 hours. When the limit is hit, the row still comes back with the GLEIF, SEC and FIRDS fields, FIGI fields <code>null</code> and a warning saying when to retry. A FIGI or a non-US ticker can only be resolved through OpenFIGI, so those fail (no charge) while it is limited.</p>
+<h3>How fresh is it?</h3>
+<p>Live on every call: GLEIF updates daily, FIRDS publishes daily, the SEC ticker list is cached for at most 6 hours per run.</p>
+<h3>Does it return personal data?</h3>
+<p>None. GLEIF records of sole proprietors (natural persons) are never used for name matches.</p>
+<h3>Is this investment advice?</h3>
+<p>No. It returns identifiers and reference data as the sources publish them.</p>
+<h3>Can I call it from my own code or an integration?</h3>
+<p>Yes. Use the Apify API (the <code>run-sync-get-dataset-items</code> call above returns the row in the same request), the Apify clients for Python and JavaScript, or an integration such as Make, Zapier or n8n that can start an Apify Actor. AI agents call it through the Apify MCP server.</p>
+<h3>Why did my run end without a row?</h3>
+<p>The status message says why. A malformed identifier or a wrong check digit ends the run at once with the correct digit; a valid identifier that no source knows ends with a hint (for example to try the ISIN or a name); a main source that did not answer fails the run with &quot;try again shortly&quot;. None of these is charged a <code>resolve</code>.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/identifier-resolver">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>

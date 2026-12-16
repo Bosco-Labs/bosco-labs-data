@@ -33,7 +33,7 @@
  },
  "about": {
   "@type": "SoftwareApplication",
-  "name": "Company Jobs Scraper API: Greenhouse, Lever, Ashby job postings",
+  "name": "Company Jobs Scraper API: Greenhouse, Lever, Ashby job listings",
   "url": "https://boscolabs.dev/company-hiring-signals.html"
  },
  "publisher": {
@@ -119,7 +119,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <article class="prose">
 <h1 class="sub">Is OpenAI hiring in London, and for which roles?</h1>
 <p class="lead">OpenAI&#x27;s job board lists roles in London, mainly in Go To Market and Applied AI. Counts by department and one row per role with a link to the posting.</p>
-<div class="facts"><div class="fact"><b>Answered by</b><a href="/company-hiring-signals.html">Company Jobs Scraper API: Greenhouse, Lever, Ashby job postings</a></div><div class="fact"><b>Price</b>$0.005 per company found plus $0.001 per job row</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
+<div class="facts"><div class="fact"><b>Answered by</b><a href="/company-hiring-signals.html">Company Jobs Scraper API: Greenhouse, Lever, Ashby job listings</a></div><div class="fact"><b>Price</b>$0.005 per company found plus $0.001 per job row</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
 <p>Yes. OpenAI&#x27;s own job board (Ashby) lists roles located in London, mainly in Go To Market and Applied AI. The summary row counts total_open_roles and matching_roles by department and country; each job row has title, department, team, location, workplace type, posted_at and a link to the posting.</p>
 <h2>Tool input</h2>
 <pre><code>{
@@ -150,7 +150,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
   -d &#x27;{&quot;companies&quot;: [&quot;openai.com&quot;], &quot;locations&quot;: [&quot;London&quot;], &quot;maxJobsPerCompany&quot;: 20}&#x27;</code></pre>
 
 <h2>Example output</h2>
-<p class="muted">Snapshot taken 2026-11-06, source links in each row. First 1 of 5 rows (snapshot runs stop at 5 rows); long values shortened.</p>
+<p class="muted">Snapshot taken 2026-12-15, source links in each row. First 1 of 5 rows (snapshot runs stop at 5 rows); long values shortened.</p>
 <pre><code>[
   {
     &quot;schema_version&quot;: &quot;1&quot;,
@@ -161,8 +161,9 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
     &quot;board_token&quot;: &quot;openai&quot;,
     &quot;board_url&quot;: &quot;https://jobs.ashbyhq.com/openai&quot;,
     &quot;source_url&quot;: &quot;https://api.ashbyhq.com/posting-api/job-board/openai&quot;,
-    &quot;total_open_roles&quot;: 822,
-    &quot;matching_roles&quot;: 38,
+    &quot;provided_by&quot;: &quot;Bosco Labs (boscolabs.dev)&quot;,
+    &quot;total_open_roles&quot;: 903,
+    &quot;matching_roles&quot;: 47,
     &quot;filters&quot;: {
       &quot;locations&quot;: [
         &quot;london&quot;
@@ -171,61 +172,63 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
     &quot;by_department&quot;: [
       {
         &quot;name&quot;: &quot;Go To Market&quot;,
-        &quot;count&quot;: 12
+        &quot;count&quot;: 18
       },
       {
         &quot;name&quot;: &quot;Applied AI&quot;,
-        &quot;count&quot;: 8
+        &quot;count&quot;: 7
       },
       {
-        &quot;name&quot;: &quot;Scaling&quot;,
-        &quot;count&quot;: 4
+        &quot;name&quot;: &quot;Forward Deployed Engineering&quot;,
+        &quot;count&quot;: 6
       },
       &quot;... 8 more&quot;
     ],
     &quot;by_location&quot;: [
       {
         &quot;name&quot;: &quot;London, UK&quot;,
-        &quot;count&quot;: 28
+        &quot;count&quot;: 42
       },
       {
         &quot;name&quot;: &quot;San Francisco&quot;,
-        &quot;count&quot;: 8
+        &quot;count&quot;: 3
       },
       {
-        &quot;name&quot;: &quot;Munich, Germany&quot;,
-        &quot;count&quot;: 2
-      }
+        &quot;name&quot;: &quot;Dublin, Ireland&quot;,
+        &quot;count&quot;: 1
+      },
+      &quot;... 1 more&quot;
     ],
     &quot;by_country&quot;: [
       {
         &quot;name&quot;: &quot;United Kingdom&quot;,
-        &quot;count&quot;: 28
+        &quot;count&quot;: 42
       },
       {
         &quot;name&quot;: &quot;United States&quot;,
-        &quot;count&quot;: 8
+        &quot;count&quot;: 3
       },
       {
-        &quot;name&quot;: &quot;Germany&quot;,
-        &quot;count&quot;: 2
-      }
-    ],
-    &quot;remote_share&quot;: 0.0,
-    &quot;posted_last_30_days&quot;: 12,
-    &quot;newest_posted_at&quot;: &quot;2026-11-06T12:21:16Z&quot;,
-    &quot;oldest_posted_at&quot;: &quot;2023-05-25T04:06:29Z&quot;,
-    &quot;top_titles&quot;: [
-      {
-        &quot;title&quot;: &quot;Researcher, Safety Training&quot;,
+        &quot;name&quot;: &quot;Ireland&quot;,
         &quot;count&quot;: 1
       },
+      &quot;... 1 more&quot;
+    ],
+    &quot;remote_share&quot;: 0,
+    &quot;posted_last_30_days&quot;: 19,
+    &quot;newest_posted_at&quot;: &quot;2026-12-14T22:04:53Z&quot;,
+    &quot;oldest_posted_at&quot;: &quot;2024-12-10T18:27:47Z&quot;,
+    &quot;top_titles&quot;: [
       {
-        &quot;title&quot;: &quot;Software Engineer, Agent Infrastructure&quot;,
+        &quot;title&quot;: &quot;Software Engineer, Research Sandboxing&quot;,
         &quot;count&quot;: 1
       },
       {
         &quot;title&quot;: &quot;Software Engineer, Compute - Storage&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;title&quot;: &quot;Applied AI Engineering Manager, Startups | Greenfield&quot;,
         &quot;count&quot;: 1
       },
       &quot;... 7 more&quot;
@@ -235,7 +238,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
     &quot;other_boards&quot;: [],
     &quot;not_found_reason&quot;: null,
     &quot;warnings&quot;: [],
-    &quot;retrieved_at&quot;: &quot;2026-11-06T22:50:12Z&quot;
+    &quot;retrieved_at&quot;: &quot;2026-12-15T02:55:24Z&quot;
   }
 ]</code></pre>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/company-hiring-signals">Run it on Apify Store &rarr;</a><a class="btn ghost" href="/company-hiring-signals.html">All fields and limits</a></div>

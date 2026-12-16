@@ -6,7 +6,6 @@
 <title>New UK IT companies incorporated in London</title>
 <meta name="description" content="UK companies recently incorporated with a London registered office and an IT SIC code (62xxx), from Companies House, newest first.">
 <link rel="canonical" href="https://boscolabs.dev/q/new-uk-it-companies-london.html">
-<meta name="robots" content="noindex,follow">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
@@ -34,7 +33,7 @@
  },
  "about": {
   "@type": "SoftwareApplication",
-  "name": "UK Newly Registered Companies API: daily Companies House list",
+  "name": "UK Newly Registered Companies by SIC: Companies House API",
   "url": "https://boscolabs.dev/uk-new-companies.html"
  },
  "publisher": {
@@ -116,11 +115,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30">Bosco Labs</a>
 <nav aria-label="Main"><a href="/#demo">Company checks</a><a href="/more.html">More data</a><a href="/api.html">API and prices</a><a href="/blog/index.html">Blog</a><a href="/llms.txt">llms.txt</a><a href="/account.html">Account</a><a class="navcta" href="/api.html#key">Get a key</a></nav></div></header>
 <main class="wrap" id="main">
-<p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/q/index.html">Questions</a> &rsaquo; <a href="/uk-new-companies.html">UK Newly Registered Companies API</a></p>
+<p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/q/index.html">Questions</a> &rsaquo; <a href="/uk-new-companies.html">UK Newly Registered Companies by SIC</a></p>
 <article class="prose">
 <h1 class="sub">Which new UK IT companies were incorporated in London recently?</h1>
 <p class="lead">UK companies recently incorporated with a London registered office and an IT SIC code (62xxx), from Companies House, newest first.</p>
-<div class="facts"><div class="fact"><b>Answered by</b><a href="/uk-new-companies.html">UK Newly Registered Companies API: daily Companies House list</a></div><div class="fact"><b>Price</b>$0.002 per company</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
+<div class="facts"><div class="fact"><b>Answered by</b><a href="/uk-new-companies.html">UK Newly Registered Companies by SIC: Companies House API</a></div><div class="fact"><b>Price</b>$0.002 per company</div><div class="fact"><b>Status</b><span class="badge live">On Apify Store</span></div></div>
 <p>SIC codes starting with 62 cover computer programming and IT consultancy; a prefix matches every code under it. location filters on the registered office. Each row is one company from Companies House with company_number, company_name, company_type, incorporation_date, sic_codes and their descriptions, the registered office address and a source_url to the Companies House record.</p>
 <h2>Tool input</h2>
 <pre><code>{
@@ -149,32 +148,42 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
   -d &#x27;{&quot;sicCodes&quot;: [&quot;62&quot;], &quot;location&quot;: &quot;London&quot;, &quot;maxResults&quot;: 50}&#x27;</code></pre>
 <p class="notice">UK: contains public sector information licensed under the Open Government Licence v3.0 (Companies House).</p>
 <h2>Example output</h2>
-<p class="muted">Example output from the tool&#x27;s documentation (not a run of this exact question).</p>
-<pre><code>{
-  &quot;schema_version&quot;: &quot;1&quot;,
-  &quot;company_number&quot;: &quot;16800001&quot;,
-  &quot;company_name&quot;: &quot;EXAMPLE CLOUD SOFTWARE LTD&quot;,
-  &quot;company_type&quot;: &quot;ltd&quot;,
-  &quot;company_subtype&quot;: null,
-  &quot;company_status&quot;: &quot;active&quot;,
-  &quot;incorporation_date&quot;: &quot;2026-11-04&quot;,
-  &quot;sic_codes&quot;: [&quot;62012&quot;, &quot;70229&quot;],
-  &quot;sic_descriptions&quot;: [
-    &quot;Business and domestic software development&quot;,
-    &quot;Management consultancy activities other than financial management&quot;
-  ],
-  &quot;registered_office_address&quot;: &quot;1 Example Street, Clerkenwell, London, EC1A 1AA, England&quot;,
-  &quot;address_line_1&quot;: &quot;1 Example Street&quot;,
-  &quot;address_line_2&quot;: &quot;Clerkenwell&quot;,
-  &quot;locality&quot;: &quot;London&quot;,
-  &quot;region&quot;: null,
-  &quot;postal_code&quot;: &quot;EC1A 1AA&quot;,
-  &quot;postcode_area&quot;: &quot;EC&quot;,
-  &quot;country&quot;: &quot;England&quot;,
-  &quot;source_url&quot;: &quot;https://find-and-update.company-information.service.gov.uk/company/16800001&quot;,
-  &quot;api_url&quot;: &quot;https://api.company-information.service.gov.uk/company/16800001&quot;,
-  &quot;retrieved_at&quot;: &quot;2026-11-05T07:00:00+00:00&quot;
-}</code></pre>
+<p class="muted">Snapshot taken 2026-12-15, source links in each row. First 1 of 5 rows (snapshot runs stop at 5 rows); long values shortened.</p>
+<pre><code>[
+  {
+    &quot;schema_version&quot;: &quot;1&quot;,
+    &quot;company_number&quot;: &quot;17634326&quot;,
+    &quot;company_name&quot;: &quot;ACCION CREATIVA LAB LTD&quot;,
+    &quot;company_type&quot;: &quot;ltd&quot;,
+    &quot;company_subtype&quot;: null,
+    &quot;company_status&quot;: &quot;active&quot;,
+    &quot;incorporation_date&quot;: &quot;2026-12-14&quot;,
+    &quot;sic_codes&quot;: [
+      &quot;62012&quot;,
+      &quot;62020&quot;,
+      &quot;73110&quot;,
+      &quot;... 1 more&quot;
+    ],
+    &quot;sic_descriptions&quot;: [
+      &quot;Business and domestic software development&quot;,
+      &quot;Information technology consultancy activities&quot;,
+      &quot;Advertising agencies&quot;,
+      &quot;... 1 more&quot;
+    ],
+    &quot;registered_office_address&quot;: &quot;167-169 Great Portland Street, 5th Floor, London, W1W 5PF, England&quot;,
+    &quot;address_line_1&quot;: &quot;167-169 Great Portland Street&quot;,
+    &quot;address_line_2&quot;: &quot;5th Floor&quot;,
+    &quot;locality&quot;: &quot;London&quot;,
+    &quot;region&quot;: null,
+    &quot;postal_code&quot;: &quot;W1W 5PF&quot;,
+    &quot;postcode_area&quot;: &quot;W&quot;,
+    &quot;country&quot;: &quot;England&quot;,
+    &quot;source_url&quot;: &quot;https://find-and-update.company-information.service.gov.uk/company/17634326&quot;,
+    &quot;provided_by&quot;: &quot;Bosco Labs (boscolabs.dev)&quot;,
+    &quot;api_url&quot;: &quot;https://api.company-information.service.gov.uk/company/17634326&quot;,
+    &quot;retrieved_at&quot;: &quot;2026-12-15T02:48:15+00:00&quot;
+  }
+]</code></pre>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/uk-new-companies">Run it on Apify Store &rarr;</a><a class="btn ghost" href="/uk-new-companies.html">All fields and limits</a></div>
 <h2>More questions for this tool</h2><ul class="qs"><li><a href="/q/new-uk-restaurants-manchester.html">Which new restaurants were registered as companies in Manchester recently?</a></li><li><a href="/q/new-uk-fintech-companies-this-week.html">Which new UK fintech companies were incorporated this week?</a></li></ul>
 <p><a href="/q/index.html">All questions</a></p>

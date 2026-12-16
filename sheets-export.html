@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apify to Google Sheets: export datasets on a schedule</title>
-<meta name="description" content="Export any Apify dataset to Google Sheets: replace a tab or append rows, nested fields as columns, header kept, rate limits retried. Works on schedules.">
+<title>Export Apify Datasets to Google Sheets after every run</title>
+<meta name="description" content="Export any Apify dataset or scraper result to Google Sheets: replace a tab or append rows, nested fields as columns, header kept, rate limits retried.">
 <link rel="canonical" href="https://boscolabs.dev/sheets-export.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
 <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Bosco Labs blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
-<meta property="og:title" content="Apify to Google Sheets: export datasets on a schedule">
-<meta property="og:description" content="Export any Apify dataset to Google Sheets: replace a tab or append rows, nested fields as columns, header kept, rate limits retried. Works on schedules.">
+<meta property="og:title" content="Export Apify Datasets to Google Sheets after every run">
+<meta property="og:description" content="Export any Apify dataset or scraper result to Google Sheets: replace a tab or append rows, nested fields as columns, header kept, rate limits retried.">
 <meta property="og:url" content="https://boscolabs.dev/sheets-export.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/sheets-export.png">
 <meta name="twitter:card" content="summary">
@@ -24,8 +24,8 @@
  "@graph": [
   {
    "@type": "SoftwareApplication",
-   "name": "Google Sheets Export: send any Apify dataset to a spreadsheet",
-   "description": "Export an Apify dataset to Google Sheets after every scraper run (add it as an integration) or on demand: replace a tab or append rows, nested fields as columns, your header kept. Signs in with a Google service account key, no expiring OAuth; retries Google rate limits. $0.15 per 1,000 rows.",
+   "name": "Export Apify Dataset to Google Sheets: append or replace",
+   "description": "Google Sheets export for Apify datasets: send scraper results to a spreadsheet after every run (as an integration), on a schedule or on demand. Replace a tab or append rows; nested fields become columns, your header is kept. Service account key, no expiring OAuth. $0.15 per 1,000 rows.",
    "url": "https://boscolabs.dev/sheets-export.html",
    "image": "https://boscolabs.dev/icons/sheets-export.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-29",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/sheets-export"
   },
   {
@@ -63,7 +63,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Google Sheets Export: send any Apify dataset to a spreadsheet",
+     "name": "Export Apify Dataset to Google Sheets: append or replace",
      "item": "https://boscolabs.dev/sheets-export.html"
     }
    ]
@@ -145,11 +145,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#data-tools">Data tools</a></p>
 <article>
-<div class="head"><img src="/icons/sheets-export.svg" alt="" width="84" height="84"><div><h1>Google Sheets Export: send any Apify dataset to a spreadsheet</h1><span class="badge live">On Apify Store</span></div></div>
+<div class="head"><img src="/icons/sheets-export.svg" alt="" width="84" height="84"><div><h1>Export Apify Dataset to Google Sheets: append or replace</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead"><strong>Export any Apify dataset to Google Sheets</strong> in one run: the results of any scraper go straight into your spreadsheet, as a fresh copy (replace) or added below what&#x27;s already there (append). For anyone who reports, shares or post-processes scraped data in Sheets. Nested fields become their own columns, appends keep your header, and Google&#x27;s rate limits are retried automatically instead of failing the run.</p>
+<p class="lead"><strong>Export any Apify dataset to Google Sheets</strong> after every scraper run, on a schedule or on demand: the results go straight into your spreadsheet, as a fresh copy (<strong>replace</strong>) or added below what&#x27;s already there (<strong>append</strong>). For anyone who reports, shares or post-processes scraped data in Sheets: nested fields become their own columns, appends keep your header, and Google&#x27;s rate limits are retried automatically instead of failing the run.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.00015 per row exported</div><div class="fact"><b>Domain</b>Data tools</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.00015 per row exported ($0.15 per 1,000 rows). No start fee; the run stops at your max charge limit.</p>
+<p><strong>Pricing (pay per event):</strong> $0.00015 per row exported ($0.15 per 1,000 rows), down to $0.00011 on Apify&#x27;s Gold tier, plus Apify&#x27;s $0.00005 Actor start event per run. The run stops at your max charge limit.</p>
 <div class="actions"><a class="btn" href="https://apify.com/bosco_labs/sheets-export">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -158,6 +158,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li>&ldquo;Put the results of my last Google Maps run into the &#x27;Leads&#x27; tab of my spreadsheet, only name, phone and website.&rdquo;</li><li>&ldquo;Replace the &#x27;Daily&#x27; tab with today&#x27;s scraper results.&rdquo;</li><li>&ldquo;Append this week&#x27;s new listings below the existing rows.&rdquo;</li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{
@@ -192,13 +193,28 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td><code>fields</code></td><td>array</td><td>Columns to export, in this order; nested fields use dots, e.g. [&quot;name&quot;, &quot;address.city&quot;, &quot;phone&quot;]. Empty = all fields.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>I get &quot;Google returned 403&quot; or &quot;404&quot;.</strong> The sheet isn&#x27;t shared with the service account, or the spreadsheet ID is wrong. The error message shows the exact email to share it with, as Editor.</p>
-<p><strong>&quot;Google Sheets API has not been used in project ... or it is disabled&quot;.</strong> Do setup step 2 in the same Google Cloud project as the key.</p>
-<p><strong>How many rows can I export?</strong> Google allows 10 million cells per spreadsheet (rows x columns, across all tabs). Rows are sent in batches of up to 5,000 rows or 2 MB.</p>
-<p><strong>What happens on rate limits?</strong> Google answers 429 when you write too fast. The Actor waits and retries (up to 5 times, after 1, 2, 4, 8 and 16 seconds), also on Google server errors.</p>
-<p><strong>Very long text?</strong> Google rejects cells over 50,000 characters, so longer values are cut at 50,000 characters instead of failing the run.</p>
-<p><strong>Does replace mode delete formatting?</strong> No, only cell values are cleared. Formatting, charts and other tabs stay.</p>
-<p><strong>Is my key safe?</strong> It&#x27;s a secret input (encrypted by Apify), it&#x27;s only used to request a Sheets access token from Google, and it&#x27;s never logged or saved. Delete the key in Google Cloud whenever you want to revoke access.</p>
+<h3>Where does the data come from, and is this allowed?</h3>
+<p>From you: the Actor reads only the Apify dataset you pick and writes it to your own spreadsheet through the official Google Sheets API v4. It scrapes nothing and visits no website. Use of the Sheets API falls under the Google APIs Terms of Service of your own Google Cloud project; the service account only reaches the sheets you share with it. From Google it reads only the tab names and, in append mode, your header row.</p>
+<h3>How fresh is the data in my sheet?</h3>
+<p>Each run writes the dataset as it is at that moment. To keep a sheet current, add this Actor as an integration on your scraper (it runs after every scraper run) or put it on a schedule.</p>
+<h3>How many rows can I export?</h3>
+<p>Google allows 10 million cells per spreadsheet (rows x columns, across all tabs). Rows are sent in batches of up to 5,000 rows or 2 MB. Each run exports one dataset to one tab.</p>
+<h3>Can I export to CSV, Excel or JSON instead?</h3>
+<p>Apify datasets already download as CSV, Excel, JSON and more from the run&#x27;s Storage tab or the Apify API. This Actor is for when the data has to land in a Google Sheet.</p>
+<h3>I get &quot;Google returned 403&quot; or &quot;404&quot;</h3>
+<p>The sheet isn&#x27;t shared with the service account, or the spreadsheet ID is wrong. The error message shows the exact email to share it with, as Editor.</p>
+<h3>&quot;Google Sheets API has not been used in project ... or it is disabled&quot;</h3>
+<p>Do setup step 2 in the same Google Cloud project as the key.</p>
+<h3>What happens on rate limits?</h3>
+<p>Google answers 429 when you write too fast. The Actor waits and retries (up to 5 times, after 1, 2, 4, 8 and 16 seconds), also on Google server errors.</p>
+<h3>What if the run fails halfway?</h3>
+<p>If the Apify API fails while the dataset is being read, the rows written before stay in the sheet (and are charged), and the run&#x27;s status message says so. Run it again with <code>replace</code> to write the whole dataset.</p>
+<h3>Very long text?</h3>
+<p>Google rejects cells over 50,000 characters, so longer values are cut at 50,000 characters instead of failing the run.</p>
+<h3>Does replace mode delete formatting?</h3>
+<p>No, only cell values are cleared. Formatting, charts and other tabs stay.</p>
+<h3>Is my key safe?</h3>
+<p>It&#x27;s a secret input (encrypted by Apify), it&#x27;s only used to request a Sheets access token from Google, and it&#x27;s never logged or saved. Delete the key in Google Cloud whenever you want to revoke access.</p>
 <div class="actions"><a class="btn" href="https://apify.com/bosco_labs/sheets-export">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>

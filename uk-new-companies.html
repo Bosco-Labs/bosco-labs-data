@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UK Newly Registered Companies API: Companies House</title>
-<meta name="description" content="Every new UK company incorporated yesterday or on any date, from the Companies House API: name, number, SIC codes, registered address. No director data.">
+<meta name="description" content="New UK companies by incorporation date and SIC code from the official Companies House API: name, number, type, status, registered address. $0.002 each.">
 <link rel="canonical" href="https://boscolabs.dev/uk-new-companies.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bosco Labs">
 <meta property="og:title" content="UK Newly Registered Companies API: Companies House">
-<meta property="og:description" content="Every new UK company incorporated yesterday or on any date, from the Companies House API: name, number, SIC codes, registered address. No director data.">
+<meta property="og:description" content="New UK companies by incorporation date and SIC code from the official Companies House API: name, number, type, status, registered address. $0.002 each.">
 <meta property="og:url" content="https://boscolabs.dev/uk-new-companies.html">
 <meta property="og:image" content="https://boscolabs.dev/icons/uk-new-companies.png">
 <meta name="twitter:card" content="summary">
@@ -24,8 +24,8 @@
  "@graph": [
   {
    "@type": "SoftwareApplication",
-   "name": "UK Newly Registered Companies API: daily Companies House list",
-   "description": "Newly registered UK companies, incorporated on any day (default: yesterday), from the official Companies House API: number, name, type, status, SIC codes with descriptions, registered address and a register link. Filter by SIC prefix (e.g. 56101 restaurants), location and type. No director data.",
+   "name": "UK Newly Registered Companies by SIC: Companies House API",
+   "description": "Newly registered UK companies from the official Companies House API, by incorporation date (default: yesterday): number, name, type, status, SIC codes with descriptions, registered office address and register link. Filter by SIC code (e.g. 56101 restaurants), location and type. No director data.",
    "url": "https://boscolabs.dev/uk-new-companies.html",
    "image": "https://boscolabs.dev/icons/uk-new-companies.png",
    "applicationCategory": "DeveloperApplication",
@@ -42,7 +42,7 @@
     "name": "Bosco Labs",
     "url": "https://boscolabs.dev/"
    },
-   "dateModified": "2026-11-27",
+   "dateModified": "2026-12-16",
    "installUrl": "https://apify.com/bosco_labs/uk-new-companies"
   },
   {
@@ -63,7 +63,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "UK Newly Registered Companies API: daily Companies House list",
+     "name": "UK Newly Registered Companies by SIC: Companies House API",
      "item": "https://boscolabs.dev/uk-new-companies.html"
     }
    ]
@@ -145,11 +145,11 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <main class="wrap" id="main">
 <p class="crumbs"><a href="/#tools">Tools</a> &rsaquo; <a href="/#companies">Companies</a></p>
 <article>
-<div class="head"><img src="/icons/uk-new-companies.svg" alt="" width="84" height="84"><div><h1>UK Newly Registered Companies API: daily Companies House list</h1><span class="badge live">On Apify Store</span></div></div>
+<div class="head"><img src="/icons/uk-new-companies.svg" alt="" width="84" height="84"><div><h1>UK Newly Registered Companies by SIC: Companies House API</h1><span class="badge live">On Apify Store</span></div></div>
 <div class="prose">
-<p class="lead">Get <strong>every new UK company incorporated yesterday (or on any date range)</strong> as clean JSON, filtered by SIC code, location and company type, for sales teams, lead-gen agents and B2B providers (accountants, banks, insurers, web agencies). <strong>$0.002 per company</strong>, no start fee.</p>
+<p class="lead">Get <strong>every newly registered UK company</strong> incorporated yesterday (or on any date range) from the <strong>official Companies House API</strong>, filtered by <strong>SIC code</strong>, location and company type, as clean JSON. Built for sales teams, lead-gen agents and B2B providers (accountants, banks, insurers, web agencies). <strong>$0.002 per company</strong>, no subscription.</p>
 <div class="facts"><div class="fact"><b>Price</b>$0.002 per company</div><div class="fact"><b>Domain</b>Companies</div><div class="fact"><b>Get it on</b><a href="#where">Apify Store, HTTP API, MCP, x402</a></div></div>
-<p><strong>Pricing (pay per event):</strong> $0.002 per company delivered ($2 per 1,000). Nothing is charged for empty or failed runs, a company is never charged twice in the same run, and the Actor stops at your max charge limit. With <code>onlyNewSinceLastRun</code>, scheduled runs only pay for companies you haven&#x27;t received yet.</p>
+<p><strong>Pricing (pay per event):</strong> $0.002 per company delivered ($2 per 1,000), less on higher Apify plans. A run with no matches or invalid input charges no company, and neither does a run that fails on a Companies House error before anything is delivered; a company is never charged twice in the same run, and the Actor stops at your max charge limit. With <code>onlyNewSinceLastRun</code>, scheduled runs only pay for companies you haven&#x27;t received yet.</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/uk-new-companies">Run it on Apify Store &rarr;</a></div>
 <h2 id="where">Where to get it</h2>
 <p>The same data and the same rows on every channel; pick the one your agent or code already uses.</p>
@@ -160,7 +160,8 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <tr><td>x402</td><td><code>POST https://api.boscolabs.dev/v1/uk-new-companies</code> without a key: pay per call, no account (<a href="/api.html#x402">how</a>)</td><td>$0.002 per company returned, in USDC on Base</td></tr>
 </tbody></table></div>
 <h2>Questions agents ask</h2>
-<ul class="qs"><li>&ldquo;New UK companies incorporated yesterday in London with SIC 62 (IT).&rdquo;</li><li><a href="/q/new-uk-it-companies-london.html">Which new UK IT companies were incorporated in London recently?</a></li><li><a href="/q/new-uk-restaurants-manchester.html">Which new restaurants were registered as companies in Manchester recently?</a></li><li><a href="/q/new-uk-fintech-companies-this-week.html">Which new UK fintech companies were incorporated this week?</a></li></ul>
+<ul class="qs"><li>&ldquo;New UK companies incorporated yesterday in London with SIC 62 (IT).&rdquo;</li><li>&ldquo;Which companies were registered in the UK yesterday that are restaurants or cafes?&rdquo;</li><li><a href="/q/new-uk-it-companies-london.html">Which new UK IT companies were incorporated in London recently?</a></li><li><a href="/q/new-uk-restaurants-manchester.html">Which new restaurants were registered as companies in Manchester recently?</a></li><li><a href="/q/new-uk-fintech-companies-this-week.html">Which new UK fintech companies were incorporated this week?</a></li></ul>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{
@@ -194,6 +195,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
   &quot;postcode_area&quot;: &quot;EC&quot;,
   &quot;country&quot;: &quot;England&quot;,
   &quot;source_url&quot;: &quot;https://find-and-update.company-information.service.gov.uk/company/16800001&quot;,
+  &quot;provided_by&quot;: &quot;Bosco Labs (boscolabs.dev)&quot;,
   &quot;api_url&quot;: &quot;https://api.company-information.service.gov.uk/company/16800001&quot;,
   &quot;retrieved_at&quot;: &quot;2026-11-05T07:00:00+00:00&quot;
 }</code></pre></div></div>
@@ -243,21 +245,35 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <div class="table"><table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>incorporatedFrom</code></td><td>string</td><td>Earliest incorporation date, YYYY-MM-DD, e.g. &quot;2026-11-01&quot;. Empty = the same day as <code>incorporatedTo</code> (so both empty = yesterday, UTC).</td></tr>
 <tr><td><code>incorporatedTo</code></td><td>string</td><td>Latest incorporation date (inclusive), YYYY-MM-DD, e.g. &quot;2026-11-04&quot;. Empty = yesterday (UTC), or <code>incorporatedFrom</code> if that is later.</td></tr>
-<tr><td><code>sicCodes</code></td><td>array</td><td>UK SIC 2007 code prefixes (Companies House condensed list); a prefix matches every code below it, e.g. [&quot;62&quot;] = IT / software, &quot;6201&quot; = software development, &quot;56101&quot; = licensed restaurants, &quot;68&quot; = real estate. A company matches if any of its SIC codes matches. Empty = all sectors.</td></tr>
+<tr><td><code>sicCodes</code></td><td>array</td><td>UK SIC 2007 code prefixes (Companies House condensed list); a prefix matches every code below it, e.g. [&quot;62&quot;] = IT / software, &quot;6201&quot; = software development, &quot;5610&quot; = restaurants and cafes, &quot;56101&quot; = licensed restaurants, &quot;68&quot; = real estate. A company matches if any of its SIC codes matches. Empty = all sectors.</td></tr>
 <tr><td><code>location</code></td><td>string</td><td>Registered office location as free text, passed to Companies House&#x27;s location filter: a town, county or postcode (area), e.g. &quot;London&quot;, &quot;Manchester&quot; or &quot;EC1&quot;. Empty = all of the UK.</td></tr>
 <tr><td><code>companyTypes</code></td><td>array</td><td>Companies House company types, e.g. [&quot;ltd&quot;] (private limited), &quot;plc&quot;, &quot;llp&quot;, &quot;private-limited-guarant-nsc&quot; (company limited by guarantee), &quot;limited-partnership&quot;. Default [&quot;ltd&quot;, &quot;plc&quot;, &quot;llp&quot;]. Pass [] for all types.</td></tr>
 <tr><td><code>maxResults</code></td><td>integer</td><td>Maximum companies to return, e.g. 500. Default 100. You pay per company delivered.</td></tr>
 <tr><td><code>onlyNewSinceLastRun</code></td><td>boolean</td><td>true = skip (and don&#x27;t charge for) companies an earlier run with the same filters already delivered. For scheduled runs. Default false. Remembered in a named key-value store in your account. E.g. <code>true</code> for a daily scheduled run.</td></tr>
 </tbody></table></div>
 <h2>Sources, licence and limits</h2>
-<p><strong>How fresh is it?</strong> Runs read the live Companies House API. A company appears once Companies House has registered it; run after the day is over (the default, yesterday) for a complete day.</p>
-<p><strong>Why no directors or owners?</strong> Officer and PSC (beneficial owner) names are personal data. This Actor returns company-level data only and never requests those endpoints. Use the <code>source_url</code> to look a company up on the register yourself.</p>
-<p><strong>Is the registered office a personal address?</strong> It is the company&#x27;s official public address on the register. Small companies sometimes use a home or an accountant&#x27;s address; it is still published by Companies House as the company&#x27;s address. If you contact companies, UK direct-marketing rules (PECR, UK GDPR) apply to you.</p>
-<p><strong>How does the SIC filter work?</strong> Your prefix is expanded to every matching code on the Companies House condensed SIC 2007 list (e.g. <code>62</code> = 62011, 62012, 62020, 62030, 62090), and a company matches if any of its declared codes is in that set. Companies choose their own codes, so they are a guide, not an audit.</p>
-<p><strong>How does <code>location</code> work?</strong> It is passed to Companies House&#x27;s own location filter (registered office address). For exact postcode-area targeting, filter on <code>postcode_area</code> afterwards.</p>
-<p><strong>Which date is &quot;yesterday&quot;?</strong> Yesterday in UTC.</p>
-<p><strong>Limits?</strong> Up to 10,000 companies per run. For long ranges, split by month.</p>
-<p><strong>Legal basis?</strong> Companies House: &quot;We impose no rules or requirements on how the information on the public register is used.&quot; Source: Companies House. See <code>LEGAL.md</code> in the repository. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a> (SIC code descriptions: Companies House).</p>
+<h3>Is this a Companies House scraper?</h3>
+<p>No. It reads the official Companies House REST API (advanced company search) with its own key, paced below the published rate limit. It never scrapes the Companies House website; <code>source_url</code> only links to the company&#x27;s register page.</p>
+<h3>How fresh is the data?</h3>
+<p>Runs read the live Companies House API. A company appears once Companies House has registered it; run after the day is over (the default, yesterday) for a complete day.</p>
+<h3>Why no directors or owners?</h3>
+<p>Officer and PSC (beneficial owner) names are personal data. This Actor returns company-level data only and never requests those endpoints. Use the <code>source_url</code> to look a company up on the register yourself.</p>
+<h3>Is the registered office a personal address?</h3>
+<p>It is the company&#x27;s official public address on the register. Small companies sometimes use a home or an accountant&#x27;s address; it is still published by Companies House as the company&#x27;s address. If you contact companies, UK direct-marketing rules (PECR, UK GDPR) apply to you.</p>
+<h3>How does the SIC code filter work?</h3>
+<p>Your prefix is expanded to every matching code on the Companies House condensed SIC 2007 list (e.g. <code>62</code> = 62011, 62012, 62020, 62030, 62090), and a company matches if any of its declared codes is in that set. Companies choose their own codes, so they are a guide, not an audit.</p>
+<h3>How does <code>location</code> work?</h3>
+<p>It is passed to Companies House&#x27;s own location filter (registered office address). For exact postcode-area targeting, filter on <code>postcode_area</code> afterwards.</p>
+<h3>Which date is &quot;yesterday&quot;?</h3>
+<p>Yesterday in UTC.</p>
+<h3>What are the limits?</h3>
+<p>Up to 10,000 companies per run: Companies House pages only the first 10,000 matches of a search, and the run&#x27;s status message says so when a search has more. For long ranges, split by month.</p>
+<h3>Can I use it from my own code, a CRM or Google Sheets?</h3>
+<p>Yes. Call it through the Apify API (see the <code>curl</code> example above) or the Apify clients for Python and JavaScript, run it on a schedule, and send the dataset on with Apify webhooks and integrations. Results export as JSON, CSV or Excel.</p>
+<h3>Why did my run return no companies?</h3>
+<p>The run ends with a message naming the dates, types and filters it searched. Widen the dates (<code>incorporatedFrom</code>), use a shorter SIC prefix (e.g. <code>62</code>) or a broader location (e.g. <code>London</code>). With <code>onlyNewSinceLastRun</code> on, companies an earlier run already delivered are skipped, and the message says so.</p>
+<h3>Is it legal to use Companies House data?</h3>
+<p>Companies House: &quot;We impose no rules or requirements on how the information on the public register is used.&quot; Source: Companies House. See <code>LEGAL.md</code> in the repository. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a> (SIC code descriptions: Companies House).</p>
 <div class="actions"><a class="btn" href="/api.html#key">Get a key: $5.00 free, no card</a> <a class="btn ghost" href="https://apify.com/bosco_labs/uk-new-companies">Run it on Apify Store &rarr;</a></div>
 </div>
 </article>
