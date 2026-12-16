@@ -162,6 +162,21 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 </tbody></table></div>
 <h2>Questions agents ask</h2>
 <ul class="qs"><li>&ldquo;Find open IT tenders above 1 million euros in Germany and the Netherlands from the last two weeks and list their deadlines.&rdquo;</li><li>&ldquo;Which companies won construction contracts from Polish buyers last month, and for how much?&rdquo;</li><li><a href="/q/nordic-cloud-hosting-tenders-daily.html">&ldquo;Alert me to new cloud hosting tenders in the Nordics every morning.&rdquo;</a></li><li><a href="/q/open-it-tenders-germany-netherlands-over-1m.html">Find open IT tenders above 1 million euros in Germany and the Netherlands and list their deadlines.</a></li><li><a href="/q/polish-construction-contract-awards.html">Which companies won construction contracts from Polish buyers since October 2026, and for how much?</a></li><li><a href="/q/spain-medical-equipment-tenders.html">Which Spanish hospitals are tendering for medical equipment right now?</a></li></ul>
+<h2 id="chatgpt-questions">Questions that work in ChatGPT</h2>
+<p>Each question below was run on 16 December 2026 with the <code>eu_tenders</code> tool in the Bosco Labs ChatGPT app (the same call as this Actor), five rows each, and returned rows with a link to the TED notice. Lead with a country, a CPV code and a notice type; add a keyword only to narrow.</p>
+<ul class="qs">
+<li><strong>&ldquo;Who won French IT contracts (CPV 72) worth over EUR 500,000 since September, and for how much?&rdquo;</strong> Returned 5 awards with winners and values, for example a EUR 3.54M HR-system contract with ATOS, CGI France and three other winners.</li>
+<li><strong>&ldquo;Which open Polish construction tenders (CPV 45) were published this month, and what are the deadlines?&rdquo;</strong> Returned 5 notices with buyer, city, deadline and lots. Estimated values were empty on these notices, so ask for deadlines, not budgets.</li>
+<li><strong>&ldquo;Which Dutch hospitals awarded medical contracts since October, and to whom?&rdquo;</strong> Returned 5 awards with winner and value, for example Maastricht UMC+ (EUR 2.05M) and Erasmus MC (EUR 400k). One buyer record carried an awarded value of 1: check the notice before quoting a value.</li>
+<li><strong>&ldquo;Which Spanish or Italian IT tenders (CPV 72) over EUR 1 million were published this week?&rdquo;</strong> Returned 5 Spanish notices (EUR 2.7M to 9.0M, deadlines in January 2027). The newest-first cut showed no Italian row: ask for one country at a time.</li>
+</ul>
+<h3>Two limits to know</h3>
+<ul>
+<li>Keywords match the full notice text, not only the title or the buyer. A search for &ldquo;cybersecurity&rdquo; in Germany returned three copies of one EU Commission call, and &ldquo;solar&rdquo; in Sweden returned mostly notices that mention the word elsewhere. Add a CPV code and a country.</li>
+<li>A minimum value (<code>minValueEur</code>) skips notices not stated in euro, so a question about Poland, Sweden or Denmark &ldquo;over X&rdquo; undercounts.</li>
+</ul>
+<p>Five rows cost $0.01; through the API one call returns up to 200 rows for $0.40. See the <a href="/api.html#pricing">price list</a>.</p>
+
 </div>
 <h2>Example</h2>
 <div class="two"><div><h3>Input</h3><pre><code>{
