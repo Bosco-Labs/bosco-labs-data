@@ -147,7 +147,7 @@ nav a,footer a,.chips a,.crumbs a,.brand,h3>a,.fact>a{display:inline-flex;align-
 <p class="crumbs"><a href="/blog/index.html">Blog</a> &rsaquo; A KYB MCP server for AI agents: setup and limits</p>
 <h1>A KYB MCP server for AI agents: setup and limits</h1>
 <p class="muted">Bosco Labs · <time datetime="2026-11-09">9 November 2026</time>, updated <time datetime="2026-11-11">11 November 2026</time></p>
-<p>Add <code>https://api.boscolabs.dev/mcp</code> to your MCP client with an API key in the <code>Authorization</code> header. Your agent gets a <code>check_counterparty</code> tool that takes a company name or number and returns a checklist from official sources. If you want to look around before getting a key, <code>https://api.boscolabs.dev/mcp/free</code> works without one and gives the agent our planner and tool descriptions, plus free LEI and SEC company lookups.</p>
+<p>Add <code>https://api.boscolabs.dev/mcp</code> to your MCP client with an API key in the <code>Authorization</code> header. Your agent gets a <code>check_counterparty</code> tool that takes a company name or number and returns a checklist from official sources. If you want to look around before getting a key, <code>https://api.boscolabs.dev/mcp/free</code> works without one and gives the agent free LEI and SEC company lookups; the planner is free on <code>https://api.boscolabs.dev/mcp</code> too.</p>
 <p>The rest of this post covers setup in a few clients, what the agent gets back, and how to stop it from reading a missing answer as a clean one.</p>
 <h2>Setup</h2>
 <p>In Claude Code, the free server needs no key:</p>

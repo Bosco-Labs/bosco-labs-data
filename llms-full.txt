@@ -9,7 +9,7 @@ Contact: support@boscolabs.dev
 
 - Plan a question: `curl -s -X POST https://api.boscolabs.dev/v1/plan -H 'content-type: application/json' -d '{"question": "Is Rosneft on the EU sanctions list?"}'` returns the exact call, its input and its maximum price; a question it cannot answer is refused with `not_covered` instead of guessed
 - Compact catalogue (one line per tool, ~10 KB): https://api.boscolabs.dev/v1/tools?compact=true
-- Claude Code: `claude mcp add --transport http bosco-labs https://api.boscolabs.dev/mcp/free` (planner, tool descriptions, free LEI and SEC lookups); the paid tools are on https://api.boscolabs.dev/mcp with your key
+- Claude Code: `claude mcp add --transport http bosco-labs https://api.boscolabs.dev/mcp/free` (free LEI and SEC company lookups, no key); the planner is free on https://api.boscolabs.dev/mcp as well, and the paid tools run there with your key
 - Cursor: `{"mcpServers": {"bosco-labs": {"url": "https://api.boscolabs.dev/mcp/free"}}}` in `.cursor/mcp.json`
 - Paid tools: a key with $5.00 free credit (once per verified e-mail and network a month, no card): `curl -s -X POST https://api.boscolabs.dev/v1/keys/request -H 'content-type: application/json' -d '{"email": "you@example.com"}'` e-mails a one-time link; the page shows the key once. Send it as `Authorization: Bearer <key>` to the HTTP API or to https://api.boscolabs.dev/mcp
 
@@ -153,7 +153,7 @@ Contact: support@boscolabs.dev
 - [Is Equinor ASA an active company, and what were its revenue and profit in the last 3 years?](https://boscolabs.dev/q/equinor-company-check.html) -> `company-check` `{"query": "Equinor ASA", "country": "NO", "maxYears": 3}`
 - [What is Nokia Oyj's business ID and LEI, and is it still active?](https://boscolabs.dev/q/nokia-oyj-business-id.html) -> `company-check` `{"query": "Nokia Oyj", "country": "FI", "maxYears": 3}`
 - [What cybersecurity measures does NIS2 Article 21 require?](https://boscolabs.dev/q/nis2-article-21-security-measures.html) -> `eu-law-lookup` `{"query": "NIS2", "article": "21"}`
-- [Which EU acts on Russia were published in the Official Journal in the last month?](https://boscolabs.dev/q/eu-russia-sanctions-official-journal.html) -> `eu-law-lookup` `{"ojSince": "2026-11-15", "keywords": "Russia", "maxResults": 20}`
+- [Which EU acts on Russia were published in the Official Journal in the last month?](https://boscolabs.dev/q/eu-russia-sanctions-official-journal.html) -> `eu-law-lookup` `{"ojSince": "2026-11-17", "keywords": "Russia", "maxResults": 20}`
 - [What does article 7:658 of the Dutch Civil Code say about employer liability?](https://boscolabs.dev/q/dutch-civil-code-7-658-employer-liability.html) -> `national-law-lookup` `{"query": "artikel 7:658 BW"}`
 - [What does section 7 of the UK Bribery Act 2010 (failure to prevent bribery) say?](https://boscolabs.dev/q/uk-bribery-act-section-7.html) -> `national-law-lookup` `{"query": "Bribery Act 2010 s 7", "jurisdiction": "UK"}`
 - [What did the Hoge Raad decide in the Urgenda climate case?](https://boscolabs.dev/q/urgenda-hoge-raad-ruling.html) -> `dutch-case-law` `{"ecli": "ECLI:NL:HR:2019:2007"}`

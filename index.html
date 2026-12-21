@@ -816,7 +816,7 @@ r = requests.post(
 )
 for check in r.json()[&quot;rows&quot;][0][&quot;checks&quot;]:
     print(check[&quot;status&quot;], check[&quot;check&quot;], check[&quot;source_url&quot;])</code></pre></div>
-<div><h3>MCP: Claude, Cursor, any client</h3><pre><code># Claude Code, free tools (planner, LEI and SEC lookups), no key
+<div><h3>MCP: Claude, Cursor, any client</h3><pre><code># Claude Code, free LEI and SEC company lookups, no key
 claude mcp add --transport http bosco-labs https://api.boscolabs.dev/mcp/free
 
 # every tool, with your key
