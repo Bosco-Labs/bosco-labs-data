@@ -138,7 +138,7 @@ This removes most names, addresses, keys and passwords. It does not remove every
 </ul>
 <h2>Accounts and payments</h2>
 <ul>
-<li>To issue a key we store your e-mail address and send you a one-time link. To limit abuse of the free trial we keep a daily-salted hash of the network part of the sign-up IP address (its /24 for IPv4, /64 for IPv6), never the address itself, and limit the number of sign-ups per network per day. With the key we also keep a hash of the same network part that changes every 30 days, so the free credit is given once per network a month. With the key we keep one word for where the sign-up came from (for example the name of the site that linked to us), so we can see which channels people find us through; no address of the page you came from, no IP address and no browser details. After you get a key we may send you at most two more e-mails about it, once each: a reminder if you have not made a call after a day, and a short question after your first call. They are plain text with no tracking, replying &quot;stop&quot; is enough, and we keep only the time each was sent.</li>
+<li>To issue a key we store your e-mail address. On this website we first send you a one-time link. In an app&rsquo;s sign-in (ChatGPT, Claude and other MCP apps) an address that has no key yet gets one at once, without checking the address first, and we send that address a short notice that a key was created; for an address that already has a key we send a one-time code and link instead. To limit abuse of the free trial we keep a daily-salted hash of the network part of the sign-up IP address (its /24 for IPv4, /64 for IPv6), never the address itself, and limit the number of sign-ups per network per day. With the key we also keep a hash of the same network part that changes every 30 days, so the free credit is given once per network a month. With the key we keep one word for where the sign-up came from (for example the name of the site that linked to us), so we can see which channels people find us through; no address of the page you came from, no IP address and no browser details. After you get a key we may send you at most two more e-mails about it, once each: a reminder if you have not made a call after a day, and a short question after your first call. A key made at once in an app&rsquo;s sign-in gets neither, because its address was not checked. They are plain text with no tracking, replying &quot;stop&quot; is enough, and we keep only the time each was sent.</li>
 <li>When you buy credits, Stripe handles the payment. We keep your e-mail address, the Stripe customer id, the billing country and a VAT ID if you give one, and with automatic top-up Stripe's id for the saved card; never card details.</li>
 </ul>
 <h2>This website</h2>
@@ -150,7 +150,7 @@ This removes most names, addresses, keys and passwords. It does not remove every
 <li><strong>Supabase</strong>: the database with keys (hashed), e-mail addresses and the credit ledger, planner questions (cut down) and client counts (EU region, Ireland).</li>
 <li><strong>Anthropic</strong>: the AI model of the free planner. When the planner's rules are unsure about a question, the question may be sent to this model as typed, to pick out names and identifiers.</li>
 <li><strong>Stripe</strong>: payments.</li>
-<li><strong>Resend</strong>: the e-mails that deliver your key link.</li>
+<li><strong>Resend</strong>: the e-mails that deliver your key link or code, and the notice of a new key.</li>
 </ul>
 <h2>Retention</h2>
 <ul>
@@ -162,7 +162,7 @@ This removes most names, addresses, keys and passwords. It does not remove every
 </ul>
 <h2>Data in the results</h2>
 <p>Some tools return personal data that official sources publish, such as the names of sanctioned persons, company officers or insiders in SEC filings. We return it unchanged, with a link to its source, for compliance, research and due-diligence purposes, and limit how much a single call returns.</p>
-<p class="muted">Last updated 2026-12-20.</p>
+<p class="muted">Last updated 2026-12-22.</p>
 </div>
 </main>
 <footer><div class="wrap"><p><a href="/">Home</a> · <a href="/more.html">More data</a> · <a href="https://apify.com/bosco_labs">Bosco Labs on Apify Store</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/api.html">HTTP API</a> · <a href="/account.html">Account</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/security.html">Trust</a> · <a href="/status.html">Status</a> · <a href="/registers/index.html">Registers</a> · <a href="/blog/index.html">Blog</a> · <a href="mailto:support@boscolabs.dev">support@boscolabs.dev</a></p>
