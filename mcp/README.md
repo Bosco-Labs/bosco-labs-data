@@ -1,6 +1,8 @@
 <!-- mcp-name: io.github.Bosco-Labs/bosco-labs-data -->
 
 # Bosco Labs data: MCP server
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bosco-labs-bosco-labs-data-60a174f2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bosco-labs-bosco-labs-data-60a174f2)
+
 
 One MCP server that gives AI agents official-source data: free company lookups (LEI, SEC),
 plus SEC insider trades and filings, US House members' stock trades, Pentagon contract awards,
